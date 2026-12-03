@@ -54,6 +54,7 @@ export const SyncCenterModal: React.FC = () => {
   const {
     isSyncCenterModalOpen,
     setIsSyncCenterModalOpen,
+    setIsClearClipsModalOpen,
     syncHealth,
     manualDeltaRefresh,
     manualFullPullFromCloud,
@@ -91,13 +92,18 @@ export const SyncCenterModal: React.FC = () => {
     isQuotaExhausted,
     isManualSyncing,
     lastSyncedAt,
-    appVersion,
+    appVersionLabel,
     cloudRequiredVersion,
+    cloudRequiredVersionLabel,
     isOutdatedVersion,
     outbox,
     drift,
     lastReport,
   } = syncHealth;
+
+  const currentDisplayVersion = appVersionLabel || APP_BUILD_LABEL;
+  const latestDisplayVersion =
+    cloudRequiredVersionLabel || currentDisplayVersion;
 
   const isBusy =
     isManualSyncing ||
@@ -209,7 +215,7 @@ export const SyncCenterModal: React.FC = () => {
       : isQuotaExhausted
       ? 'ติดเพดานโควตา Firestore รายวัน'
       : isOutdatedVersion
-      ? `เบราว์เซอร์นี้ยังเป็นเวอร์ชันเก่า (v${appVersion} -> ล่าสุด v${cloudRequiredVersion})`
+      ? `เบราว์เซอร์นี้ยังเป็นเวอร์ชันเก่า (${currentDisplayVersion} → ล่าสุด ${latestDisplayVersion})`
       : outbox.count > 0
       ? `มี ${outbox.count} รายการรอส่งขึ้น Cloud`
       : drift.hasDrift
@@ -226,20 +232,20 @@ export const SyncCenterModal: React.FC = () => {
         !isOnline || isQuotaExhausted ? (
           <CloudOff className="w-4 h-4 text-rose-600" />
         ) : (
-          <Cloud className="w-4 h-4 text-[#3B6845]" />
+          <Cloud className="w-4 h-4 text-indigo-600" />
         )
       }
       maxWidthClass="max-w-2xl"
-      bodyClassName="p-4 sm:p-5 bg-[#FAF8F5] space-y-4"
+      bodyClassName="p-4 sm:p-5 bg-white/45 space-y-4"
       footer={
         <div className="flex items-center justify-between gap-3">
-          <div className="text-xs text-[#7D6E61] truncate font-mono tabular-nums">
-            {APP_BUILD_LABEL} · ซิงก์ข้ามแท็บอัตโนมัติ (0 Read)
+          <div className="text-xs text-slate-500 truncate font-mono tabular-nums">
+            เวอร์ชัน {currentDisplayVersion} · ซิงก์ข้ามแท็บอัตโนมัติ (0 Read)
           </div>
           <button
             type="button"
             onClick={() => setIsSyncCenterModalOpen(false)}
-            className="px-4 py-2 text-xs font-bold text-[#5C4E41] bg-[#F4EFE8] hover:bg-[#EAE1D5] border border-[#E2D5C4] rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-bold text-slate-700 bg-white/85 hover:bg-indigo-50/80 border border-indigo-100/90 rounded-xl shadow-2xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             ปิดหน้าต่าง
           </button>
@@ -260,7 +266,7 @@ export const SyncCenterModal: React.FC = () => {
         className={`rounded-2xl border p-3.5 space-y-2.5 ${
           isOutdatedVersion
             ? 'bg-amber-50/90 border-amber-300'
-            : 'bg-white border-slate-200/80'
+            : 'ios-glass-card border-white/90'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -268,9 +274,11 @@ export const SyncCenterModal: React.FC = () => {
             <Radio className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
             <span>ควบคุมเวอร์ชัน & บังคับซิงก์ข้ามเบราว์เซอร์ (Chrome / Edge / มือถือ)</span>
           </div>
-          <span className="text-[11px] font-mono tabular-nums font-semibold text-slate-600">
-            เครื่องนี้ v{appVersion}
-            {cloudRequiredVersion ? ` · Cloud v${cloudRequiredVersion}` : ''}
+          <span className="text-[11px] font-mono tabular-nums font-semibold text-slate-700">
+            เครื่องนี้ {currentDisplayVersion}
+            {cloudRequiredVersionLabel
+              ? ` · ล่าสุด ${cloudRequiredVersionLabel}`
+              : ''}
           </span>
         </div>
 
@@ -330,8 +338,8 @@ export const SyncCenterModal: React.FC = () => {
       )}
 
       {/* 2. Local vs Cloud Count Comparison Table (Single-Elevation, Tabular Numerals) */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
-        <div className="px-4 py-2.5 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between gap-2">
+      <div className="ios-glass-card border border-white/90 rounded-2xl overflow-hidden">
+        <div className="px-4 py-2.5 bg-gradient-to-r from-sky-50/70 via-indigo-50/50 to-pink-50/60 border-b border-indigo-100/70 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
             <Database className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
             <span>เทียบจำนวนข้อมูลในเครื่อง กับ Cloud</span>
@@ -490,13 +498,13 @@ export const SyncCenterModal: React.FC = () => {
       )}
 
       {/* 4. 2-Tier Manual Refresh Actions */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 space-y-3">
+      <div className="ios-glass-card border border-white/90 rounded-2xl p-4 space-y-3">
         <div className="text-xs font-bold text-slate-800">
           เลือกรูปแบบการรีเฟรชข้อมูลจาก Cloud
         </div>
 
         {/* Tier 1: Smart Delta Refresh (Primary) */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-indigo-50/60 border border-indigo-200/70">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-gradient-to-r from-sky-50/80 via-indigo-50/75 to-purple-50/75 border border-indigo-200/70">
           <div className="min-w-0">
             <div className="text-xs font-bold text-indigo-950">
               1. ดึงข้อมูลล่าสุด (Smart Delta Refresh) · แนะนำ
@@ -509,7 +517,7 @@ export const SyncCenterModal: React.FC = () => {
             type="button"
             onClick={handleSmartDelta}
             disabled={isBusy || !isOnline}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl ios-primary-btn disabled:opacity-50 text-white text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${isManualSyncing ? 'animate-spin' : ''}`}
@@ -614,8 +622,8 @@ export const SyncCenterModal: React.FC = () => {
         hasActiveDrift={drift.hasDrift}
       />
 
-      {/* 6. Collapsible Advanced Recovery (Safe Guarded Local-to-Cloud Push) */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+      {/* 6. Collapsible Advanced Recovery & Vault Reset (Safe Guarded Local-to-Cloud Push & Clear Clips) */}
+      <div className="ios-glass-card border border-white/90 rounded-2xl overflow-hidden">
         <button
           type="button"
           onClick={() => {
@@ -624,7 +632,7 @@ export const SyncCenterModal: React.FC = () => {
           }}
           className="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50/70 transition-colors cursor-pointer"
         >
-          <span>เครื่องมือขั้นสูง (สำรองข้อมูลจากเครื่องนี้ขึ้น Cloud)</span>
+          <span>เครื่องมือขั้นสูง &amp; จัดการคลังข้อมูล (สำรองข้อมูล / ล้างคลังคลิป)</span>
           <ChevronDown
             className={`w-4 h-4 text-slate-400 transition-transform duration-150 ${
               showAdvancedPush ? 'rotate-180' : ''
@@ -633,41 +641,72 @@ export const SyncCenterModal: React.FC = () => {
         </button>
 
         {showAdvancedPush && (
-          <div className="px-4 pb-3.5 pt-2 border-t border-slate-100 space-y-2.5 bg-slate-50/40">
-            <p className="text-[11px] text-slate-600 leading-relaxed">
-              คำสั่งนี้จะยึดข้อมูลในเครื่องนี้เป็นหลัก (Master) แล้วส่งขึ้นไปทับบน Firestore ทั้งหมด พร้อมลบข้อมูลเก่าหรือส่วนเกินบน Cloud ออกให้อัตโนมัติ เพื่อให้ Cloud ตรงกับเครื่องนี้ 100% (หลังจากทำเสร็จ เครื่องเพื่อนสามารถกด &quot;2. ดึงข้อมูลใหม่ทั้งหมดจาก Cloud&quot; เพื่อรับข้อมูลชุดเดียวกันได้ทันที)
-            </p>
-            {!confirmPushSeed ? (
+          <div className="px-4 pb-3.5 pt-2.5 border-t border-slate-100 space-y-3 bg-slate-50/40">
+            {/* Option A: Master Local-to-Cloud Push */}
+            <div className="space-y-2">
+              <div className="text-xs font-bold text-slate-800">
+                1. สำรองข้อมูลจากเครื่องนี้เป็นหลักขึ้น Cloud
+              </div>
+              <p className="text-[11px] text-slate-600 leading-relaxed">
+                คำสั่งนี้จะยึดข้อมูลในเครื่องนี้เป็นหลัก (Master) แล้วส่งขึ้นไปทับบน Firestore ทั้งหมด พร้อมลบข้อมูลเก่าหรือส่วนเกินบน Cloud ออกให้อัตโนมัติ เพื่อให้ Cloud ตรงกับเครื่องนี้ 100%
+              </p>
+              {!confirmPushSeed ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmPushSeed(true)}
+                  disabled={isBusy || !isOnline}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  <UploadCloud className="w-3.5 h-3.5" />
+                  <span>อัปโหลดข้อมูลจากเครื่องนี้เป็นหลักขึ้น Cloud...</span>
+                </button>
+              ) : (
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleConfirmPushSeed}
+                    disabled={isBusy}
+                    className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
+                  >
+                    {isSeedingToCloud
+                      ? 'กำลังอัปโหลดและปรับ Cloud...'
+                      : 'ยืนยันตั้งเครื่องนี้เป็นหลักขึ้น Cloud'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmPushSeed(false)}
+                    className="px-3 py-1.5 rounded-xl bg-white text-slate-600 border border-slate-200 text-xs font-semibold cursor-pointer"
+                  >
+                    ยกเลิก
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Option B: Clear All Clips (keeps 3-Tier Tag Hierarchy & Settings intact) */}
+            <div className="pt-2.5 border-t border-slate-200/75 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-rose-50/60 border border-rose-200/80">
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-rose-950 flex items-center gap-1.5">
+                  <Trash2 className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                  <span>ล้างคลังคลิปทั้งหมด (เก็บหมวดหมู่แท็ก 3 ชั้นไว้)</span>
+                </div>
+                <p className="text-[11px] text-rose-900/75 mt-0.5 leading-snug">
+                  ลบเฉพาะฟุตเทจ ({drift.localFootage}), คลิปต้นฉบับ ({drift.localSources}) และตอน 5 อันดับ ({drift.localEpisodes}) เพื่อเริ่มคลังใหม่โดยไม่กระทบโครงสร้างหมวดหมู่
+                </p>
+              </div>
               <button
                 type="button"
-                onClick={() => setConfirmPushSeed(true)}
-                disabled={isBusy || !isOnline}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                onClick={() => {
+                  setIsSyncCenterModalOpen(false);
+                  setIsClearClipsModalOpen(true);
+                }}
+                disabled={isBusy}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
-                <UploadCloud className="w-3.5 h-3.5" />
-                <span>อัปโหลดข้อมูลจากเครื่องนี้เป็นหลักขึ้น Cloud...</span>
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>ล้างคลังคลิป...</span>
               </button>
-            ) : (
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleConfirmPushSeed}
-                  disabled={isBusy}
-                  className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
-                >
-                  {isSeedingToCloud
-                    ? 'กำลังอัปโหลดและปรับ Cloud...'
-                    : 'ยืนยันตั้งเครื่องนี้เป็นหลักขึ้น Cloud'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setConfirmPushSeed(false)}
-                  className="px-3 py-1.5 rounded-xl bg-white text-slate-600 border border-slate-200 text-xs font-semibold cursor-pointer"
-                >
-                  ยกเลิก
-                </button>
-              </div>
-            )}
+            </div>
           </div>
         )}
       </div>

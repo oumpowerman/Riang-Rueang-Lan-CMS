@@ -53,7 +53,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
   maxWidthClass = 'max-w-4xl',
   heightClass = 'max-h-[90dvh] sm:max-h-[85dvh]',
   fullScreen = false,
-  bodyClassName = 'p-3.5 sm:p-5 bg-[#FAF8F5]',
+  bodyClassName = 'p-3.5 sm:p-5 bg-white/55',
   closeOnBackdropClick = true,
   closeOnEsc = true,
   children,
@@ -123,7 +123,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-0 bg-[#3A3026]/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-indigo-950/28 backdrop-blur-xs"
             onClick={closeOnBackdropClick ? onClose : undefined}
           />
 
@@ -150,33 +150,33 @@ export const BaseModal: React.FC<BaseModalProps> = ({
                 : { duration: 0.16, ease: [0.16, 1, 0.3, 1] }
             }
             onClick={(e) => e.stopPropagation()}
-            className={`relative z-10 flex flex-col overflow-hidden bg-[#FFFFFF] border border-[#E8DFD3] shadow-xl ${
+            className={`relative z-10 flex flex-col overflow-hidden ios-glass-modal border border-white/90 ${
               fullScreen
                 ? 'w-screen h-dvh rounded-none'
-                : `w-full ${maxWidthClass} ${heightClass} rounded-t-2xl sm:rounded-2xl`
+                : `w-full ${maxWidthClass} ${heightClass} rounded-t-3xl sm:rounded-3xl`
             }`}
           >
             {/* Mobile Bottom Sheet Top Drag Pill Indicator */}
             {isBottomSheet && (
-              <div className="pt-1.5 pb-0.5 flex justify-center bg-[#FDFBF7] shrink-0 sm:hidden">
-                <div className="w-9 h-1 rounded-full bg-[#D8CCBC]" />
+              <div className="pt-2 pb-1 flex justify-center bg-white/75 shrink-0 sm:hidden">
+                <div className="w-10 h-1 rounded-full bg-indigo-200/90" />
               </div>
             )}
 
             {/* Slim Compact Header Section (Pinned shrink-0) */}
             {(title || headerContent || headerRight) && (
-              <header className="bg-[#FDFBF7] border-b border-[#E8DFD3] shrink-0">
-                <div className="px-3.5 sm:px-4 py-2 flex items-center justify-between gap-2 min-w-0">
+              <header className="bg-gradient-to-r from-sky-50/70 via-white/80 to-pink-50/70 border-b border-indigo-100/80 shrink-0">
+                <div className="px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2 min-w-0">
                   <div className="flex items-center gap-2 min-w-0 flex-1">
                     {icon && (
-                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#EEF5EE] border border-[#BAD8BF] flex items-center justify-center text-[#3B6845] shrink-0">
+                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-sky-100/90 via-indigo-100/90 to-pink-100/80 border border-white/90 flex items-center justify-center text-indigo-600 shrink-0 shadow-2xs">
                         {icon}
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 min-w-0">
                         {typeof title === 'string' ? (
-                          <h2 className="text-sm sm:text-base font-extrabold text-[#3D332A] truncate">
+                          <h2 className="text-sm sm:text-base font-extrabold text-slate-900 truncate">
                             {title}
                           </h2>
                         ) : (
@@ -185,7 +185,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
                         {badge && <div className="shrink-0 flex items-center">{badge}</div>}
                       </div>
                       {subtitle && (
-                        <div className="text-[11px] text-[#7D6E61] truncate leading-tight mt-0.5">
+                        <div className="text-[11px] text-slate-500 truncate leading-tight mt-0.5">
                           {subtitle}
                         </div>
                       )}
@@ -197,7 +197,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#FAF7F2] hover:bg-[#F2EBE0] text-[#7D6E61] hover:text-[#3D332A] border border-[#E2D5C4] flex items-center justify-center cursor-pointer shrink-0"
+                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white/80 hover:bg-indigo-50 text-slate-500 hover:text-indigo-700 border border-indigo-100/90 shadow-2xs flex items-center justify-center transition-colors cursor-pointer shrink-0"
                       aria-label="ปิดหน้าต่าง"
                       title="ปิดหน้าต่าง (Esc)"
                     >
@@ -225,7 +225,7 @@ export const BaseModal: React.FC<BaseModalProps> = ({
 
             {/* Slim Single-Row Pinned Footer */}
             {footer && (
-              <footer className="px-3.5 sm:px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] bg-[#FDFBF7] border-t border-[#E8DFD3] shrink-0">
+              <footer className="px-3.5 sm:px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] bg-white/75 border-t border-indigo-100/80 shrink-0">
                 {footer}
               </footer>
             )}

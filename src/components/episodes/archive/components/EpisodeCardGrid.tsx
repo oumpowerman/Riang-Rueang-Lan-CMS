@@ -48,11 +48,11 @@ export const EpisodeCardGrid: React.FC<EpisodeCardGridProps> = ({
 
   if (paginatedEpisodes.length === 0) {
     return (
-      <div className="bg-[#FDFBF7] border border-[#E8DFD3] rounded-2xl p-10 text-center space-y-2 shadow-2xs">
-        <p className="text-sm font-bold text-[#2D2926]">
+      <div className="ios-glass-panel border border-white/90 rounded-2xl p-10 text-center space-y-2">
+        <p className="text-sm font-bold text-slate-900">
           ไม่พบคลิปหลักที่ตรงกับเงื่อนไขการค้นหา
         </p>
-        <p className="text-xs text-[#787066]">
+        <p className="text-xs text-slate-500">
           ลองปรับตัวกรองหมวดคลังคลิป ซีรีส์ 5 อันดับ แท็กฟุตเทจ หรือล้างคำค้นหา
         </p>
       </div>
@@ -85,29 +85,29 @@ export const EpisodeCardGrid: React.FC<EpisodeCardGridProps> = ({
             >
               <div
                 onClick={() => onSelectEpisode(ep.id)}
-                className={`group bg-[#FDFBF7] border rounded-2xl p-4 hover:bg-white hover:shadow-2xs transition-colors cursor-pointer flex flex-col justify-between gap-3 h-full ${
+                className={`group ios-glass-card rounded-2xl p-4 cursor-pointer flex flex-col justify-between gap-3 h-full ${
                   !completeness.isComplete
-                    ? 'border-[#E6D3BE] hover:border-[#D9B18A]'
-                    : 'border-[#E8DFD3] hover:border-[#CFB58C]'
+                    ? 'border-amber-200/90 hover:border-amber-300'
+                    : 'border-white/90 hover:border-indigo-200/90'
                 }`}
               >
                 <div className="space-y-2 min-w-0">
                   {/* Top Row: Clean unboxed metadata + single status badge */}
                   <div className="flex items-center justify-between gap-2 text-xs min-w-0">
-                    <div className="flex items-center gap-1.5 min-w-0 truncate text-[11px] text-[#787066]">
-                      <span className="font-mono font-bold text-[#6B4616] tabular-nums shrink-0">
+                    <div className="flex items-center gap-1.5 min-w-0 truncate text-[11px] text-slate-500">
+                      <span className="font-mono font-bold text-indigo-700 tabular-nums shrink-0">
                         {ep.id}
                       </span>
-                      <span className="text-[#CFC4B6] shrink-0">·</span>
-                      <span className="font-semibold text-[#244B2F] truncate">
+                      <span className="text-slate-300 shrink-0">·</span>
+                      <span className="font-semibold text-emerald-700 truncate">
                         5 อันดับ {seriesInfo.seriesName} EP.{seriesInfo.parsedEpisodeNo}
                       </span>
-                      <span className="text-[#CFC4B6] shrink-0">·</span>
+                      <span className="text-slate-300 shrink-0">·</span>
                       <span className="inline-flex items-center gap-1 font-mono tabular-nums shrink-0">
                         {ep.publishSlot === 'MORNING_0600' ? (
-                          <Sun className="w-3 h-3 text-[#B57B2E]" />
+                          <Sun className="w-3 h-3 text-amber-500" />
                         ) : (
-                          <Moon className="w-3 h-3 text-[#4F758B]" />
+                          <Moon className="w-3 h-3 text-indigo-500" />
                         )}
                         <span>{formatThaiDate(ep.publishDate)}</span>
                       </span>
@@ -118,7 +118,7 @@ export const EpisodeCardGrid: React.FC<EpisodeCardGridProps> = ({
                   </div>
 
                   {/* Episode Title */}
-                  <h2 className="text-sm sm:text-base font-bold text-[#2D2926] leading-snug line-clamp-2 group-hover:text-[#6B4616] transition-colors">
+                  <h2 className="text-sm sm:text-base font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-indigo-700 transition-colors">
                     {ep.title}
                   </h2>
 
@@ -144,8 +144,8 @@ export const EpisodeCardGrid: React.FC<EpisodeCardGridProps> = ({
                           }
                           className={`group/thumb inline-flex items-center gap-1.5 p-1 rounded-lg border transition-colors ${
                             ft
-                              ? 'bg-[#FAF6F0] hover:bg-[#F2ECE0] border-[#E6DDD0] hover:border-[#DEC5A0] cursor-pointer shadow-2xs'
-                              : 'bg-[#F7F3EC] border-[#E8DFD3] text-[#A69B8D] cursor-default'
+                              ? 'bg-white/75 hover:bg-indigo-50/75 border-indigo-100/80 hover:border-indigo-300/80 cursor-pointer shadow-2xs'
+                              : 'bg-slate-50/70 border-slate-200/70 text-slate-400 cursor-default'
                           }`}
                         >
                           <div className="relative w-9 h-6 rounded overflow-hidden bg-slate-900/10 shrink-0 border border-black/5 flex items-center justify-center">
@@ -157,7 +157,7 @@ export const EpisodeCardGrid: React.FC<EpisodeCardGridProps> = ({
                                 </div>
                               </>
                             ) : (
-                              <Film className="w-3 h-3 text-[#A69B8D]" />
+                              <Film className="w-3 h-3 text-slate-400" />
                             )}
                             <span className="absolute top-0.5 left-0.5 px-1 py-0.2 rounded bg-black/70 text-white font-mono font-black text-[8px] leading-none pointer-events-none tabular-nums">
                               #{slot.rank}
@@ -165,11 +165,11 @@ export const EpisodeCardGrid: React.FC<EpisodeCardGridProps> = ({
                           </div>
 
                           <div className="flex flex-col text-left min-w-0">
-                            <span className="text-[10px] font-mono font-bold text-[#6B4616] tabular-nums leading-tight">
+                            <span className="text-[10px] font-mono font-bold text-indigo-700 tabular-nums leading-tight">
                               {slot.footageId || '—'}
                             </span>
                             {ft && (
-                              <span className="text-[9px] text-[#787066] max-w-[85px] truncate leading-tight">
+                              <span className="text-[9px] text-slate-500 max-w-[85px] truncate leading-tight">
                                 {ft.title}
                               </span>
                             )}
@@ -181,7 +181,7 @@ export const EpisodeCardGrid: React.FC<EpisodeCardGridProps> = ({
                 </div>
 
                 {/* Bottom Row: Category Tags + Clean Typographic Footage Mix */}
-                <div className="pt-2.5 border-t border-[#EDE5D8] flex flex-wrap items-center justify-between gap-2">
+                <div className="pt-2.5 border-t border-indigo-100/70 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                     <TagPill tag={tagMap[ep.mainCategoryTagId]} />
                     {ep.targetSubcategoryId && tagMap[ep.targetSubcategoryId] && (
@@ -190,16 +190,16 @@ export const EpisodeCardGrid: React.FC<EpisodeCardGridProps> = ({
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0 text-[11px] font-mono tabular-nums">
-                    <span className="inline-flex items-center gap-1 text-[#23546E] font-bold">
-                      <Sparkles className="w-3 h-3 text-[#2E6B8A]" />
+                    <span className="inline-flex items-center gap-1 text-sky-700 font-bold">
+                      <Sparkles className="w-3 h-3 text-sky-600" />
                       <span>ใหม่ {mix.newCount}</span>
                     </span>
-                    <span className="text-[#CFC4B6]">·</span>
-                    <span className="inline-flex items-center gap-1 text-[#244B2F] font-bold">
-                      <CheckCircle2 className="w-3 h-3 text-[#386B46]" />
+                    <span className="text-slate-300">·</span>
+                    <span className="inline-flex items-center gap-1 text-emerald-700 font-bold">
+                      <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                       <span>วนใช้ {mix.recycledCount}</span>
                     </span>
-                    <ChevronRight className="w-4 h-4 text-[#8C7A65] group-hover:text-[#5C3A0E] transition-colors" />
+                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-700 transition-colors" />
                   </div>
                 </div>
               </div>

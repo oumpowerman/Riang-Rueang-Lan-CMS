@@ -94,14 +94,14 @@ export const DashboardStep2HealthExplorer: React.FC<
       initial="enter"
       animate="center"
       exit="exit"
-      className={`bg-white border rounded-2xl p-4 sm:p-5 space-y-4 transition-colors ${
+      className={`ios-glass-panel border rounded-2xl p-4 sm:p-5 space-y-4 ${
         activeWorkflowStep === 2 && viewMode === 'FOCUS'
-          ? 'border-emerald-300/90 shadow-[0_8px_30px_rgba(16,185,129,0.08)] ring-1 ring-emerald-500/20'
-          : 'border-slate-200/90 shadow-2xs'
+          ? 'border-emerald-300/90 shadow-[0_10px_32px_rgba(16,185,129,0.12)] ring-1 ring-emerald-400/25'
+          : 'border-white/90'
       }`}
     >
       {/* Step 2 Header & Compact ROI Badge */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-indigo-100/70">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
             2
@@ -110,7 +110,7 @@ export const DashboardStep2HealthExplorer: React.FC<
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>เช็กสถานะฟุตเทจ</span>
           </h2>
-          <span className="font-mono text-[11px] text-slate-600 bg-slate-50 px-2.5 py-0.5 rounded-lg border border-slate-200/80 tabular-nums inline-flex items-center gap-1.5">
+          <span className="font-mono text-[11px] text-slate-600 bg-white/75 px-2.5 py-0.5 rounded-lg border border-indigo-100/80 tabular-nums inline-flex items-center gap-1.5">
             <Repeat className="w-3 h-3 text-indigo-600" />
             <span>
               ใช้ซ้ำ <strong className="text-indigo-700">{metrics.utilizationRate}%</strong> · เฉลี่ย {metrics.avgUsagePerClip}x
@@ -148,7 +148,7 @@ export const DashboardStep2HealthExplorer: React.FC<
           value={globalSearchQuery}
           onChange={(e) => setGlobalSearchQuery(e.target.value)}
           placeholder="ค้นหารหัส, ชื่อคลิป, มุก, #หมวดหมู่..."
-          className="w-full pl-10 pr-10 py-2 text-xs sm:text-sm bg-slate-50/90 hover:bg-slate-100/70 focus:bg-white border border-slate-200/90 focus:border-indigo-400 rounded-xl text-slate-900 placeholder:text-slate-400 outline-none transition-all"
+          className="w-full pl-10 pr-10 py-2 text-xs sm:text-sm bg-white/80 hover:bg-white/95 focus:bg-white border border-indigo-100/90 focus:border-indigo-400 rounded-xl text-slate-900 placeholder:text-slate-400 outline-none transition-all"
         />
         {globalSearchQuery && (
           <button
@@ -170,8 +170,8 @@ export const DashboardStep2HealthExplorer: React.FC<
           onClick={() => setActiveStatusFilter('ALL')}
           className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-1 ${
             activeStatusFilter === 'ALL'
-              ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-              : 'bg-slate-50/70 hover:bg-white text-slate-900 border-slate-200/90 shadow-2xs'
+              ? 'ios-primary-btn text-white border-transparent shadow-sm'
+              : 'bg-white/75 hover:bg-white text-slate-900 border-white/90 shadow-2xs'
           }`}
         >
           <span className="text-xs font-bold opacity-85 inline-flex items-center gap-1.5">
@@ -183,7 +183,7 @@ export const DashboardStep2HealthExplorer: React.FC<
           </div>
           <div
             className={`text-[11px] font-mono truncate ${
-              activeStatusFilter === 'ALL' ? 'text-slate-300' : 'text-slate-500'
+              activeStatusFilter === 'ALL' ? 'text-white/80' : 'text-slate-500'
             }`}
           >
             1:1 ({metrics.directCount}) · 1:N ({metrics.splitCount})

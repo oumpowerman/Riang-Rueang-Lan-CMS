@@ -27,7 +27,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       whileTap={{ scale: 0.98 }}
       transition={{ type: 'spring', stiffness: 400, damping: 28 }}
       onClick={onClick}
-      className="studio-card w-full text-left border border-slate-200/90 rounded-2xl p-5 transition-all cursor-pointer flex flex-col justify-between gap-2"
+      className="studio-card w-full text-left border border-white/90 rounded-2xl p-5 cursor-pointer flex flex-col justify-between gap-2"
     >
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs font-semibold text-slate-600 whitespace-nowrap truncate">

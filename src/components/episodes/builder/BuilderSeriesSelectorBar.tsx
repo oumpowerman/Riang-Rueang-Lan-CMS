@@ -211,27 +211,27 @@ export const BuilderSeriesSelectorBar: React.FC<
       : customSeriesName;
 
     return (
-      <div className="bg-[#f4f8f4] border border-[#d6e4d5] rounded-2xl p-3 space-y-2">
+      <div className="bg-white/65 border border-indigo-100/85 rounded-2xl p-3 space-y-2 shadow-2xs">
         <div
           ref={comboboxContainerRef}
           className="flex flex-col lg:flex-row lg:items-center gap-2 relative"
         >
           {/* Mode Segmented Toggle */}
           <div className="flex items-center justify-between lg:justify-start gap-2 shrink-0">
-            <span className="text-xs font-extrabold text-[#244b2f] inline-flex items-center gap-1.5 whitespace-nowrap">
-              <Library className="w-3.5 h-3.5 text-[#3b6845]" />
+            <span className="text-xs font-extrabold text-indigo-950 inline-flex items-center gap-1.5 whitespace-nowrap">
+              <Library className="w-3.5 h-3.5 text-indigo-500" />
               <span>ซีรีส์</span>
             </span>
 
-            <div className="inline-flex items-center p-0.5 rounded-xl bg-white border border-[#d6e4d5]">
+            <div className="inline-flex items-center p-0.5 rounded-xl bg-white/85 border border-indigo-100/90">
               <button
                 type="button"
                 onClick={handleClickExistingTab}
                 disabled={seriesCatalog.length === 0}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap disabled:opacity-40 tabular-nums ${
                   isExistingTabActive
-                    ? 'bg-[#3b6845] text-white'
-                    : 'text-[#554d44] hover:bg-[#f4f8f4]'
+                    ? 'ios-primary-btn text-white'
+                    : 'text-slate-600 hover:bg-indigo-50/70'
                 }`}
               >
                 ต่อซีรีส์เดิม ({seriesCatalog.length})
@@ -241,8 +241,8 @@ export const BuilderSeriesSelectorBar: React.FC<
                 onClick={handleClickNewSeriesTab}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   !isExistingTabActive
-                    ? 'bg-[#3b6845] text-white'
-                    : 'text-[#554d44] hover:bg-[#f4f8f4]'
+                    ? 'ios-primary-btn text-white'
+                    : 'text-slate-600 hover:bg-indigo-50/70'
                 }`}
               >
                 สร้างซีรีส์ใหม่
@@ -286,15 +286,15 @@ export const BuilderSeriesSelectorBar: React.FC<
                     ? 'พิมพ์ค้นหาซีรีส์เดิม...'
                     : 'พิมพ์ชื่อซีรีส์ใหม่...'
                 }
-                className={`w-full pl-3 pr-24 py-1.5 text-xs font-semibold bg-white border rounded-xl focus:outline-none text-[#2d2926] ${
+                className={`w-full pl-3 pr-24 py-1.5 text-xs font-semibold bg-white/90 border rounded-xl focus:outline-none text-slate-900 placeholder:text-slate-400 ${
                   seriesMode === 'EXISTING' && activeExistingSeries
-                    ? 'border-[#89b587] text-[#1e4628]'
-                    : 'border-[#dcd3c5] focus:border-[#3b6845]'
+                    ? 'border-indigo-300/90 text-indigo-950'
+                    : 'border-indigo-100/90 focus:border-indigo-400'
                 }`}
               />
 
               <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                <span className="text-[11px] font-mono tabular-nums font-bold text-[#2b5435] pointer-events-none">
+                <span className="text-[11px] font-mono tabular-nums font-bold text-indigo-600 pointer-events-none">
                   EP.{effectiveEpisodeNo}
                 </span>
 
@@ -309,7 +309,7 @@ export const BuilderSeriesSelectorBar: React.FC<
                         handleClickExistingTab();
                       }
                     }}
-                    className="p-0.5 rounded text-[#5a6c5d] hover:text-[#244b2f] cursor-pointer"
+                    className="p-0.5 rounded text-slate-400 hover:text-indigo-700 cursor-pointer"
                     aria-label="เปิดหรือปิดรายการซีรีส์"
                   >
                     <ChevronDown
@@ -325,7 +325,7 @@ export const BuilderSeriesSelectorBar: React.FC<
                     type="button"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={handleClickNewSeriesTab}
-                    className="p-0.5 rounded text-[#787066] hover:text-[#2d2926] cursor-pointer"
+                    className="p-0.5 rounded text-slate-400 hover:text-slate-700 cursor-pointer"
                     title="ปลดล็อกเป็นสร้างซีรีส์ใหม่"
                     aria-label="ปลดล็อกเป็นสร้างซีรีส์ใหม่"
                   >
@@ -343,12 +343,12 @@ export const BuilderSeriesSelectorBar: React.FC<
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.16, ease: DROPDOWN_EASE }}
-                  className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-[#cfdece] bg-white shadow-lg overflow-hidden"
+                  className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl border border-white/90 ios-glass-popover overflow-hidden"
                 >
-                  <div className="max-h-60 overflow-y-auto scrollbar-thin divide-y divide-[#f2ece2]">
+                  <div className="max-h-60 overflow-y-auto scrollbar-thin divide-y divide-indigo-100/70">
                     {filteredCatalog.length === 0 ? (
                       <div className="px-3.5 py-4 text-center space-y-2">
-                        <p className="text-xs text-[#787066]">
+                        <p className="text-xs text-slate-500">
                           ไม่พบซีรีส์ &ldquo;{pickerQuery.trim()}&rdquo; ในคลัง
                         </p>
                         {pickerQuery.trim().length > 0 && (
@@ -362,7 +362,7 @@ export const BuilderSeriesSelectorBar: React.FC<
                               setPickerQuery('');
                               onSwitchToNewSeries(nextName);
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#edf4ed] hover:bg-[#dfece0] text-[#244b2f] border border-[#bad8b9] cursor-pointer transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-indigo-50/90 hover:bg-indigo-100/80 text-indigo-700 border border-indigo-200/80 cursor-pointer transition-colors"
                           >
                             <FolderPlus className="w-3.5 h-3.5" />
                             <span>สร้างซีรีส์ใหม่ &ldquo;{pickerQuery.trim()}&rdquo;</span>
@@ -382,27 +382,27 @@ export const BuilderSeriesSelectorBar: React.FC<
                             onClick={() => handlePickExisting(item.seriesKey)}
                             className={`w-full text-left px-3 py-2 flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                               isSelected
-                                ? 'bg-[#edf4ed] text-[#1e4628]'
-                                : 'hover:bg-[#faf7f2] text-[#2d2926]'
+                                ? 'bg-indigo-50/90 text-indigo-950'
+                                : 'hover:bg-white/80 text-slate-800'
                             }`}
                           >
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-1.5">
                                 {isSelected && (
-                                  <Check className="w-3.5 h-3.5 text-[#3b6845] shrink-0" />
+                                  <Check className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
                                 )}
                                 <span className="text-xs font-bold truncate">
                                   {item.fullSeriesTitle}
                                 </span>
                               </div>
-                              <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-[#787066] font-mono tabular-nums">
+                              <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-slate-500 font-mono tabular-nums">
                                 <span>{item.episodeCount} ตอน</span>
                                 <span aria-hidden="true">·</span>
                                 <span>ล่าสุด EP.{item.maxEpisodeNo}</span>
                                 {item.matchedTagNames.length > 0 && (
                                   <>
                                     <span aria-hidden="true">·</span>
-                                    <span className="font-sans text-[#6b6258] truncate max-w-[200px]">
+                                    <span className="font-sans text-indigo-600/80 truncate max-w-[200px]">
                                       #{item.matchedTagNames.slice(0, 2).join(' #')}
                                     </span>
                                   </>
@@ -410,7 +410,7 @@ export const BuilderSeriesSelectorBar: React.FC<
                               </div>
                             </div>
 
-                            <span className="shrink-0 font-mono tabular-nums text-[11px] font-bold text-[#2b5435] bg-[#edf4ed] border border-[#cfdece] px-2 py-0.5 rounded-md whitespace-nowrap">
+                            <span className="shrink-0 font-mono tabular-nums text-[11px] font-bold text-indigo-700 bg-indigo-50/90 border border-indigo-200/80 px-2 py-0.5 rounded-md whitespace-nowrap">
                               EP.{item.nextEpisodeNo}
                             </span>
                           </button>
@@ -426,7 +426,7 @@ export const BuilderSeriesSelectorBar: React.FC<
 
         {/* Match Hint when typing in NEW mode that already exists */}
         {!isExistingTabActive && matchingExistingSeriesForNewName && (
-          <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[#fdf5e8] border border-[#e8cfa6] text-[11px] text-[#6b4415]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-amber-50/85 border border-amber-200/90 text-[11px] text-amber-900">
             <span>
               พบในคลัง:{' '}
               <strong>{matchingExistingSeriesForNewName.fullSeriesTitle}</strong>{' '}
@@ -441,7 +441,7 @@ export const BuilderSeriesSelectorBar: React.FC<
                   matchingExistingSeriesForNewName.seriesKey
                 )
               }
-              className="px-2.5 py-0.5 rounded-lg bg-[#8a5a22] hover:bg-[#6f4619] text-white font-bold transition-colors cursor-pointer whitespace-nowrap"
+              className="px-2.5 py-0.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold transition-colors cursor-pointer whitespace-nowrap"
             >
               ใช้ซีรีส์นี้ → EP.{matchingExistingSeriesForNewName.nextEpisodeNo}
             </button>
@@ -452,9 +452,9 @@ export const BuilderSeriesSelectorBar: React.FC<
         {!isExistingTabActive &&
           !matchingExistingSeriesForNewName &&
           suggestedSeriesForActiveTag.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5c6b5e]">
-              <span className="inline-flex items-center gap-1 font-semibold text-[#3f5744]">
-                <Sparkles className="w-3 h-3 text-[#3b6845]" />
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
+              <span className="inline-flex items-center gap-1 font-semibold text-indigo-800">
+                <Sparkles className="w-3 h-3 text-indigo-500" />
                 <span>ตรงแท็กนี้:</span>
               </span>
               {suggestedSeriesForActiveTag.map((s) => (
@@ -462,10 +462,10 @@ export const BuilderSeriesSelectorBar: React.FC<
                   key={s.seriesKey}
                   type="button"
                   onClick={() => onSelectExistingSeries(s.seriesKey)}
-                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-white hover:bg-[#edf4ed] border border-[#cfdece] text-[#244b2f] font-bold transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-white/85 hover:bg-indigo-50/90 border border-indigo-200/80 text-indigo-900 font-bold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span className="truncate max-w-[180px]">{s.seriesName}</span>
-                  <span className="font-mono tabular-nums text-[#3b6845]">
+                  <span className="font-mono tabular-nums text-indigo-600">
                     EP.{s.nextEpisodeNo}
                   </span>
                 </button>
@@ -485,31 +485,31 @@ export const BuilderSeriesSelectorBar: React.FC<
       : buildCanonicalSeriesTitle(effectiveSeriesName);
 
   return (
-    <div className="bg-[#edf4ed]/70 border border-[#cfdece] rounded-xl p-3.5 space-y-2.5">
+    <div className="bg-indigo-50/55 border border-indigo-100/90 rounded-xl p-3.5 space-y-2.5">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         {/* Left: Chosen Series Summary + Jump to Step 1 */}
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold text-[#244b2f] inline-flex items-center gap-1">
-              <Library className="w-3.5 h-3.5 text-[#3b6845]" />
+            <span className="text-[11px] font-bold text-indigo-700 inline-flex items-center gap-1">
+              <Library className="w-3.5 h-3.5 text-indigo-500" />
               <span>{seriesMode === 'EXISTING' ? 'ซีรีส์เดิม' : 'ซีรีส์ใหม่'}</span>
             </span>
-            <span className="text-[#b8c9b8]">·</span>
-            <span className="text-xs sm:text-sm font-extrabold text-[#1e4628] truncate max-w-md">
+            <span className="text-indigo-300">·</span>
+            <span className="text-xs sm:text-sm font-extrabold text-slate-900 truncate max-w-md">
               {displaySeriesTitle}
             </span>
             {onJumpToStep1 && (
               <button
                 type="button"
                 onClick={onJumpToStep1}
-                className="text-[11px] font-bold text-[#3b6845] hover:underline cursor-pointer shrink-0"
+                className="text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer shrink-0"
               >
                 เปลี่ยน
               </button>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#554d44] font-mono tabular-nums">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 font-mono tabular-nums">
             {seriesMode === 'EXISTING' && activeExistingSeries ? (
               <span>
                 มีแล้ว {existingSeriesEpisodesCount} ตอน · ล่าสุด EP.
@@ -520,10 +520,10 @@ export const BuilderSeriesSelectorBar: React.FC<
             )}
             {nextEpisodeId && (
               <>
-                <span aria-hidden="true" className="text-[#b8c9b8]">
+                <span aria-hidden="true" className="text-slate-300">
                   ·
                 </span>
-                <span className="font-bold text-[#2b5435]">{nextEpisodeId}</span>
+                <span className="font-bold text-indigo-700">{nextEpisodeId}</span>
               </>
             )}
           </div>
@@ -532,18 +532,18 @@ export const BuilderSeriesSelectorBar: React.FC<
         {/* Right: Editable EP Number Stepper */}
         <div className="w-full md:w-64 shrink-0 space-y-1">
           <div className="flex items-center justify-between gap-2 text-[11px]">
-            <label className="font-bold text-[#3f5744]">เลขตอน (EP)</label>
+            <label className="font-bold text-slate-700">เลขตอน (EP)</label>
             {isManualEpisodeNo && onResetAutoEpisodeNo ? (
               <button
                 type="button"
                 onClick={onResetAutoEpisodeNo}
-                className="inline-flex items-center gap-1 font-bold text-[#3b6845] hover:underline cursor-pointer tabular-nums"
+                className="inline-flex items-center gap-1 font-bold text-indigo-600 hover:underline cursor-pointer tabular-nums"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>คืนค่า EP.{autoEpisodeNo}</span>
               </button>
             ) : (
-              <span className="text-[#5c7361] font-mono tabular-nums">
+              <span className="text-slate-500 font-mono tabular-nums">
                 อัตโนมัติ
               </span>
             )}
@@ -557,14 +557,14 @@ export const BuilderSeriesSelectorBar: React.FC<
                 onChangeEpisodeNo(Math.max(1, effectiveEpisodeNo - 1))
               }
               disabled={effectiveEpisodeNo <= 1}
-              className="w-9 h-9 rounded-xl bg-white border border-[#cfdece] hover:bg-[#f4f8f4] disabled:opacity-40 flex items-center justify-center text-[#2b5435] cursor-pointer shrink-0"
+              className="w-9 h-9 rounded-xl bg-white/90 border border-indigo-100/90 hover:bg-indigo-50/80 disabled:opacity-40 flex items-center justify-center text-indigo-700 cursor-pointer shrink-0"
               aria-label="ลดเลข EP"
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
 
             <div className="relative flex-1 min-w-0">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono font-extrabold text-[#3b6845] pointer-events-none">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono font-extrabold text-indigo-600 pointer-events-none">
                 EP.
               </span>
               <input
@@ -582,10 +582,10 @@ export const BuilderSeriesSelectorBar: React.FC<
                     onChangeEpisodeNo(parsed);
                   }
                 }}
-                className={`w-full pl-9 pr-2 py-2 text-xs sm:text-sm font-mono tabular-nums font-extrabold bg-white border rounded-xl focus:outline-none text-center ${
+                className={`w-full pl-9 pr-2 py-2 text-xs sm:text-sm font-mono tabular-nums font-extrabold bg-white/90 border rounded-xl focus:outline-none text-center ${
                   isDuplicateEpisodeNo
-                    ? 'border-[#d99b43] text-[#7c4f15] bg-[#fffaf0]'
-                    : 'border-[#bad8b9] focus:border-[#3b6845] text-[#1e4628]'
+                    ? 'border-amber-300 text-amber-800 bg-amber-50/80'
+                    : 'border-indigo-200/90 focus:border-indigo-400 text-slate-900'
                 }`}
               />
             </div>
@@ -595,7 +595,7 @@ export const BuilderSeriesSelectorBar: React.FC<
               onClick={() =>
                 onChangeEpisodeNo && onChangeEpisodeNo(effectiveEpisodeNo + 1)
               }
-              className="w-9 h-9 rounded-xl bg-white border border-[#cfdece] hover:bg-[#f4f8f4] flex items-center justify-center text-[#2b5435] cursor-pointer shrink-0"
+              className="w-9 h-9 rounded-xl bg-white/90 border border-indigo-100/90 hover:bg-indigo-50/80 flex items-center justify-center text-indigo-700 cursor-pointer shrink-0"
               aria-label="เพิ่มเลข EP"
             >
               <Plus className="w-3.5 h-3.5" />
@@ -606,9 +606,9 @@ export const BuilderSeriesSelectorBar: React.FC<
 
       {/* Duplicate EP Warning */}
       {isDuplicateEpisodeNo && (
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#fdf5e8] border border-[#e8cfa6] text-xs text-[#7c4f15]">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50/90 border border-amber-200/90 text-xs text-amber-900">
           <div className="flex items-center gap-2 min-w-0">
-            <AlertTriangle className="w-4 h-4 text-[#b37731] shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />
             <span>
               มี <strong>EP.{effectiveEpisodeNo}</strong> แล้ว (ล่าสุด EP.
               {latestSeriesEpisodeNo})
@@ -618,7 +618,7 @@ export const BuilderSeriesSelectorBar: React.FC<
             <button
               type="button"
               onClick={onResetAutoEpisodeNo}
-              className="px-2.5 py-1 rounded-lg bg-[#8a5a22] hover:bg-[#6f4619] text-white text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               เปลี่ยนเป็น EP.{autoEpisodeNo}
             </button>

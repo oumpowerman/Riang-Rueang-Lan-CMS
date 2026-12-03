@@ -10,7 +10,7 @@ import { idbStorageService, safeLocalStorageSet } from '../../services/idbStorag
 import { broadcastLocalCollectionsUpdated } from '../../services/multiTabSyncBus';
 import { syncHistoryService } from '../../services/syncHistoryService';
 import { evaluateEpisodeCompleteness } from '../../utils/episodeValidator';
-import { APP_SCHEMA_EPOCH, APP_VERSION } from '../../constants/appVersion';
+import { APP_BUILD_LABEL, APP_SCHEMA_EPOCH, APP_VERSION } from '../../constants/appVersion';
 import { Episode } from '../../types/episode.types';
 import { Footage } from '../../types/footage.types';
 import { RawSource } from '../../types/source.types';
@@ -123,6 +123,7 @@ export function useCMSAdminCloudActions({
         totalSources: sources.length,
         totalCategories: tags.length,
         minRequiredAppVersion: APP_VERSION,
+        latestDeployLabel: APP_BUILD_LABEL,
         updatedAt: nowIso,
         lastMutationAt: nowIso,
         lastMutationBy: CLIENT_INSTANCE_ID,

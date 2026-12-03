@@ -83,7 +83,7 @@ export const VaultHeaderKpiSection: React.FC<VaultHeaderKpiSectionProps> = ({
   }, [isMobileToolsOpen]);
 
   return (
-    <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 space-y-3 shadow-2xs">
+    <div className="ios-glass-panel border border-white/90 rounded-2xl p-3.5 sm:p-4 space-y-3">
       {/* Top Action & Uncategorized Triage Bar */}
       <div className="flex items-center justify-between gap-2">
         {/* Left: Unified Uncategorized Clips Toggle Button + Desktop Studio/Clean Actions */}
@@ -212,7 +212,7 @@ export const VaultHeaderKpiSection: React.FC<VaultHeaderKpiSectionProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 4, scale: 0.96 }}
                   transition={{ duration: 0.14 }}
-                  className="absolute right-0 mt-1.5 w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-40 space-y-1"
+                  className="absolute right-0 mt-1.5 w-64 ios-glass-popover rounded-2xl border border-white/95 p-1.5 z-40 space-y-1"
                 >
                   {onOpenLineOaModal && (
                     <button
@@ -297,10 +297,10 @@ export const VaultHeaderKpiSection: React.FC<VaultHeaderKpiSectionProps> = ({
           type="button"
           whileTap={{ scale: 0.985 }}
           onClick={() => onStatusFilterChange('ALL')}
-          className={`text-left p-3 sm:p-3.5 rounded-xl border transition-all cursor-pointer ${
+          className={`text-left p-3 sm:p-3.5 rounded-2xl border cursor-pointer ${
             statusFilter === 'ALL'
-              ? 'bg-indigo-50/90 text-indigo-950 border-indigo-400 ring-2 ring-indigo-200/60'
-              : 'bg-slate-50/70 hover:bg-slate-100/70 border-slate-200/80 text-slate-900'
+              ? 'bg-gradient-to-br from-sky-50/90 via-indigo-50/90 to-pink-50/80 text-indigo-950 border-indigo-300 ring-2 ring-indigo-200/60 shadow-xs'
+              : 'bg-white/75 hover:bg-white border-white/90 text-slate-900 shadow-2xs'
           }`}
         >
           <div className="flex items-center justify-between gap-1.5">
@@ -340,10 +340,10 @@ export const VaultHeaderKpiSection: React.FC<VaultHeaderKpiSectionProps> = ({
               statusFilter === 'READY_FRESH' ? 'ALL' : 'READY_FRESH'
             )
           }
-          className={`text-left p-3 sm:p-3.5 rounded-xl border transition-all cursor-pointer ${
+          className={`text-left p-3 sm:p-3.5 rounded-2xl border cursor-pointer ${
             statusFilter === 'READY_FRESH'
-              ? 'bg-emerald-600 text-white border-emerald-600 ring-2 ring-emerald-300/60'
-              : 'bg-emerald-50/50 hover:bg-emerald-50 border-emerald-200/80 text-slate-900'
+              ? 'bg-emerald-600 text-white border-emerald-600 ring-2 ring-emerald-300/60 shadow-sm'
+              : 'bg-emerald-50/65 hover:bg-emerald-50/90 border-emerald-200/75 text-slate-900 shadow-2xs'
           }`}
         >
           <div className="flex items-center justify-between gap-1.5">
@@ -389,10 +389,10 @@ export const VaultHeaderKpiSection: React.FC<VaultHeaderKpiSectionProps> = ({
               statusFilter === 'NEW_UNTOUCHED' ? 'ALL' : 'NEW_UNTOUCHED'
             )
           }
-          className={`text-left p-3 sm:p-3.5 rounded-xl border transition-all cursor-pointer ${
+          className={`text-left p-3 sm:p-3.5 rounded-2xl border cursor-pointer ${
             statusFilter === 'NEW_UNTOUCHED'
-              ? 'bg-sky-600 text-white border-sky-600 ring-2 ring-sky-300/60'
-              : 'bg-sky-50/50 hover:bg-sky-50 border-sky-200/80 text-slate-900'
+              ? 'bg-sky-600 text-white border-sky-600 ring-2 ring-sky-300/60 shadow-sm'
+              : 'bg-sky-50/65 hover:bg-sky-50/90 border-sky-200/75 text-slate-900 shadow-2xs'
           }`}
         >
           <div className="flex items-center justify-between gap-1.5">
@@ -438,10 +438,10 @@ export const VaultHeaderKpiSection: React.FC<VaultHeaderKpiSectionProps> = ({
               statusFilter === 'RECENT_COOLDOWN' ? 'ALL' : 'RECENT_COOLDOWN'
             )
           }
-          className={`text-left p-3 sm:p-3.5 rounded-xl border transition-all cursor-pointer ${
+          className={`text-left p-3 sm:p-3.5 rounded-2xl border cursor-pointer ${
             statusFilter === 'RECENT_COOLDOWN'
-              ? 'bg-rose-600 text-white border-rose-600 ring-2 ring-rose-300/60'
-              : 'bg-rose-50/50 hover:bg-rose-50 border-rose-200/80 text-slate-900'
+              ? 'bg-rose-600 text-white border-rose-600 ring-2 ring-rose-300/60 shadow-sm'
+              : 'bg-rose-50/65 hover:bg-rose-50/90 border-rose-200/75 text-slate-900 shadow-2xs'
           }`}
         >
           <div className="flex items-center justify-between gap-1.5">

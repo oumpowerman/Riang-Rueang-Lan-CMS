@@ -1,13 +1,56 @@
 import { safeLocalStorageRemove, safeLocalStorageSet } from '../services/idbStorageService';
 
+export interface AppBuildMetadata {
+  baseVersion: string;
+  version: string;
+  shortVersion: string;
+  displayLabel: string;
+  buildEpochMs: number;
+  buildIso: string;
+  schemaEpoch: string;
+}
+
+declare const __APP_BUILD_METADATA__: AppBuildMetadata | undefined;
+
+const THAI_SHORT_MONTHS = [
+  'ม.ค.',
+  'ก.พ.',
+  'มี.ค.',
+  'เม.ย.',
+  'พ.ค.',
+  'มิ.ย.',
+  'ก.ค.',
+  'ส.ค.',
+  'ก.ย.',
+  'ต.ค.',
+  'พ.ย.',
+  'ธ.ค.',
+];
+
+const FALLBACK_METADATA: AppBuildMetadata = {
+  baseVersion: '3.6',
+  version: '3.6.20261130.232500',
+  shortVersion: 'v3.6',
+  displayLabel: 'v3.6 (30 พ.ย. 23:25)',
+  buildEpochMs: 1796109900000,
+  buildIso: '2026-11-30T16:25:00.000Z',
+  schemaEpoch: 'rrl_schema_3.6.20261130.232500',
+};
+
+const ACTIVE_BUILD_METADATA: AppBuildMetadata =
+  typeof __APP_BUILD_METADATA__ !== 'undefined' && __APP_BUILD_METADATA__?.version
+    ? __APP_BUILD_METADATA__
+    : FALLBACK_METADATA;
+
 /**
- * Authoritative Application Build & Schema Version.
- * Bumping APP_VERSION / APP_SCHEMA_EPOCH automatically forces all browsers (Chrome, Edge, Safari, Mobile PWA)
- * to purge stale local tombstones/timestamps and run a 100% Authoritative Full Pull from Cloud Firestore.
+ * Authoritative Application Build & Schema Version generated automatically on every Vite build/deploy.
  */
-export const APP_VERSION = '3.6.0';
-export const APP_BUILD_LABEL = 'v3.6.0 (2026.11.27)';
-export const APP_SCHEMA_EPOCH = 'rrl_schema_v3.6.0_20261127';
+export const APP_VERSION = ACTIVE_BUILD_METADATA.version;
+export const APP_SHORT_VERSION = ACTIVE_BUILD_METADATA.shortVersion || 'v3.6';
+export const APP_BUILD_LABEL = ACTIVE_BUILD_METADATA.displayLabel;
+export const APP_BUILD_EPOCH_MS = ACTIVE_BUILD_METADATA.buildEpochMs;
+export const APP_BUILD_ISO = ACTIVE_BUILD_METADATA.buildIso;
+export const APP_SCHEMA_EPOCH = ACTIVE_BUILD_METADATA.schemaEpoch;
 
 export const VERSION_STORAGE_KEYS = {
   LOCAL_SCHEMA_EPOCH: 'rrl_cms_local_schema_epoch_v1',
@@ -16,7 +59,46 @@ export const VERSION_STORAGE_KEYS = {
 };
 
 /**
- * Compares two semantic version strings (e.g. '3.5.0' vs '3.6.0').
+ * Converts a semantic build version string like '3.6.20261130.232510' (or existing label)
+ * into the human-readable Thai deploy format: 'v3.6 (30 พ.ย. 23:25)'.
+ */
+export function formatVersionDisplayLabel(
+  versionOrLabel?: string | null,
+  explicitLabel?: string | null
+): string {
+  if (explicitLabel && explicitLabel.includes('(')) {
+    return explicitLabel;
+  }
+  if (!versionOrLabel) {
+    return APP_BUILD_LABEL;
+  }
+  const trimmed = versionOrLabel.trim();
+  if (trimmed.includes('(')) {
+    return trimmed;
+  }
+
+  const clean = trimmed.replace(/^v/i, '');
+  const parts = clean.split('.');
+  // Format: 3.6.YYYYMMDD.HHmmss
+  if (parts.length >= 4 && parts[2].length === 8 && parts[3].length >= 4) {
+    const majorMinor = `${parts[0]}.${parts[1]}`;
+    const ymd = parts[2];
+    const hms = parts[3];
+    const monthNum = parseInt(ymd.slice(4, 6), 10);
+    const dayNum = parseInt(ymd.slice(6, 8), 10);
+    const hourStr = hms.slice(0, 2);
+    const minStr = hms.slice(2, 4);
+    const thaiMonth = THAI_SHORT_MONTHS[(monthNum || 1) - 1] || 'พ.ย.';
+    if (!Number.isNaN(dayNum)) {
+      return `v${majorMinor} (${dayNum} ${thaiMonth} ${hourStr}:${minStr})`;
+    }
+  }
+
+  return trimmed.startsWith('v') ? trimmed : `v${trimmed}`;
+}
+
+/**
+ * Compares two semantic version strings (e.g. '3.6.20261130.231000' vs '3.6.20261130.232510').
  * Returns:
  *  -1 if vA < vB
  *   0 if vA === vB
@@ -27,8 +109,8 @@ export function compareAppVersions(vA?: string | null, vB?: string | null): numb
   if (!vA) return -1;
   if (!vB) return 1;
 
-  const cleanA = vA.trim().replace(/^v/i, '').split('-')[0];
-  const cleanB = vB.trim().replace(/^v/i, '').split('-')[0];
+  const cleanA = vA.trim().replace(/^v/i, '').split(/[-(]/)[0].trim();
+  const cleanB = vB.trim().replace(/^v/i, '').split(/[-(]/)[0].trim();
 
   const partsA = cleanA.split('.').map((n) => parseInt(n, 10) || 0);
   const partsB = cleanB.split('.').map((n) => parseInt(n, 10) || 0);
@@ -41,6 +123,93 @@ export function compareAppVersions(vA?: string | null, vB?: string | null): numb
     if (numA > numB) return 1;
   }
   return 0;
+}
+
+// Live Server Version Probe State (detects new deploys via /version.json or Service Worker)
+let detectedServerBuild: AppBuildMetadata | null = null;
+let swNeedRefreshFlag = false;
+const versionListeners = new Set<() => void>();
+
+function notifyVersionListeners() {
+  versionListeners.forEach((listener) => {
+    try {
+      listener();
+    } catch {
+      // Ignore listener error
+    }
+  });
+}
+
+export function getDetectedServerBuild(): {
+  metadata: AppBuildMetadata | null;
+  swNeedRefresh: boolean;
+} {
+  return {
+    metadata: detectedServerBuild,
+    swNeedRefresh: swNeedRefreshFlag,
+  };
+}
+
+export function markServiceWorkerUpdateAvailable(): void {
+  if (!swNeedRefreshFlag) {
+    swNeedRefreshFlag = true;
+    notifyVersionListeners();
+  }
+}
+
+export function subscribeServerVersionChanges(listener: () => void): () => void {
+  versionListeners.add(listener);
+  return () => {
+    versionListeners.delete(listener);
+  };
+}
+
+/**
+ * Fetches /version.json from the server with cache-busting query string
+ * to detect if a new deployment occurred since this browser tab was opened.
+ */
+export async function probeServerDeployVersion(): Promise<AppBuildMetadata | null> {
+  if (typeof window === 'undefined' || (typeof navigator !== 'undefined' && !navigator.onLine)) {
+    return detectedServerBuild;
+  }
+
+  try {
+    const res = await fetch(`/version.json?_t=${Date.now()}`, {
+      cache: 'no-store',
+      headers: {
+        'Cache-Control': 'no-cache',
+        Pragma: 'no-cache',
+      },
+    });
+    if (!res.ok) return detectedServerBuild;
+    const data = (await res.json()) as Partial<AppBuildMetadata>;
+    if (data && typeof data.version === 'string' && data.version.length > 0) {
+      const normalized: AppBuildMetadata = {
+        baseVersion: data.baseVersion || '3.6',
+        version: data.version,
+        shortVersion: data.shortVersion || 'v3.6',
+        displayLabel:
+          data.displayLabel || formatVersionDisplayLabel(data.version),
+        buildEpochMs:
+          typeof data.buildEpochMs === 'number' ? data.buildEpochMs : Date.now(),
+        buildIso: data.buildIso || new Date().toISOString(),
+        schemaEpoch: data.schemaEpoch || `rrl_schema_${data.version}`,
+      };
+
+      const changed =
+        !detectedServerBuild ||
+        detectedServerBuild.version !== normalized.version ||
+        detectedServerBuild.displayLabel !== normalized.displayLabel;
+      detectedServerBuild = normalized;
+      if (changed) {
+        notifyVersionListeners();
+      }
+      return normalized;
+    }
+  } catch {
+    // Ignore transient network errors when probing /version.json
+  }
+  return detectedServerBuild;
 }
 
 /**

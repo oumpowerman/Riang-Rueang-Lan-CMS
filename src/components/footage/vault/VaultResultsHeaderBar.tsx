@@ -54,7 +54,7 @@ export const VaultResultsHeaderBar: React.FC<VaultResultsHeaderBarProps> = ({
   const missingPunchlineCount = punchlineCounts?.missing ?? 0;
 
   return (
-    <div className="bg-white border border-slate-200/90 rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+    <div className="ios-glass-panel border border-white/90 rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
       {/* Left: Concise Scope, Total Count & Live Missing-Punchline Readout */}
       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 min-w-0">
         {isCustomScope && (
@@ -116,7 +116,7 @@ export const VaultResultsHeaderBar: React.FC<VaultResultsHeaderBarProps> = ({
               onChange={(e) =>
                 onSortByChange(e.target.value as FootageLibrarySortBy)
               }
-              className="pl-7 pr-2.5 py-1 text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 cursor-pointer transition-colors max-w-[140px] sm:max-w-[185px] truncate"
+              className="pl-7 pr-2.5 py-1 text-xs font-semibold bg-white/75 hover:bg-white text-slate-800 border border-indigo-100/90 rounded-xl focus:outline-none focus:border-indigo-400 cursor-pointer transition-colors max-w-[140px] sm:max-w-[185px] truncate"
               title="เลือกรูปแบบการเรียงลำดับ"
               aria-label="เรียงลำดับ"
             >
@@ -141,8 +141,8 @@ export const VaultResultsHeaderBar: React.FC<VaultResultsHeaderBarProps> = ({
             onClick={onToggleSelectAllInPage}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
               isAllPaginatedSelected
-                ? 'bg-indigo-600 text-white border-indigo-600'
-                : 'bg-slate-50 hover:bg-indigo-50 text-slate-700 border-slate-200'
+                ? 'ios-primary-btn text-white border-transparent'
+                : 'bg-white/75 hover:bg-indigo-50/80 text-slate-700 border-indigo-100/90'
             }`}
           >
             {isAllPaginatedSelected ? (
@@ -157,7 +157,7 @@ export const VaultResultsHeaderBar: React.FC<VaultResultsHeaderBarProps> = ({
           </button>
         )}
 
-        <div className="flex items-center gap-0.5 p-0.5 bg-slate-100 border border-slate-200/80 rounded-xl">
+        <div className="flex items-center gap-0.5 p-0.5 bg-indigo-50/75 border border-indigo-100/80 rounded-xl">
           <button
             type="button"
             onClick={() => onViewModeChange('GRID')}

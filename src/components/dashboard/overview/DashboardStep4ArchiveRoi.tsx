@@ -64,16 +64,16 @@ export const DashboardStep4ArchiveRoi: React.FC<
       initial="enter"
       animate="center"
       exit="exit"
-      className={`bg-white border rounded-2xl p-4 sm:p-5 space-y-4 transition-colors ${
+      className={`ios-glass-panel border rounded-2xl p-4 sm:p-5 space-y-4 ${
         activeWorkflowStep === 4 && viewMode === 'FOCUS'
-          ? 'border-indigo-300/90 shadow-[0_8px_30px_rgba(99,102,241,0.08)] ring-1 ring-indigo-500/20'
-          : 'border-slate-200/90 shadow-2xs'
+          ? 'border-indigo-300/90 shadow-[0_10px_32px_rgba(99,102,241,0.12)] ring-1 ring-indigo-400/25'
+          : 'border-white/90'
       }`}
     >
       {/* Step 4 Header & Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-indigo-100/70">
         <div className="flex items-center gap-2.5">
-          <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
+          <span className="w-7 h-7 rounded-lg ios-primary-btn text-white text-xs font-bold flex items-center justify-center shrink-0">
             4
           </span>
           <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-1.5">
@@ -87,7 +87,7 @@ export const DashboardStep4ArchiveRoi: React.FC<
             <button
               type="button"
               onClick={() => handleSelectStep(3)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white/75 hover:bg-white border border-indigo-100/80 rounded-xl transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>ก่อนหน้า</span>
@@ -95,7 +95,7 @@ export const DashboardStep4ArchiveRoi: React.FC<
             <button
               type="button"
               onClick={() => handleSelectStep(1)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-indigo-700 bg-indigo-50/80 hover:bg-indigo-100/80 border border-indigo-200/80 rounded-xl transition-colors cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>เริ่มรอบใหม่</span>
@@ -106,7 +106,7 @@ export const DashboardStep4ArchiveRoi: React.FC<
 
       {/* Utilization ROI Metric Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-1">
+        <div className="p-3.5 rounded-xl bg-white/75 border border-white/90 shadow-2xs space-y-1">
           <span className="text-xs text-slate-500 font-bold inline-flex items-center gap-1.5">
             <Package className="w-3.5 h-3.5 text-slate-400" />
             <span>ผลิตแล้ว</span>
@@ -119,7 +119,7 @@ export const DashboardStep4ArchiveRoi: React.FC<
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-200/80 space-y-1">
+        <div className="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200/75 space-y-1">
           <span className="text-xs text-indigo-900 font-bold inline-flex items-center gap-1.5">
             <Repeat className="w-3.5 h-3.5 text-indigo-600" />
             <span>อัตราใช้ซ้ำ</span>
@@ -132,7 +132,7 @@ export const DashboardStep4ArchiveRoi: React.FC<
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200/80 space-y-1">
+        <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/75 space-y-1">
           <span className="text-xs text-emerald-950 font-bold inline-flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5 text-emerald-600" />
             <span>เฉลี่ยต่อคลิป</span>
@@ -162,7 +162,7 @@ export const DashboardStep4ArchiveRoi: React.FC<
                 value={episodeSearch}
                 onChange={(e) => setEpisodeSearch(e.target.value)}
                 placeholder="ค้นหา EP หรือรหัสคลิป..."
-                className="pl-8 pr-6 py-1 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-800 outline-none focus:bg-white focus:border-indigo-400 w-40 sm:w-44"
+                className="pl-8 pr-6 py-1 text-xs bg-white/75 border border-indigo-100/90 rounded-xl text-slate-800 outline-none focus:bg-white focus:border-indigo-400 w-40 sm:w-44"
               />
               {episodeSearch && (
                 <button
@@ -194,7 +194,7 @@ export const DashboardStep4ArchiveRoi: React.FC<
             filteredEpisodes.map((ep) => (
               <div
                 key={ep.id}
-                className="p-3 bg-slate-50/60 hover:bg-white border border-slate-200/80 hover:border-slate-300 rounded-xl space-y-2 transition-all"
+                className="p-3 ios-glass-card rounded-xl space-y-2 transition-all"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2 text-slate-500 font-mono tabular-nums">

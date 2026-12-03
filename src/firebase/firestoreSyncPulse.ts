@@ -6,7 +6,11 @@ import {
   sanitizeForFirestore,
 } from './firestoreBatchUtils';
 import { isQuotaExhaustedError, markFirestoreQuotaExhausted } from './firestoreErrorHandling';
-import { APP_VERSION } from '../constants/appVersion';
+import {
+  APP_BUILD_LABEL,
+  APP_VERSION,
+  compareAppVersions,
+} from '../constants/appVersion';
 
 export type SyncCollectionKey =
   | 'footages'
@@ -30,6 +34,7 @@ export interface SyncPulseMetadata {
   clipsWipedAt?: string;
   categoriesWipedAt?: string;
   minRequiredAppVersion?: string;
+  latestDeployLabel?: string;
   forceFullSyncEpoch?: string;
   totalCategories?: number;
 }
@@ -64,8 +69,10 @@ export const CLIENT_INSTANCE_ID: string =
     ? `tab_${crypto.randomUUID().slice(0, 12)}`
     : `tab_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
-// In-memory rolling cache of tombstones received from live archive_summary_stats snapshot
+// In-memory rolling cache of tombstones & highest seen Cloud version
 let cachedRecentDeletes: DeletedTombstoneRecord[] = [];
+let cachedCloudMinVersion: string | null = null;
+let cachedCloudDeployLabel: string | null = null;
 let onPulseEmittedCallback: ((mutationIso: string) => void) | null = null;
 
 // Coalescing queue for rapid back-to-back writes
@@ -96,6 +103,16 @@ export function updateCachedSyncPulse(pulse?: SyncPulseMetadata | null): void {
       (item): item is DeletedTombstoneRecord =>
         Boolean(item && typeof item.id === 'string' && typeof item.col === 'string' && typeof item.deletedAt === 'string')
     );
+  }
+  if (
+    pulse.minRequiredAppVersion &&
+    (!cachedCloudMinVersion ||
+      compareAppVersions(cachedCloudMinVersion, pulse.minRequiredAppVersion) <= 0)
+  ) {
+    cachedCloudMinVersion = pulse.minRequiredAppVersion;
+    if (pulse.latestDeployLabel) {
+      cachedCloudDeployLabel = pulse.latestDeployLabel;
+    }
   }
 }
 
@@ -236,11 +253,20 @@ async function flushPendingSyncPulse(): Promise<void> {
   const nowMs = Date.now();
   const nowIso = new Date(nowMs).toISOString();
 
+  const isOurVersionAtLeastCloud =
+    !cachedCloudMinVersion ||
+    compareAppVersions(APP_VERSION, cachedCloudMinVersion) >= 0;
+
   const basePatch: Record<string, unknown> = {
     lastMutationAt: nowIso,
     lastMutationBy: CLIENT_INSTANCE_ID,
     lastMutationType: mutationLabel || 'mutation',
-    minRequiredAppVersion: APP_VERSION,
+    ...(isOurVersionAtLeastCloud
+      ? {
+          minRequiredAppVersion: APP_VERSION,
+          latestDeployLabel: APP_BUILD_LABEL,
+        }
+      : {}),
   };
 
   if (upsertedCols.length > 0) {
@@ -322,15 +348,27 @@ async function flushPendingSyncPulse(): Promise<void> {
 /**
  * Broadcasts a global Force-Sync & Minimum-Version signal to all connected browsers (Chrome, Edge, Safari, Mobile).
  * Every open tab receiving this pulse will immediately invalidate its local cache and pull 100% fresh data from Cloud,
- * and any tab running an older code bundle will be prompted/forced to reload into the latest version.
+ * and any tab running an older code bundle will show the orange update banner.
  */
 export async function broadcastForceSyncToAllDevices(): Promise<string> {
   const nowIso = new Date().toISOString();
   const docRef = doc(db, 'system_settings', 'archive_summary_stats');
+  const bestVersion =
+    cachedCloudMinVersion &&
+    compareAppVersions(cachedCloudMinVersion, APP_VERSION) > 0
+      ? cachedCloudMinVersion
+      : APP_VERSION;
+  const bestLabel =
+    cachedCloudMinVersion &&
+    compareAppVersions(cachedCloudMinVersion, APP_VERSION) > 0
+      ? cachedCloudDeployLabel || APP_BUILD_LABEL
+      : APP_BUILD_LABEL;
+
   await setDoc(
     docRef,
     sanitizeForFirestore({
-      minRequiredAppVersion: APP_VERSION,
+      minRequiredAppVersion: bestVersion,
+      latestDeployLabel: bestLabel,
       forceFullSyncEpoch: nowIso,
       lastMutationAt: nowIso,
       lastMutationBy: CLIENT_INSTANCE_ID,

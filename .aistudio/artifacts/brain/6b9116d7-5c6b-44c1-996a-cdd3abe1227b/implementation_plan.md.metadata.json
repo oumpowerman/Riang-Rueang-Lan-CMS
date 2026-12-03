@@ -1,0 +1,6 @@
+{
+  "summary": "Implementation plan to convert the desktop Sidebar from a layout-pushing flex column into a non-disruptive floating overlay with a subtle iOS frosted glass backdrop blur, hover intent debounce, and instant collapse on selection.",
+  "updatedAt": "2026-12-02T17:26:19.459460601Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

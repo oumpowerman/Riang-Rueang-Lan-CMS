@@ -88,16 +88,16 @@ export const DashboardStep3CategoryAssembly: React.FC<
       initial="enter"
       animate="center"
       exit="exit"
-      className={`bg-white border rounded-2xl p-4 sm:p-5 space-y-4 transition-colors ${
+      className={`ios-glass-panel border rounded-2xl p-4 sm:p-5 space-y-4 ${
         activeWorkflowStep === 3 && viewMode === 'FOCUS'
-          ? 'border-indigo-300/90 shadow-[0_8px_30px_rgba(99,102,241,0.08)] ring-1 ring-indigo-500/20'
-          : 'border-slate-200/90 shadow-2xs'
+          ? 'border-indigo-300/90 shadow-[0_10px_32px_rgba(99,102,241,0.12)] ring-1 ring-indigo-400/25'
+          : 'border-white/90'
       }`}
     >
       {/* Step 3 Header & Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-indigo-100/70">
         <div className="flex items-center gap-2.5">
-          <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
+          <span className="w-7 h-7 rounded-lg ios-primary-btn text-white text-xs font-bold flex items-center justify-center shrink-0">
             3
           </span>
           <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-1.5">
@@ -111,7 +111,7 @@ export const DashboardStep3CategoryAssembly: React.FC<
             <button
               type="button"
               onClick={() => handleSelectStep(2)}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white/75 hover:bg-white border border-indigo-100/80 rounded-xl transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>ก่อนหน้า</span>
@@ -119,7 +119,7 @@ export const DashboardStep3CategoryAssembly: React.FC<
             <button
               type="button"
               onClick={() => handleSelectStep(4)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-2xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white ios-primary-btn rounded-xl transition-opacity hover:opacity-95 cursor-pointer"
             >
               <span>ถัดไป: คลัง EP</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -141,7 +141,7 @@ export const DashboardStep3CategoryAssembly: React.FC<
       {/* Filter, Search & Sort for Category Matrix */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100/90 rounded-xl w-fit">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-indigo-50/75 border border-indigo-100/70 rounded-xl w-fit">
           {(
             [
               { id: 'ALL', label: `ทั้งหมด (${categoryMatrix.length})` },
@@ -180,7 +180,7 @@ export const DashboardStep3CategoryAssembly: React.FC<
               value={categorySearch}
               onChange={(e) => setCategorySearch(e.target.value)}
               placeholder="ค้นหาหมวดหมู่..."
-              className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-800 outline-none focus:bg-white focus:border-indigo-400"
+              className="w-full pl-8 pr-7 py-1.5 text-xs bg-white/75 border border-indigo-100/90 rounded-xl text-slate-800 outline-none focus:bg-white focus:border-indigo-400"
             />
             {categorySearch && (
               <button
@@ -193,7 +193,7 @@ export const DashboardStep3CategoryAssembly: React.FC<
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs">
+          <div className="flex items-center gap-1.5 bg-white/75 border border-indigo-100/90 rounded-xl px-2.5 py-1.5 text-xs">
             <ArrowUpDown className="w-3.5 h-3.5 text-slate-500 shrink-0" />
             <select
               value={categorySortMode}
@@ -243,8 +243,8 @@ export const DashboardStep3CategoryAssembly: React.FC<
                 }
                 className={`rounded-2xl p-3.5 cursor-pointer transition-all flex flex-col justify-between gap-3 border ${
                   isSelectedOnDashboard
-                    ? 'bg-indigo-50/40 border-indigo-500 ring-2 ring-indigo-500/20 shadow-sm'
-                    : 'bg-white hover:bg-slate-50/70 border-slate-200/90 shadow-2xs'
+                    ? 'bg-indigo-50/75 border-indigo-400 ring-2 ring-indigo-400/25 shadow-sm'
+                    : 'ios-glass-card'
                 }`}
               >
                 <div className="space-y-2">
@@ -283,7 +283,7 @@ export const DashboardStep3CategoryAssembly: React.FC<
                 </div>
 
                 {/* 4-Color Status Counts */}
-                <div className="grid grid-cols-4 gap-1 text-center font-mono tabular-nums text-xs bg-slate-100/80 p-1.5 rounded-xl border border-slate-200/60">
+                <div className="grid grid-cols-4 gap-1 text-center font-mono tabular-nums text-xs bg-white/70 p-1.5 rounded-xl border border-indigo-100/70">
                   <div title="คลิปใหม่" className="flex flex-col items-center">
                     <Sparkles className="w-3 h-3 text-sky-600 mb-0.5" />
                     <div className="font-bold text-sky-700">{stat.newCount}</div>
@@ -303,14 +303,14 @@ export const DashboardStep3CategoryAssembly: React.FC<
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex items-center justify-between gap-1.5 pt-2 border-t border-slate-100 text-xs">
+                <div className="flex items-center justify-between gap-1.5 pt-2 border-t border-indigo-100/60 text-xs">
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       handleOpenCategoryInVault(stat.tag.id);
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/80 hover:bg-indigo-50/80 border border-indigo-100/80 text-slate-700 font-bold transition-colors cursor-pointer"
                   >
                     <FolderOpen className="w-3.5 h-3.5" />
                     <span>คลัง ({stat.totalCount})</span>
@@ -323,7 +323,7 @@ export const DashboardStep3CategoryAssembly: React.FC<
                         e.stopPropagation();
                         launchEpisodeBuilderForCategory(stat.tag.id);
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl ios-primary-btn text-white font-bold transition-opacity hover:opacity-95 cursor-pointer"
                     >
                       <Rocket className="w-3.5 h-3.5" />
                       <span>จัด 5 อันดับ</span>

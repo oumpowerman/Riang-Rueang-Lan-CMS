@@ -72,16 +72,16 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
     : actionFilter;
 
   return (
-    <div className="bg-white border border-slate-200/90 rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shadow-2xs">
+    <div className="ios-glass-panel border border-white/90 rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
       {/* Left: Search Input */}
       <div className="relative flex-1 min-w-[200px]">
-        <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <Search className="w-4 h-4 text-indigo-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="ค้นหารหัส หรือชื่อคลิป..."
-          className="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:bg-white transition-colors"
+          className="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm bg-white/75 border border-indigo-100/90 rounded-xl focus:outline-none focus:border-indigo-400 focus:bg-white transition-colors"
         />
         {searchQuery && (
           <button
@@ -99,7 +99,7 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
       {/* Right: Non-Duplicate Action/Recipe Filter + Single Global Reset Button */}
       <div className="flex flex-wrap items-center gap-2 shrink-0">
         <div className="inline-flex items-center gap-1.5 flex-1 sm:flex-initial">
-          <Filter className="w-3.5 h-3.5 text-slate-400 hidden sm:inline shrink-0" />
+          <Filter className="w-3.5 h-3.5 text-indigo-400 hidden sm:inline shrink-0" />
           <select
             value={selectActionValue}
             onChange={(e) =>
@@ -107,8 +107,8 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
             }
             className={`w-full sm:w-auto px-2.5 py-1.5 text-xs font-semibold border rounded-xl focus:outline-none cursor-pointer truncate transition-colors ${
               selectActionValue !== 'ALL'
-                ? 'bg-indigo-50 border-indigo-300 text-indigo-900 focus:border-indigo-500'
-                : 'bg-slate-50 border-slate-200 text-slate-800 focus:border-indigo-500'
+                ? 'bg-indigo-50/90 border-indigo-300 text-indigo-900 focus:border-indigo-500'
+                : 'bg-white/75 border-indigo-100/90 text-slate-800 focus:border-indigo-400'
             }`}
             aria-label="ตัวกรองเงื่อนไข"
           >
@@ -124,7 +124,7 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
           <button
             type="button"
             onClick={onResetFilters}
-            className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-rose-600 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-rose-600 hover:text-rose-800 bg-rose-50/85 hover:bg-rose-100/90 border border-rose-200/70 rounded-xl transition-colors whitespace-nowrap cursor-pointer"
             title="ล้างตัวกรองทั้งหมด"
           >
             <RotateCcw className="w-3.5 h-3.5 shrink-0" />

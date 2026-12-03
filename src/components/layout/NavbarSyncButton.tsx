@@ -7,6 +7,7 @@ import {
   UploadCloud,
 } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
+import { APP_BUILD_LABEL, APP_SHORT_VERSION } from '../../constants/appVersion';
 
 interface NavbarSyncButtonProps {
   compact?: boolean;
@@ -31,11 +32,13 @@ export const NavbarSyncButton: React.FC<NavbarSyncButtonProps> = ({
     outbox,
     drift,
     isOnline,
-    appVersion,
-    cloudRequiredVersion,
+    appVersionLabel,
+    cloudRequiredVersionLabel,
     isOutdatedVersion,
     lastSyncedAt,
   } = syncHealth;
+
+  const displayVersionLabel = appVersionLabel || APP_BUILD_LABEL;
 
   const isSpinning = status === 'syncing';
   const hasAttention =
@@ -44,40 +47,42 @@ export const NavbarSyncButton: React.FC<NavbarSyncButtonProps> = ({
     status === 'outbox_pending' ||
     status === 'offline_or_quota';
 
-  // Default: Affirmative Synced State (Light Pastel Emerald)
+  // Default: Affirmative Synced State (Light Pastel Emerald Glass)
   let label = 'ซิงก์แล้ว';
   let toneClass =
-    'bg-emerald-50/80 hover:bg-emerald-100/80 text-emerald-800 hover:text-emerald-900 border-emerald-200/90 hover:border-emerald-300';
-  let tooltip = `ระบบ v${appVersion} · ข้อมูลในเครื่องตรงกับ Cloud สมบูรณ์ (ซิงก์ล่าสุด ${formatShortTime(
+    'bg-emerald-50/75 hover:bg-emerald-100/80 text-emerald-800 hover:text-emerald-950 border-emerald-200/80 hover:border-emerald-300 shadow-2xs';
+  let tooltip = `ระบบ ${displayVersionLabel} · ข้อมูลในเครื่องตรงกับ Cloud สมบูรณ์ (ซิงก์ล่าสุด ${formatShortTime(
     lastSyncedAt
   )}) — คลิกเพื่อดูศูนย์ซิงก์ข้อมูล`;
 
   if (status === 'syncing') {
     label = 'กำลังซิงก์...';
     toneClass =
-      'bg-indigo-50 hover:bg-indigo-100/80 text-indigo-700 hover:text-indigo-800 border-indigo-200/90';
-    tooltip = `ระบบ v${appVersion} · กำลังส่ง/ดึงข้อมูลกับ Cloud...`;
+      'bg-indigo-50/80 hover:bg-indigo-100/80 text-indigo-700 hover:text-indigo-900 border-indigo-200/80 shadow-2xs';
+    tooltip = `ระบบ ${displayVersionLabel} · กำลังส่ง/ดึงข้อมูลกับ Cloud...`;
   } else if (status === 'offline_or_quota') {
     label = !isOnline ? 'ออฟไลน์' : 'เต็มโควตา';
     toneClass =
-      'bg-rose-50 hover:bg-rose-100/80 text-rose-700 hover:text-rose-800 border-rose-200';
+      'bg-rose-50/80 hover:bg-rose-100/85 text-rose-700 hover:text-rose-900 border-rose-200/90 shadow-2xs';
     tooltip = !isOnline
       ? 'อุปกรณ์กำลังออฟไลน์ — คลิกเพื่อดูสถานะคิวรอส่ง'
       : 'ติดเพดานโควตา Firestore รายวัน — คลิกเพื่อดูรายละเอียดและคิวรอส่ง';
   } else if (isOutdatedVersion) {
-    label = `อัปเดต v${cloudRequiredVersion}`;
+    label = 'มีเวอร์ชันใหม่ · กดอัปเดต';
     toneClass =
-      'bg-amber-50 hover:bg-amber-100/80 text-amber-800 hover:text-amber-900 border-amber-200';
-    tooltip = `เบราว์เซอร์นี้ยังเป็น v${appVersion} (เวอร์ชันล่าสุดคือ v${cloudRequiredVersion}) — คลิกเพื่อล้างแคชและอัปเดตทันที`;
+      'bg-amber-50/90 hover:bg-amber-100/90 text-amber-900 hover:text-amber-950 border-amber-300/90 shadow-2xs';
+    tooltip = `เบราว์เซอร์นี้คือ ${displayVersionLabel} (มีเวอร์ชันใหม่ ${
+      cloudRequiredVersionLabel || 'ล่าสุด'
+    }) — คลิกเพื่อล้างแคชและอัปเดตเวอร์ชัน`;
   } else if (status === 'outbox_pending') {
     label = `รอส่ง ${outbox.count}`;
     toneClass =
-      'bg-amber-50 hover:bg-amber-100/80 text-amber-800 hover:text-amber-900 border-amber-200';
+      'bg-amber-50/85 hover:bg-amber-100/85 text-amber-800 hover:text-amber-950 border-amber-200/90 shadow-2xs';
     tooltip = `มี ${outbox.count} รายการรอส่งขึ้น Cloud อัตโนมัติ — คลิกเพื่อตรวจสอบหรือส่งทันที`;
   } else if (status === 'drift_detected') {
     label = 'ยอดไม่ตรง';
     toneClass =
-      'bg-amber-50 hover:bg-amber-100/80 text-amber-800 hover:text-amber-900 border-amber-200';
+      'bg-amber-50/85 hover:bg-amber-100/85 text-amber-800 hover:text-amber-950 border-amber-200/90 shadow-2xs';
     tooltip = `พบยอดข้อมูลในเครื่องต่างจาก Cloud (${drift.totalAbsDiff} รายการ) — คลิกเพื่อกดรีเฟรชดึงข้อมูลล่าสุด`;
   }
 
@@ -114,6 +119,9 @@ export const NavbarSyncButton: React.FC<NavbarSyncButtonProps> = ({
         className={`relative min-w-[36px] min-h-[36px] px-2 rounded-xl border inline-flex items-center justify-center gap-1 transition-colors cursor-pointer shrink-0 ${toneClass}`}
       >
         {renderIcon('w-4 h-4')}
+        <span className="font-mono tabular-nums text-[10px] font-bold leading-none hidden min-[420px]:inline">
+          {isOutdatedVersion ? 'อัปเดต' : APP_SHORT_VERSION}
+        </span>
         {outbox.count > 0 && (
           <span className="font-mono tabular-nums text-[10px] font-bold leading-none">
             {outbox.count}
@@ -141,8 +149,11 @@ export const NavbarSyncButton: React.FC<NavbarSyncButtonProps> = ({
     >
       {renderIcon('w-4 h-4')}
       <span className="font-medium tracking-tight">{label}</span>
-      <span className="text-[10px] font-mono tabular-nums opacity-70">
-        v{appVersion}
+      <span aria-hidden="true" className="opacity-40">
+        ·
+      </span>
+      <span className="text-[11px] font-mono tabular-nums opacity-85">
+        {displayVersionLabel}
       </span>
     </button>
   );

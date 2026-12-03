@@ -87,55 +87,55 @@ const COMPLETENESS_TABS: Array<{
     label: 'ทั้งหมด',
     mobileLabel: 'ทั้งหมด',
     titleHint: 'แสดงคลิปทั้งหมดตามเงื่อนไขที่เลือก',
-    activeBg: 'bg-[#FFFDF9]',
-    activeText: 'text-[#2D2926]',
-    activeBorder: 'border-[#C5AB84]',
-    countBg: 'bg-[#EFE8DC]',
-    countText: 'text-[#5C5349]',
+    activeBg: 'bg-white/95',
+    activeText: 'text-slate-900',
+    activeBorder: 'border-indigo-300/90',
+    countBg: 'bg-indigo-100/80',
+    countText: 'text-indigo-800',
   },
   {
     id: 'COMPLETE',
     label: 'พร้อมสมบูรณ์',
     mobileLabel: 'พร้อม',
     titleHint: 'ครบ 5 ฟุต ชื่อ 5 อันดับ และมีลิงก์ Master Drive จริง',
-    activeBg: 'bg-[#E8F3E8]',
-    activeText: 'text-[#224A2D]',
-    activeBorder: 'border-[#9EC49C]',
-    countBg: 'bg-[#D3E8D3]',
-    countText: 'text-[#224A2D]',
+    activeBg: 'bg-emerald-50/90',
+    activeText: 'text-emerald-900',
+    activeBorder: 'border-emerald-300/90',
+    countBg: 'bg-emerald-100/90',
+    countText: 'text-emerald-800',
   },
   {
     id: 'INCOMPLETE',
     label: 'ข้อมูลหรือลิงก์ไม่ครบ',
     mobileLabel: 'ไม่ครบ',
     titleHint: 'ขาดลิงก์ Drive ฟุตไม่ครบ 5 หรือชื่อยังไม่มาตรฐาน',
-    activeBg: 'bg-[#FAF0E1]',
-    activeText: 'text-[#7A3F17]',
-    activeBorder: 'border-[#E5CFA6]',
-    countBg: 'bg-[#F2DEC1]',
-    countText: 'text-[#7A3F17]',
+    activeBg: 'bg-amber-50/90',
+    activeText: 'text-amber-900',
+    activeBorder: 'border-amber-300/90',
+    countBg: 'bg-amber-100/90',
+    countText: 'text-amber-800',
   },
   {
     id: 'INCOMPLETE_FOOTAGE',
     label: 'ฟุตไม่ครบ 5',
     mobileLabel: 'ฟุต < 5',
     titleHint: 'ใส่ฟุตเทจน้อยกว่า 5 สล็อต (0-4 ฟุต)',
-    activeBg: 'bg-[#FBECE8]',
-    activeText: 'text-[#7E3224]',
-    activeBorder: 'border-[#E7BDBA]',
-    countBg: 'bg-[#F4D7D0]',
-    countText: 'text-[#7E3224]',
+    activeBg: 'bg-rose-50/90',
+    activeText: 'text-rose-900',
+    activeBorder: 'border-rose-300/90',
+    countBg: 'bg-rose-100/90',
+    countText: 'text-rose-800',
   },
   {
     id: 'NEEDS_STANDARD_FIX',
     label: 'ต้องปรับมาตรฐานชื่อ/สล็อต',
     mobileLabel: 'ต้องแก้',
     titleHint: 'ยังไม่ตั้งชื่อ ชื่อไม่เป็น "5 อันดับ" หรือฟุตไม่ครบ 5',
-    activeBg: 'bg-[#FDF2E9]',
-    activeText: 'text-[#8A4A18]',
-    activeBorder: 'border-[#E8C2A0]',
-    countBg: 'bg-[#F7DEC6]',
-    countText: 'text-[#8A4A18]',
+    activeBg: 'bg-orange-50/90',
+    activeText: 'text-orange-900',
+    activeBorder: 'border-orange-300/90',
+    countBg: 'bg-orange-100/90',
+    countText: 'text-orange-800',
   },
 ];
 
@@ -216,7 +216,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
       return (
         <CheckCircle2
           className={`w-3.5 h-3.5 shrink-0 ${
-            isActive ? 'text-[#2E7D32]' : 'text-[#738A74]'
+            isActive ? 'text-emerald-600' : 'text-emerald-500/70'
           }`}
         />
       );
@@ -225,7 +225,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
       return (
         <AlertTriangle
           className={`w-3.5 h-3.5 shrink-0 ${
-            isActive ? 'text-[#B56722]' : 'text-[#A08164]'
+            isActive ? 'text-amber-600' : 'text-amber-500/70'
           }`}
         />
       );
@@ -234,7 +234,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
       return (
         <Film
           className={`w-3.5 h-3.5 shrink-0 ${
-            isActive ? 'text-[#A63D2C]' : 'text-[#9F7870]'
+            isActive ? 'text-rose-600' : 'text-rose-500/70'
           }`}
         />
       );
@@ -243,7 +243,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
       return (
         <Wrench
           className={`w-3.5 h-3.5 shrink-0 ${
-            isActive ? 'text-[#8A4A18]' : 'text-[#9F7D62]'
+            isActive ? 'text-orange-600' : 'text-orange-500/70'
           }`}
         />
       );
@@ -251,7 +251,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
     return (
       <Layers
         className={`w-3.5 h-3.5 shrink-0 ${
-          isActive ? 'text-[#6B4616]' : 'text-[#8C8277]'
+          isActive ? 'text-indigo-600' : 'text-slate-400'
         }`}
       />
     );
@@ -279,23 +279,23 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
   const showContextualRow = isAdvancedOpen;
 
   return (
-    <div className="bg-[#FDFBF7] border border-[#E8DFD3] rounded-2xl p-3.5 shadow-2xs space-y-2.5">
+    <div className="ios-glass-panel border border-white/90 rounded-2xl p-3.5 space-y-2.5">
       {/* Row 1: Search Input + 3-Tier Tag Drawer + Sub-filter Trigger */}
       <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="w-4 h-4 text-[#8C8277] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="ค้นหา EP, ชื่อรายการ, แท็ก หรือรหัสฟุต..."
-            className="w-full pl-9 pr-8 py-2 text-xs sm:text-[13px] bg-[#FAF7F2] border border-[#E2D8C9] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#D5C2A5]/40 focus:border-[#C5AB84] focus:bg-[#FFFDF9] text-[#2D2926] placeholder:text-[#968B7E] transition-colors"
+            className="w-full pl-9 pr-8 py-2 text-xs sm:text-[13px] bg-white/80 border border-indigo-100/90 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-indigo-300/35 focus:border-indigo-400 focus:bg-white text-slate-900 placeholder:text-slate-400 transition-colors"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#8C8277] hover:text-[#2D2926] hover:bg-[#EFE9DF] transition-colors cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-indigo-50 transition-colors cursor-pointer"
               aria-label="ล้างคำค้นหา"
             >
               <X className="w-3.5 h-3.5" />
@@ -310,15 +310,15 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
               onClick={onToggleThreeTierDrawer}
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
                 isThreeTierDrawerOpen || selectedFootageTagIds.length > 0
-                  ? 'bg-[#E8F3E8] text-[#224A2D] border-[#9EC49C] shadow-2xs'
-                  : 'bg-[#FAF7F2] text-[#5C5349] border-[#E2D8C9] hover:bg-[#F4EFE6] hover:text-[#2D2926]'
+                  ? 'bg-indigo-50/90 text-indigo-900 border-indigo-300/90 shadow-2xs'
+                  : 'bg-white/75 text-slate-700 border-indigo-100/90 hover:bg-white hover:text-slate-900'
               }`}
               title="กรองด้วยแท็กฟุตเทจ 3 ชั้น"
             >
-              <Tag className="w-3.5 h-3.5 text-[#2D633B] shrink-0" />
+              <Tag className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
               <span>แท็ก 3 ชั้น</span>
               {selectedFootageTagIds.length > 0 && (
-                <span className="px-1.5 py-0.2 rounded-md bg-[#CFE6CF] text-[#1D4227] font-mono tabular-nums text-[11px] font-bold">
+                <span className="px-1.5 py-0.2 rounded-md bg-indigo-200/80 text-indigo-900 font-mono tabular-nums text-[11px] font-bold">
                   {selectedFootageTagIds.length}
                 </span>
               )}
@@ -337,14 +337,14 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
             onClick={() => setIsAdvancedOpen((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
               showContextualRow
-                ? 'bg-[#FAF2E1] text-[#6B4616] border-[#DEC190]'
-                : 'bg-[#FAF7F2] text-[#5C5349] border-[#E2D8C9] hover:bg-[#F4EFE6] hover:text-[#2D2926]'
+                ? 'bg-purple-50/90 text-purple-900 border-purple-300/90'
+                : 'bg-white/75 text-slate-700 border-indigo-100/90 hover:bg-white hover:text-slate-900'
             }`}
           >
-            <Filter className="w-3.5 h-3.5 text-[#8A5A22]" />
+            <Filter className="w-3.5 h-3.5 text-purple-600" />
             <span>ตัวกรองย่อย</span>
             {activeSecondaryCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-md bg-[#E6D0A7] text-[#59380E] font-mono tabular-nums text-[11px] font-bold">
+              <span className="px-1.5 py-0.2 rounded-md bg-purple-200/80 text-purple-900 font-mono tabular-nums text-[11px] font-bold">
                 {activeSecondaryCount}
               </span>
             )}
@@ -385,10 +385,10 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
             }}
             className="overflow-hidden"
           >
-            <div className="pt-2.5 border-t border-[#EFE8DC] flex flex-wrap items-center gap-x-4 gap-y-2.5 bg-[#FAF6EE]/70 -mx-3.5 px-3.5 py-2.5">
+            <div className="pt-2.5 border-t border-indigo-100/70 flex flex-wrap items-center gap-x-4 gap-y-2.5 bg-indigo-50/35 -mx-3.5 px-3.5 py-2.5">
               {/* Archive Category Dropdown */}
               <div className="flex items-center gap-1.5 min-w-0">
-                <span className="text-xs font-semibold text-[#785324] whitespace-nowrap">
+                <span className="text-xs font-semibold text-indigo-800 whitespace-nowrap">
                   หมวด:
                 </span>
                 <select
@@ -398,7 +398,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
                     onCategoryChange('ALL');
                   }}
                   aria-label="กรองตามหมวดคลังคลิป"
-                  className="bg-[#FFFDF9] border border-[#DFD4C3] rounded-lg px-2.5 py-1 text-xs font-semibold text-[#2D2926] focus:outline-hidden focus:border-[#C5AB84] cursor-pointer max-w-[210px] truncate tabular-nums"
+                  className="bg-white/90 border border-indigo-100/90 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-800 focus:outline-hidden focus:border-indigo-400 cursor-pointer max-w-[210px] truncate tabular-nums"
                 >
                   <option value="ALL">
                     ทุกหมวด ({episodes.length.toLocaleString()})
@@ -413,14 +413,14 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
 
               {/* 5-Rank Series Dropdown */}
               <div className="flex items-center gap-1.5 min-w-0">
-                <span className="text-xs font-semibold text-[#244B2F] whitespace-nowrap">
+                <span className="text-xs font-semibold text-emerald-800 whitespace-nowrap">
                   รายการ:
                 </span>
                 <select
                   value={categoryFilter}
                   onChange={(e) => onCategoryChange(e.target.value)}
                   aria-label="กรองตามรายการ 5 อันดับ"
-                  className="bg-[#FFFDF9] border border-[#DFD4C3] rounded-lg px-2.5 py-1 text-xs font-semibold text-[#2D2926] focus:outline-hidden focus:border-[#9EC49C] cursor-pointer max-w-[230px] truncate tabular-nums"
+                  className="bg-white/90 border border-indigo-100/90 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-800 focus:outline-hidden focus:border-indigo-400 cursor-pointer max-w-[230px] truncate tabular-nums"
                 >
                   <option value="ALL">
                     ทั้งหมด ({categoriesInGroup.length} รายการ)
@@ -435,10 +435,10 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
 
               {/* Production Target */}
               <div className="flex items-center gap-1.5">
-                <span className="text-xs font-semibold text-[#6E665E] whitespace-nowrap">
+                <span className="text-xs font-semibold text-slate-600 whitespace-nowrap">
                   รูปแบบ:
                 </span>
-                <div className="inline-flex items-center gap-0.5 bg-[#F2ECE1] p-0.5 rounded-lg border border-[#E2D8C9]">
+                <div className="inline-flex items-center gap-0.5 bg-indigo-50/80 p-0.5 rounded-lg border border-indigo-100/90">
                   {(
                     [
                       { id: 'ALL', label: 'ทั้งหมด' },
@@ -454,8 +454,8 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
                         onClick={() => onProductionTargetChange(item.id)}
                         className={`px-2 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                           isActive
-                            ? 'bg-[#FFFDF9] text-[#2D2926] shadow-2xs border border-[#D5C7B2]'
-                            : 'text-[#6E665E] hover:text-[#2D2926] border border-transparent'
+                            ? 'bg-white text-indigo-950 shadow-2xs border border-indigo-200/80'
+                            : 'text-slate-600 hover:text-slate-900 border border-transparent'
                         }`}
                       >
                         {item.label}
@@ -467,14 +467,14 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
 
               {availableSubcategories.length > 0 && (
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-semibold text-[#6E665E] whitespace-nowrap">
+                  <span className="text-xs font-semibold text-slate-600 whitespace-nowrap">
                     หมวดย่อย:
                   </span>
                   <select
                     value={subcategoryFilter}
                     onChange={(e) => onSubcategoryChange(e.target.value)}
                     aria-label="กรองตามหมวดย่อย"
-                    className="bg-[#FFFDF9] border border-[#DFD4C3] rounded-lg px-2.5 py-1 text-xs font-semibold text-[#2D2926] focus:outline-hidden focus:border-[#C5AB84] cursor-pointer max-w-[200px] truncate"
+                    className="bg-white/90 border border-indigo-100/90 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-800 focus:outline-hidden focus:border-indigo-400 cursor-pointer max-w-[200px] truncate"
                   >
                     <option value="ALL">
                       ทั้งหมด ({availableSubcategories.length})
@@ -493,7 +493,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
       </AnimatePresence>
 
       {/* Row 2: Unified Status Dropdown + Count (Left) & Sort + View Switcher (Right) */}
-      <div className="pt-2.5 border-t border-[#EFE8DC] flex flex-wrap items-center justify-between gap-2">
+      <div className="pt-2.5 border-t border-indigo-100/70 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <div ref={statusMenuRef} className="relative">
             <button
@@ -505,20 +505,20 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
                 completenessFilter !== 'ALL'
                   ? `${activeStatusTab.activeBg} ${activeStatusTab.activeText} ${activeStatusTab.activeBorder} shadow-2xs`
                   : isStatusMenuOpen
-                  ? 'bg-[#FFFDF9] text-[#2D2926] border-[#C5AB84] shadow-2xs'
-                  : 'bg-[#FAF7F2] text-[#2D2926] border-[#E5DDD0] hover:bg-[#F3EDE2]'
+                  ? 'bg-white text-slate-900 border-indigo-300 shadow-2xs'
+                  : 'bg-white/75 text-slate-800 border-indigo-100/90 hover:bg-white'
               }`}
               title={activeStatusTab.titleHint}
             >
               {renderStatusIcon(activeStatusTab.id, true)}
-              <span className="text-[#787066] font-medium">สถานะ:</span>
+              <span className="text-slate-500 font-medium">สถานะ:</span>
               <span className="sm:hidden">{activeStatusTab.mobileLabel}</span>
               <span className="hidden sm:inline">{activeStatusTab.label}</span>
               <span
                 className={`px-1.5 py-0.2 rounded-md text-[10px] sm:text-[11px] font-mono tabular-nums font-bold ${
                   completenessFilter !== 'ALL'
                     ? `${activeStatusTab.countBg} ${activeStatusTab.countText}`
-                    : 'bg-[#EDE6DA] text-[#5C5349]'
+                    : 'bg-indigo-100/80 text-indigo-800'
                 }`}
               >
                 {activeStatusCount.toLocaleString()}
@@ -539,7 +539,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -4, scale: 0.98 }}
                   transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute left-0 top-full mt-1.5 z-40 w-[300px] sm:w-[340px] max-w-[calc(100vw-2rem)] bg-[#FFFDF9] border border-[#DFD4C3] rounded-2xl shadow-lg p-1.5 space-y-1"
+                  className="absolute left-0 top-full mt-1.5 z-40 w-[300px] sm:w-[340px] max-w-[calc(100vw-2rem)] ios-glass-popover border border-white/90 rounded-2xl p-1.5 space-y-1"
                 >
                   {COMPLETENESS_TABS.map((tab) => {
                     const isSelected = completenessFilter === tab.id;
@@ -558,14 +558,14 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
                         className={`w-full flex items-start gap-2.5 px-2.5 py-2 rounded-xl text-left transition-colors cursor-pointer border ${
                           isSelected
                             ? `${tab.activeBg} ${tab.activeBorder}`
-                            : 'border-transparent hover:bg-[#FAF6EE]'
+                            : 'border-transparent hover:bg-indigo-50/60'
                         }`}
                       >
                         <span
                           className={`mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border ${
                             isSelected
                               ? `${tab.countBg} border-transparent`
-                              : 'bg-[#FAF7F2] border-[#E8DFD3]'
+                              : 'bg-white/80 border-indigo-100/90'
                           }`}
                         >
                           {renderStatusIcon(tab.id, true)}
@@ -575,7 +575,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
                           <div className="flex items-center justify-between gap-2">
                             <span
                               className={`text-xs font-bold truncate ${
-                                isSelected ? tab.activeText : 'text-[#2D2926]'
+                                isSelected ? tab.activeText : 'text-slate-900'
                               }`}
                             >
                               {tab.label}
@@ -586,7 +586,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
                                 className={`px-1.5 py-0.2 rounded-md text-[10px] sm:text-[11px] font-mono tabular-nums font-bold ${
                                   isSelected
                                     ? `${tab.countBg} ${tab.countText}`
-                                    : 'bg-[#EFE8DC] text-[#5C5349]'
+                                    : 'bg-indigo-50/90 text-indigo-800'
                                 }`}
                               >
                                 {count.toLocaleString()}
@@ -598,7 +598,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
                               )}
                             </div>
                           </div>
-                          <p className="text-[11px] text-[#787066] leading-snug mt-0.5">
+                          <p className="text-[11px] text-slate-500 leading-snug mt-0.5">
                             {tab.titleHint}
                           </p>
                         </div>
@@ -610,12 +610,12 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
             </AnimatePresence>
           </div>
 
-          <div className="text-xs text-[#6E665E] font-mono tabular-nums whitespace-nowrap">
+          <div className="text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap">
             <span>พบ </span>
-            <strong className="text-[#224A2D] font-bold">
+            <strong className="text-indigo-800 font-bold">
               {filteredCount.toLocaleString()}
             </strong>
-            <span className="hidden sm:inline text-[#9C9286]">
+            <span className="hidden sm:inline text-slate-400">
               {' '}
               / {totalCount.toLocaleString()}
             </span>
@@ -623,15 +623,15 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0 ml-auto">
-          <div className="inline-flex items-center gap-1 bg-[#FAF7F2] border border-[#E5DDD0] rounded-xl px-2.5 py-1.5">
-            <ArrowUpDown className="w-3.5 h-3.5 text-[#8A7E70] shrink-0" />
-            <span className="hidden sm:inline text-xs font-medium text-[#787066] whitespace-nowrap">
+          <div className="inline-flex items-center gap-1 bg-white/75 border border-indigo-100/90 rounded-xl px-2.5 py-1.5">
+            <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <span className="hidden sm:inline text-xs font-medium text-slate-500 whitespace-nowrap">
               เรียง:
             </span>
             <select
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value as SortOption)}
-              className="bg-transparent text-xs font-bold text-[#2D2926] focus:outline-hidden cursor-pointer max-w-[135px] sm:max-w-none truncate"
+              className="bg-transparent text-xs font-bold text-slate-800 focus:outline-hidden cursor-pointer max-w-[135px] sm:max-w-none truncate"
             >
               <option value="DATE_DESC">ล่าสุด</option>
               <option value="DATE_ASC">เก่าสุด</option>
@@ -644,22 +644,22 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
             </select>
           </div>
 
-          <div className="flex items-center gap-0.5 bg-[#F4EFE6] p-1 rounded-xl border border-[#E5DDD0]">
+          <div className="flex items-center gap-0.5 bg-indigo-50/75 p-1 rounded-xl border border-indigo-100/80">
             <button
               type="button"
               onClick={() => onViewModeChange('CARDS')}
               title="การ์ด"
               className={`relative inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 ${
                 viewMode === 'CARDS'
-                  ? 'text-[#224A2D]'
-                  : 'text-[#6E665E] hover:text-[#2D2926]'
+                  ? 'text-indigo-950'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {viewMode === 'CARDS' && (
                 <motion.span
                   layoutId="archiveViewModePill"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-lg bg-[#FFFDF9] border border-[#D8CEBE] shadow-2xs"
+                  className="absolute inset-0 rounded-lg bg-white border border-indigo-200/80 shadow-2xs"
                 />
               )}
               <LayoutGrid className="relative z-10 w-3.5 h-3.5" />
@@ -671,15 +671,15 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
               title="ตาราง"
               className={`relative inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 ${
                 viewMode === 'TABLE'
-                  ? 'text-[#224A2D]'
-                  : 'text-[#6E665E] hover:text-[#2D2926]'
+                  ? 'text-indigo-950'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {viewMode === 'TABLE' && (
                 <motion.span
                   layoutId="archiveViewModePill"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-lg bg-[#FFFDF9] border border-[#D8CEBE] shadow-2xs"
+                  className="absolute inset-0 rounded-lg bg-white border border-indigo-200/80 shadow-2xs"
                 />
               )}
               <List className="relative z-10 w-3.5 h-3.5" />
@@ -715,13 +715,13 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
             }}
             className="overflow-hidden"
           >
-            <div className="pt-2 border-t border-[#EFE8DC] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="pt-2 border-t border-indigo-100/70 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             {selectedGroupId !== 'ALL' && (
               <button
                 type="button"
                 onClick={() => onGroupChange('ALL')}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#FAF2E1] hover:bg-[#F4E6C8] text-[#6B4616] font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-indigo-50/90 hover:bg-indigo-100/90 text-indigo-800 font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>
                   หมวด: {archiveCategoryMap[selectedGroupId]?.name || selectedGroupId}
@@ -734,7 +734,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
               <button
                 type="button"
                 onClick={() => onCategoryChange('ALL')}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#E8F3E8] hover:bg-[#D7EAD7] text-[#224A2D] font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50/90 hover:bg-emerald-100/90 text-emerald-800 font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>รายการ: {activeSeriesDisplayName}</span>
                 <X className="w-3 h-3 opacity-75" />
@@ -748,7 +748,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
                   key={tagId}
                   type="button"
                   onClick={() => onToggleFootageTag(tagId)}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#EDF5F9] hover:bg-[#DCECF4] text-[#1D4E68] font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-50/90 hover:bg-sky-100/90 text-sky-800 font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>#{t?.name || tagId}</span>
                   <X className="w-3 h-3 opacity-75" />
@@ -760,7 +760,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
               <button
                 type="button"
                 onClick={() => onSubcategoryChange('ALL')}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#FBF0DC] hover:bg-[#F5E3C1] text-[#664214] font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-purple-50/90 hover:bg-purple-100/90 text-purple-800 font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>
                   ย่อย: #{tagMap[subcategoryFilter]?.name || subcategoryFilter}
@@ -773,7 +773,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
               <button
                 type="button"
                 onClick={() => onProductionTargetChange('ALL')}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#EDF5F8] hover:bg-[#DCEBF2] text-[#23546E] font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-50/90 hover:bg-sky-100/90 text-sky-800 font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>
                   {productionTargetFilter === 'SINGLE_SUBCATEGORY_SPECIAL'
@@ -788,7 +788,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
               <button
                 type="button"
                 onClick={() => onCompletenessFilterChange('ALL')}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#F3EFEA] hover:bg-[#E7E0D6] text-[#4D4740] font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100/90 hover:bg-slate-200/90 text-slate-700 font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>{COMPLETENESS_FILTER_LABELS[completenessFilter]}</span>
                 <X className="w-3 h-3 opacity-75" />
@@ -799,7 +799,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
               <button
                 type="button"
                 onClick={() => onSearchChange('')}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#FAF2E1] hover:bg-[#F4E6C8] text-[#6B4616] font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-pink-50/90 hover:bg-pink-100/90 text-pink-800 font-semibold text-[11px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>&ldquo;{searchQuery}&rdquo;</span>
                 <X className="w-3 h-3 opacity-75" />
@@ -810,7 +810,7 @@ export const EpisodeFilterControls: React.FC<EpisodeFilterControlsProps> = ({
           <button
             type="button"
             onClick={onResetFilters}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-[#8E3B3B] bg-[#FDF2F2] hover:bg-[#F9E2E2] rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-rose-700 bg-rose-50/90 hover:bg-rose-100/90 border border-rose-200/70 rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-3 h-3" />
             <span>ล้างทั้งหมด</span>

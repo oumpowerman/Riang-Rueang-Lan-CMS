@@ -2,16 +2,129 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {fileURLToPath} from 'url';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig(() => {
+const BASE_MAJOR_MINOR = '3.6';
+
+const THAI_SHORT_MONTHS = [
+  'ม.ค.',
+  'ก.พ.',
+  'มี.ค.',
+  'เม.ย.',
+  'พ.ค.',
+  'มิ.ย.',
+  'ก.ค.',
+  'ส.ค.',
+  'ก.ย.',
+  'ต.ค.',
+  'พ.ย.',
+  'ธ.ค.',
+];
+
+function createBuildVersionMetadata() {
+  const now = new Date();
+  const buildEpochMs = now.getTime();
+  const buildIso = now.toISOString();
+
+  // Format in Thailand Time (UTC+7) if possible, or local system time as fallback
+  let day = now.getDate();
+  let monthIndex = now.getMonth();
+  let year = now.getFullYear();
+  let hours = now.getHours();
+  let minutes = now.getMinutes();
+  let seconds = now.getSeconds();
+
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Bangkok',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+      second: 'numeric',
+      hour12: false,
+    }).formatToParts(now);
+    const map: Record<string, number> = {};
+    for (const p of parts) {
+      if (p.type !== 'literal') {
+        map[p.type] = parseInt(p.value, 10);
+      }
+    }
+    if (map.year && map.month && map.day) {
+      year = map.year;
+      monthIndex = map.month - 1;
+      day = map.day;
+      hours = map.hour === 24 ? 0 : (map.hour ?? 0);
+      minutes = map.minute ?? 0;
+      seconds = map.second ?? 0;
+    }
+  } catch {
+    // Fallback to system clock
+  }
+
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const ymd = `${year}${pad2(monthIndex + 1)}${pad2(day)}`;
+  const hms = `${pad2(hours)}${pad2(minutes)}${pad2(seconds)}`;
+  const hmLabel = `${pad2(hours)}:${pad2(minutes)}`;
+  const thaiMonth = THAI_SHORT_MONTHS[monthIndex] || 'พ.ย.';
+
+  // Monotonically increasing semantic version string on every build/deploy: e.g. 3.6.20261130.232510
+  const version = `${BASE_MAJOR_MINOR}.${ymd}.${hms}`;
+  // Human-friendly Thai deploy label requested by user: e.g. v3.6 (30 พ.ย. 23:25)
+  const displayLabel = `v${BASE_MAJOR_MINOR} (${day} ${thaiMonth} ${hmLabel})`;
+  const shortVersion = `v${BASE_MAJOR_MINOR}`;
+  const schemaEpoch = `rrl_schema_${version}`;
+
   return {
+    baseVersion: BASE_MAJOR_MINOR,
+    version,
+    shortVersion,
+    displayLabel,
+    buildEpochMs,
+    buildIso,
+    schemaEpoch,
+  };
+}
+
+function autoDeployVersionManifestPlugin(
+  buildMeta: ReturnType<typeof createBuildVersionMetadata>
+): Plugin {
+  const jsonPayload = JSON.stringify(buildMeta, null, 2);
+
+  return {
+    name: 'rrl-auto-deploy-version-manifest',
+    configureServer(server) {
+      server.middlewares.use('/version.json', (_req, res) => {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+        res.end(jsonPayload);
+      });
+    },
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'version.json',
+        source: jsonPayload,
+      });
+    },
+  };
+}
+
+export default defineConfig(() => {
+  const buildMeta = createBuildVersionMetadata();
+
+  return {
+    define: {
+      __APP_BUILD_METADATA__: JSON.stringify(buildMeta),
+    },
     plugins: [
       react(),
       tailwindcss(),
+      autoDeployVersionManifestPlugin(buildMeta),
       VitePWA({
         registerType: 'autoUpdate',
         injectRegister: false,
@@ -71,12 +184,13 @@ export default defineConfig(() => {
         workbox: {
           maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+          globIgnores: ['**/version.json'],
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
           navigateFallback: '/index.html',
           navigateFallbackAllowlist: [/^\//],
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /^\/version\.json/],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

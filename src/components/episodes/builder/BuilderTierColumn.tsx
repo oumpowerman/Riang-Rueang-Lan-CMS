@@ -9,7 +9,7 @@ import {
   Star,
 } from 'lucide-react';
 import { CategoryTier } from '../../../types/tag.types';
-import { TIER_THEME_CONFIGS } from '../../tags/three-tier/IndependentTierColumn';
+import { BUILDER_TIER_THEME_CONFIGS } from './builderTierThemes';
 import {
   BuilderTagClickActionMode,
   TagLiveStockSummary,
@@ -63,7 +63,7 @@ export const BuilderTierColumn: React.FC<BuilderTierColumnProps> = ({
   onSelectCategory,
 }) => {
   const prefersReducedMotion = useReducedMotion();
-  const theme = TIER_THEME_CONFIGS[tier];
+  const theme = BUILDER_TIER_THEME_CONFIGS[tier];
   const totalInTier = groups.reduce((acc, g) => acc + g.tags.length, 0);
   const tierKeys = groups.map((g) => `${tier}__${g.subCategory}`);
   const isTierAllExpanded =
@@ -82,8 +82,8 @@ export const BuilderTierColumn: React.FC<BuilderTierColumnProps> = ({
 
   return (
     <div
-      className={`flex flex-col rounded-2xl border bg-white overflow-hidden shadow-2xs ${
-        isExpandedColumn ? 'border-[#9FC09D] ring-1 ring-[#DCEADD]' : 'border-[#E5DED4]'
+      className={`flex flex-col rounded-2xl border ios-glass-card overflow-hidden ${
+        isExpandedColumn ? 'border-indigo-300/90 ring-1 ring-indigo-200/70' : 'border-white/90'
       } ${columnFlexCls} ${flexTransitionCls}`}
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -116,7 +116,7 @@ export const BuilderTierColumn: React.FC<BuilderTierColumnProps> = ({
               <button
                 type="button"
                 onClick={() => onToggleExpandColumn(tier)}
-                className="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg bg-white/90 hover:bg-white text-[#4A3F31] border border-black/10 transition-colors cursor-pointer shrink-0 text-[10px] font-bold"
+                className="inline-flex items-center gap-1 px-1.5 py-1 rounded-lg bg-white/90 hover:bg-white text-slate-700 border border-indigo-100/90 transition-colors cursor-pointer shrink-0 text-[10px] font-bold"
                 title={`ขยายคอลัมน์ ${theme.badgeText}`}
               >
                 <Maximize2 className="w-3 h-3 shrink-0" />
@@ -125,9 +125,9 @@ export const BuilderTierColumn: React.FC<BuilderTierColumnProps> = ({
             </div>
 
             {/* Compact Rail Body: Quick Sub-category Shortcuts */}
-            <div className="p-2 space-y-1.5 max-h-44 lg:max-h-80 overflow-y-auto scrollbar-thin bg-[#FAF8F5] flex-1">
+            <div className="p-2 space-y-1.5 max-h-44 lg:max-h-80 overflow-y-auto scrollbar-thin bg-slate-50/45 flex-1">
               {groups.length === 0 ? (
-                <div className="py-4 text-center text-[11px] text-[#8C7B6C]">
+                <div className="py-4 text-center text-[11px] text-slate-400">
                   ไม่พบแท็ก
                 </div>
               ) : (
@@ -147,25 +147,25 @@ export const BuilderTierColumn: React.FC<BuilderTierColumnProps> = ({
                       onClick={() => onExpandAndOpenSubCategory(tier, subKey)}
                       className={`w-full px-2.5 py-1.5 rounded-xl border text-left transition-colors cursor-pointer flex items-center justify-between gap-1.5 ${
                         hasPrimaryInSub
-                          ? 'bg-[#EDF4ED] border-[#93B390] hover:bg-[#E2EFE2]'
+                          ? 'bg-indigo-50/90 border-indigo-300/80 hover:bg-indigo-100/70'
                           : facetCountInSub > 0
-                          ? 'bg-[#FDF5E8] border-[#E2C699] hover:bg-[#FAECD4]'
-                          : 'bg-white border-[#E5DED4] hover:border-[#C2B29F]'
+                          ? 'bg-fuchsia-50/85 border-fuchsia-200/90 hover:bg-fuchsia-100/70'
+                          : 'bg-white/85 border-indigo-100/80 hover:border-indigo-300/80'
                       }`}
                       title={`ขยาย ${theme.badgeText} และเปิดหมวด "${subCategory}"`}
                     >
                       <div className="min-w-0 flex items-center gap-1 flex-1">
                         {hasPrimaryInSub && (
-                          <Star className="w-2.5 h-2.5 fill-current text-[#3B6845] shrink-0" />
+                          <Star className="w-2.5 h-2.5 fill-current text-indigo-600 shrink-0" />
                         )}
                         {!hasPrimaryInSub && facetCountInSub > 0 && (
-                          <Check className="w-2.5 h-2.5 text-[#8A5A22] shrink-0" />
+                          <Check className="w-2.5 h-2.5 text-fuchsia-600 shrink-0" />
                         )}
-                        <span className="text-[11px] font-bold text-[#3D332A] truncate">
+                        <span className="text-[11px] font-bold text-slate-800 truncate">
                           {subCategory}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-[#FAF8F5] text-[#6E5F52] border border-black/5 tabular-nums shrink-0">
+                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-indigo-50/60 text-slate-600 border border-indigo-100/80 tabular-nums shrink-0">
                         {subTags.length}
                       </span>
                     </button>
@@ -201,7 +201,7 @@ export const BuilderTierColumn: React.FC<BuilderTierColumnProps> = ({
                     {theme.title}
                   </span>
                 </div>
-                <p className="hidden md:block text-[10px] text-[#5C5042] truncate mt-0.5">
+                <p className="hidden md:block text-[10px] text-slate-500 truncate mt-0.5">
                   {theme.subtitle}
                 </p>
               </div>
@@ -211,7 +211,7 @@ export const BuilderTierColumn: React.FC<BuilderTierColumnProps> = ({
                   <button
                     type="button"
                     onClick={() => onToggleTierSubs(tier, groups)}
-                    className="text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-lg bg-white/90 hover:bg-white text-[#4A3F31] border border-black/10 transition-colors cursor-pointer inline-flex items-center gap-1 shrink-0 whitespace-nowrap"
+                    className="text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-lg bg-white/90 hover:bg-white text-slate-700 border border-indigo-100/90 transition-colors cursor-pointer inline-flex items-center gap-1 shrink-0 whitespace-nowrap"
                     title={
                       isTierAllExpanded
                         ? `พับหมวดย่อยทั้งหมดใน ${theme.badgeText}`
@@ -237,8 +237,8 @@ export const BuilderTierColumn: React.FC<BuilderTierColumnProps> = ({
                   onClick={() => onToggleExpandColumn(tier)}
                   className={`hidden lg:inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-lg border transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
                     isExpandedColumn
-                      ? 'bg-[#3D332A] text-white border-[#3D332A] hover:bg-[#2B231C]'
-                      : 'bg-white/90 hover:bg-white text-[#4A3F31] border-black/10'
+                      ? 'bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700'
+                      : 'bg-white/90 hover:bg-white text-slate-700 border-indigo-100/90'
                   }`}
                   title={
                     isExpandedColumn
@@ -256,16 +256,16 @@ export const BuilderTierColumn: React.FC<BuilderTierColumnProps> = ({
                   )}
                 </button>
 
-                <span className="text-[10px] font-mono font-bold px-1.5 sm:px-2 py-0.5 rounded-lg bg-white/90 text-[#524538] border border-black/5 tabular-nums shrink-0">
+                <span className="text-[10px] font-mono font-bold px-1.5 sm:px-2 py-0.5 rounded-lg bg-white/90 text-slate-600 border border-indigo-100/80 tabular-nums shrink-0">
                   {totalInTier}
                 </span>
               </div>
             </div>
 
             {/* Collapsible Sub-Category Frames Body */}
-            <div className="p-2.5 space-y-2 max-h-80 overflow-y-auto scrollbar-thin bg-[#FAF8F5] flex-1">
+            <div className="p-2.5 space-y-2 max-h-80 overflow-y-auto scrollbar-thin bg-slate-50/45 flex-1">
               {groups.length === 0 ? (
-                <div className="py-6 text-center text-xs text-[#8C7B6C]">
+                <div className="py-6 text-center text-xs text-slate-400">
                   ไม่พบแท็กในชั้นนี้ตามคำค้นหา
                 </div>
               ) : (

@@ -27,11 +27,10 @@ import { useCMSAdminCloudActions } from './useCMSAdminCloudActions';
 import { useCMSManualSyncActions } from './useCMSManualSyncActions';
 import { useCMSSyncHealth } from './useCMSSyncHealth';
 import {
+  APP_BUILD_LABEL,
   APP_SCHEMA_EPOCH,
   APP_VERSION,
   compareAppVersions,
-  hardReloadAndPurgeBrowserCaches,
-  VERSION_STORAGE_KEYS,
 } from '../../constants/appVersion';
 
 export function useCMSCloudAndStorageSync(
@@ -228,20 +227,20 @@ export function useCMSCloudAndStorageSync(
       isDeltaSyncing = true;
 
       try {
-        // 0a. Automatic Minimum App Version Enforcement across Chrome / Edge / Mobile:
-        // If Cloud requires a newer version than this tab's loaded JS bundle, purge SW/caches & hard-reload once.
+        // 0a. If THIS browser tab is running a newer deploy than what's recorded on Cloud,
+        // announce the new deploy version & Thai timestamp label to Cloud so older tabs on Chrome/Edge
+        // immediately show the orange "มีเวอร์ชันใหม่ · กดเพื่ออัปเดต" notice.
         if (
-          cloudSummary.minRequiredAppVersion &&
-          compareAppVersions(APP_VERSION, cloudSummary.minRequiredAppVersion) < 0
+          !cloudSummary.minRequiredAppVersion ||
+          compareAppVersions(APP_VERSION, cloudSummary.minRequiredAppVersion) > 0
         ) {
-          const lastReloadedFor =
-            typeof window !== 'undefined'
-              ? localStorage.getItem(VERSION_STORAGE_KEYS.LAST_HARD_RELOAD_VERSION)
-              : null;
-          if (lastReloadedFor !== cloudSummary.minRequiredAppVersion) {
-            void hardReloadAndPurgeBrowserCaches(cloudSummary.minRequiredAppVersion);
-            return;
-          }
+          cloudSummary.minRequiredAppVersion = APP_VERSION;
+          cloudSummary.latestDeployLabel = APP_BUILD_LABEL;
+          void firestoreService.saveArchiveSummaryStats({
+            ...cloudSummary,
+            minRequiredAppVersion: APP_VERSION,
+            latestDeployLabel: APP_BUILD_LABEL,
+          });
         }
 
         const localSyncTs = cmsRepository.getLastCloudSyncTimestamp();

@@ -135,6 +135,11 @@ export interface BuilderPreselectRequest {
   timestamp: number;
 }
 
+export interface FootageVaultFilterRequest {
+  actionFilter: 'MISSING_DRIVE_ONLY';
+  timestamp: number;
+}
+
 export interface BatchDeleteFootageResult {
   deletedCount: number;
   cloudSynced: boolean;
@@ -209,6 +214,11 @@ export interface CMSContextType {
     tagId?: string,
     customEpisodeTitle?: string
   ) => void;
+
+  // One-Shot Footage Vault Filter Intent (e.g., from Sidebar Missing-Drive Noti Badge)
+  footageVaultFilterRequest: FootageVaultFilterRequest | null;
+  openFootageVaultMissingDrive: () => void;
+  clearFootageVaultFilterRequest: () => void;
 
   // Data Entities & Analytics
   categoryGroups: CategoryGroup[];

@@ -16,25 +16,25 @@ export const DuplicateEpisodeConfirmModal: React.FC<
   return (
     <AnimatePresence>
       {isOpen && topSimilarityMatch && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/25 backdrop-blur-md">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden"
+            exit={{ opacity: 0, scale: 0.96, y: 10 }}
+            className="w-full max-w-lg ios-glass-modal rounded-3xl border border-white/90 overflow-hidden"
           >
             {/* Modal Header */}
             <div
               className={`p-5 flex items-start gap-4 border-b ${
                 topSimilarityMatch.severity === 'EXACT_DUPLICATE_100'
-                  ? 'bg-rose-50 border-rose-200 text-rose-950'
-                  : 'bg-amber-50 border-amber-200 text-amber-950'
+                  ? 'bg-rose-50/80 border-rose-200/80 text-rose-950'
+                  : 'bg-amber-50/80 border-amber-200/80 text-amber-950'
               }`}
             >
               <div
                 className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 ${
                   topSimilarityMatch.severity === 'EXACT_DUPLICATE_100'
-                    ? 'bg-rose-600 text-white shadow-sm'
+                    ? 'bg-rose-500 text-white shadow-sm'
                     : 'bg-amber-500 text-white shadow-sm'
                 }`}
               >
@@ -59,7 +59,7 @@ export const DuplicateEpisodeConfirmModal: React.FC<
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl bg-white/75 hover:bg-white text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -67,7 +67,7 @@ export const DuplicateEpisodeConfirmModal: React.FC<
 
             {/* Modal Body */}
             <div className="p-5 space-y-4">
-              <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 space-y-1.5 text-xs">
+              <div className="bg-white/75 border border-indigo-100/85 rounded-2xl p-3.5 space-y-1.5 text-xs">
                 <div className="text-slate-500 font-semibold">
                   ตอนเดิมในระบบที่ตรวจพบความซ้ำ:
                 </div>
@@ -81,7 +81,7 @@ export const DuplicateEpisodeConfirmModal: React.FC<
                     <span>วันที่ออกอากาศ: {topSimilarityMatch.matchedEpisode.publishDate}</span>
                   </span>
                   <span>•</span>
-                  <span className="font-mono font-bold text-rose-600">
+                  <span className="font-mono font-bold text-rose-600 tabular-nums">
                     ความคล้าย {topSimilarityMatch.similarityPercentage}%
                   </span>
                 </div>
@@ -97,11 +97,11 @@ export const DuplicateEpisodeConfirmModal: React.FC<
             </div>
 
             {/* Modal Footer Actions */}
-            <div className="p-4 bg-slate-50 border-t border-slate-200/80 flex items-center justify-end gap-2.5">
+            <div className="p-4 bg-white/65 border-t border-indigo-100/75 flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white/85 hover:bg-white border border-indigo-100/90 rounded-xl transition-colors cursor-pointer"
               >
                 ย้อนกลับไปแก้ไขคลิป
               </button>
@@ -109,10 +109,10 @@ export const DuplicateEpisodeConfirmModal: React.FC<
               <button
                 type="button"
                 onClick={onConfirmSave}
-                className={`px-4 py-2 text-xs font-extrabold text-white rounded-xl transition-all shadow-sm cursor-pointer ${
+                className={`px-4 py-2 text-xs font-extrabold text-white rounded-xl transition-colors shadow-sm cursor-pointer ${
                   topSimilarityMatch.severity === 'EXACT_DUPLICATE_100'
-                    ? 'bg-rose-600 hover:bg-rose-700'
-                    : 'bg-amber-600 hover:bg-amber-700'
+                    ? 'bg-rose-500 hover:bg-rose-600'
+                    : 'bg-amber-500 hover:bg-amber-600'
                 }`}
               >
                 ฉันรับทราบ ยืนยันบันทึกตอนนี้

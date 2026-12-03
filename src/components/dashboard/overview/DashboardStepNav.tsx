@@ -38,7 +38,7 @@ export const DashboardStepNav: React.FC<DashboardStepNavProps> = ({
   episodesCount,
 }) => {
   return (
-    <section className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs space-y-3">
+    <section className="ios-glass-panel border border-white/90 rounded-2xl p-3.5 sm:p-4 space-y-3">
       {/* Compact Header & View Mode Switcher */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -46,7 +46,7 @@ export const DashboardStepNav: React.FC<DashboardStepNavProps> = ({
           <span className="text-sm font-bold text-slate-900">ขั้นตอนการผลิต</span>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-slate-100/90 rounded-xl text-xs shrink-0">
+        <div className="flex items-center gap-1 p-1 bg-indigo-50/75 border border-indigo-100/70 rounded-xl text-xs shrink-0">
           <button
             type="button"
             onClick={() => setViewMode('FOCUS')}
@@ -83,17 +83,17 @@ export const DashboardStepNav: React.FC<DashboardStepNavProps> = ({
           whileTap={{ scale: 0.98 }}
           transition={{ type: 'spring', stiffness: 400, damping: 28 }}
           onClick={() => handleSelectStep(1)}
-          className={`text-left p-3.5 rounded-2xl border transition-colors cursor-pointer flex flex-col justify-between gap-2 relative overflow-hidden ${
+          className={`text-left p-3.5 rounded-2xl border cursor-pointer flex flex-col justify-between gap-2 relative overflow-hidden ${
             activeWorkflowStep === 1
-              ? 'bg-white border-indigo-400 text-slate-900'
-              : 'bg-slate-50/70 hover:bg-white border-slate-200/80 hover:border-slate-300 text-slate-700 shadow-2xs'
+              ? 'bg-white/95 border-indigo-300/90 text-slate-900'
+              : 'bg-white/65 hover:bg-white/95 border-white/90 hover:border-indigo-200/80 text-slate-700 shadow-2xs'
           }`}
         >
           {activeWorkflowStep === 1 && (
             <motion.div
               layoutId="active-workflow-step-highlight"
               transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-              className="absolute inset-0 rounded-2xl border-2 border-indigo-500 shadow-[0_4px_20px_rgba(99,102,241,0.16)] pointer-events-none"
+              className="absolute inset-0 rounded-2xl border-2 border-indigo-400/90 shadow-[0_6px_22px_rgba(99,102,241,0.18)] pointer-events-none"
             />
           )}
           <div className="flex items-center justify-between gap-2 relative z-10">
@@ -101,8 +101,8 @@ export const DashboardStepNav: React.FC<DashboardStepNavProps> = ({
               <span
                 className={`w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
                   activeWorkflowStep === 1
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-200 text-slate-700'
+                    ? 'ios-primary-btn text-white'
+                    : 'bg-indigo-100/80 text-indigo-800'
                 }`}
               >
                 1
@@ -129,17 +129,17 @@ export const DashboardStepNav: React.FC<DashboardStepNavProps> = ({
           whileTap={{ scale: 0.98 }}
           transition={{ type: 'spring', stiffness: 400, damping: 28 }}
           onClick={() => handleSelectStep(2)}
-          className={`text-left p-3.5 rounded-2xl border transition-colors cursor-pointer flex flex-col justify-between gap-2 relative overflow-hidden ${
+          className={`text-left p-3.5 rounded-2xl border cursor-pointer flex flex-col justify-between gap-2 relative overflow-hidden ${
             activeWorkflowStep === 2
-              ? 'bg-white border-emerald-400 text-slate-900'
-              : 'bg-slate-50/70 hover:bg-white border-slate-200/80 hover:border-slate-300 text-slate-700 shadow-2xs'
+              ? 'bg-white/95 border-emerald-300/90 text-slate-900'
+              : 'bg-white/65 hover:bg-white/95 border-white/90 hover:border-emerald-200/80 text-slate-700 shadow-2xs'
           }`}
         >
           {activeWorkflowStep === 2 && (
             <motion.div
               layoutId="active-workflow-step-highlight"
               transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-              className="absolute inset-0 rounded-2xl border-2 border-emerald-500 shadow-[0_4px_20px_rgba(16,185,129,0.16)] pointer-events-none"
+              className="absolute inset-0 rounded-2xl border-2 border-emerald-400/90 shadow-[0_6px_22px_rgba(16,185,129,0.18)] pointer-events-none"
             />
           )}
           <div className="flex items-center justify-between gap-2 relative z-10">
@@ -148,7 +148,7 @@ export const DashboardStepNav: React.FC<DashboardStepNavProps> = ({
                 className={`w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
                   activeWorkflowStep === 2
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-200 text-slate-700'
+                    : 'bg-emerald-100/80 text-emerald-800'
                 }`}
               >
                 2
@@ -189,17 +189,17 @@ export const DashboardStepNav: React.FC<DashboardStepNavProps> = ({
           whileTap={{ scale: 0.98 }}
           transition={{ type: 'spring', stiffness: 400, damping: 28 }}
           onClick={() => handleSelectStep(3)}
-          className={`text-left p-3.5 rounded-2xl border transition-colors cursor-pointer flex flex-col justify-between gap-2 relative overflow-hidden ${
+          className={`text-left p-3.5 rounded-2xl border cursor-pointer flex flex-col justify-between gap-2 relative overflow-hidden ${
             activeWorkflowStep === 3
-              ? 'bg-white border-indigo-400 text-slate-900'
-              : 'bg-slate-50/70 hover:bg-white border-slate-200/80 hover:border-slate-300 text-slate-700 shadow-2xs'
+              ? 'bg-white/95 border-indigo-300/90 text-slate-900'
+              : 'bg-white/65 hover:bg-white/95 border-white/90 hover:border-indigo-200/80 text-slate-700 shadow-2xs'
           }`}
         >
           {activeWorkflowStep === 3 && (
             <motion.div
               layoutId="active-workflow-step-highlight"
               transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-              className="absolute inset-0 rounded-2xl border-2 border-indigo-500 shadow-[0_4px_20px_rgba(99,102,241,0.16)] pointer-events-none"
+              className="absolute inset-0 rounded-2xl border-2 border-indigo-400/90 shadow-[0_6px_22px_rgba(99,102,241,0.18)] pointer-events-none"
             />
           )}
           <div className="flex items-center justify-between gap-2 relative z-10">
@@ -207,8 +207,8 @@ export const DashboardStepNav: React.FC<DashboardStepNavProps> = ({
               <span
                 className={`w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
                   activeWorkflowStep === 3
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-200 text-slate-700'
+                    ? 'ios-primary-btn text-white'
+                    : 'bg-indigo-100/80 text-indigo-800'
                 }`}
               >
                 3
@@ -237,17 +237,17 @@ export const DashboardStepNav: React.FC<DashboardStepNavProps> = ({
           whileTap={{ scale: 0.98 }}
           transition={{ type: 'spring', stiffness: 400, damping: 28 }}
           onClick={() => handleSelectStep(4)}
-          className={`text-left p-3.5 rounded-2xl border transition-colors cursor-pointer flex flex-col justify-between gap-2 relative overflow-hidden ${
+          className={`text-left p-3.5 rounded-2xl border cursor-pointer flex flex-col justify-between gap-2 relative overflow-hidden ${
             activeWorkflowStep === 4
-              ? 'bg-white border-indigo-400 text-slate-900'
-              : 'bg-slate-50/70 hover:bg-white border-slate-200/80 hover:border-slate-300 text-slate-700 shadow-2xs'
+              ? 'bg-white/95 border-indigo-300/90 text-slate-900'
+              : 'bg-white/65 hover:bg-white/95 border-white/90 hover:border-indigo-200/80 text-slate-700 shadow-2xs'
           }`}
         >
           {activeWorkflowStep === 4 && (
             <motion.div
               layoutId="active-workflow-step-highlight"
               transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-              className="absolute inset-0 rounded-2xl border-2 border-indigo-500 shadow-[0_4px_20px_rgba(99,102,241,0.16)] pointer-events-none"
+              className="absolute inset-0 rounded-2xl border-2 border-indigo-400/90 shadow-[0_6px_22px_rgba(99,102,241,0.18)] pointer-events-none"
             />
           )}
           <div className="flex items-center justify-between gap-2 relative z-10">
@@ -255,8 +255,8 @@ export const DashboardStepNav: React.FC<DashboardStepNavProps> = ({
               <span
                 className={`w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
                   activeWorkflowStep === 4
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-200 text-slate-700'
+                    ? 'ios-primary-btn text-white'
+                    : 'bg-purple-100/80 text-purple-800'
                 }`}
               >
                 4

@@ -14,7 +14,15 @@ import {
 } from '../../firebase/firestoreService';
 import { cmsRepository } from '../../services/cmsRepository';
 import { syncHistoryService } from '../../services/syncHistoryService';
-import { APP_VERSION, compareAppVersions } from '../../constants/appVersion';
+import {
+  APP_BUILD_LABEL,
+  APP_VERSION,
+  compareAppVersions,
+  formatVersionDisplayLabel,
+  getDetectedServerBuild,
+  probeServerDeployVersion,
+  subscribeServerVersionChanges,
+} from '../../constants/appVersion';
 
 export type SyncHealthStatus =
   | 'synced'
@@ -57,7 +65,9 @@ export interface SyncHealthState {
   isManualSyncing: boolean;
   lastSyncedAt: string | null;
   appVersion: string;
+  appVersionLabel: string;
   cloudRequiredVersion: string | null;
+  cloudRequiredVersionLabel: string | null;
   isOutdatedVersion: boolean;
   outbox: OutboxQueueSnapshot;
   drift: SyncDriftSummary;
@@ -80,6 +90,7 @@ interface UseCMSSyncHealthParams {
 }
 
 const DRIFT_SETTLE_DELAY_MS = 3_000;
+const VERSION_PROBE_INTERVAL_MS = 2 * 60 * 1000; // Check /version.json every 2 minutes
 
 export function useCMSSyncHealth({
   localFootageCount,
@@ -108,31 +119,59 @@ export function useCMSSyncHealth({
     lastFlushAt: null,
     lastFlushError: null,
   });
+  const [serverBuildState, setServerBuildState] = useState(() =>
+    getDetectedServerBuild()
+  );
 
   // Debounced drift latch so rapid in-flight writes never flash a false alarm
   const [settledDrift, setSettledDrift] = useState<boolean>(false);
 
-  // 1. Online/Offline + Quota + Outbox subscriptions
+  // 1. Online/Offline + Quota + Outbox + Live Server /version.json Probe subscriptions
   useEffect(() => {
     const unsubAutoRetry = initOutboxAutoRetry();
     const unsubOutbox = subscribeOutboxState(setOutbox);
     const unsubQuota = subscribeFirestoreQuotaChange(setIsQuotaExhausted);
+    const unsubServerVersion = subscribeServerVersionChanges(() => {
+      setServerBuildState(getDetectedServerBuild());
+    });
 
-    const handleOnline = () => setIsOnline(true);
+    void probeServerDeployVersion();
+    const probeIntervalId =
+      typeof window !== 'undefined'
+        ? window.setInterval(() => {
+            void probeServerDeployVersion();
+          }, VERSION_PROBE_INTERVAL_MS)
+        : null;
+
+    const handleOnline = () => {
+      setIsOnline(true);
+      void probeServerDeployVersion();
+    };
     const handleOffline = () => setIsOnline(false);
+    const handleVisibilityChange = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
+        void probeServerDeployVersion();
+      }
+    };
 
     if (typeof window !== 'undefined') {
       window.addEventListener('online', handleOnline);
       window.addEventListener('offline', handleOffline);
+      document.addEventListener('visibilitychange', handleVisibilityChange);
     }
 
     return () => {
       unsubAutoRetry();
       unsubOutbox();
       unsubQuota();
+      unsubServerVersion();
+      if (probeIntervalId !== null && typeof window !== 'undefined') {
+        window.clearInterval(probeIntervalId);
+      }
       if (typeof window !== 'undefined') {
         window.removeEventListener('online', handleOnline);
         window.removeEventListener('offline', handleOffline);
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
       }
     };
   }, []);
@@ -297,10 +336,46 @@ export function useCMSSyncHealth({
     isManualSyncing,
   ]);
 
-  const cloudRequiredVersion = archiveSummaryStats?.minRequiredAppVersion || null;
-  const isOutdatedVersion = Boolean(
-    cloudRequiredVersion && compareAppVersions(APP_VERSION, cloudRequiredVersion) < 0
-  );
+  // Determine the highest available version across Firestore and live /version.json
+  const { cloudRequiredVersion, cloudRequiredVersionLabel, isOutdatedVersion } =
+    useMemo(() => {
+      const firestoreVer = archiveSummaryStats?.minRequiredAppVersion || null;
+      const firestoreLabel = archiveSummaryStats?.latestDeployLabel || null;
+      const serverVer = serverBuildState.metadata?.version || null;
+      const serverLabel = serverBuildState.metadata?.displayLabel || null;
+
+      let highestVer = firestoreVer;
+      let highestLabel = firestoreLabel;
+
+      if (
+        serverVer &&
+        (!highestVer || compareAppVersions(highestVer, serverVer) < 0)
+      ) {
+        highestVer = serverVer;
+        highestLabel = serverLabel;
+      }
+
+      const outdatedByVersion = Boolean(
+        highestVer && compareAppVersions(APP_VERSION, highestVer) < 0
+      );
+      const outdated = outdatedByVersion || serverBuildState.swNeedRefresh;
+
+      const resolvedLabel = highestVer
+        ? formatVersionDisplayLabel(highestVer, highestLabel)
+        : outdated
+        ? 'เวอร์ชันใหม่บนเซิร์ฟเวอร์'
+        : null;
+
+      return {
+        cloudRequiredVersion: highestVer,
+        cloudRequiredVersionLabel: resolvedLabel,
+        isOutdatedVersion: outdated,
+      };
+    }, [
+      archiveSummaryStats?.minRequiredAppVersion,
+      archiveSummaryStats?.latestDeployLabel,
+      serverBuildState,
+    ]);
 
   const status: SyncHealthStatus = useMemo(() => {
     if (isManualSyncing || outbox.isFlushing || isSeedingToCloud || isClearingClips) {
@@ -339,7 +414,9 @@ export function useCMSSyncHealth({
       isManualSyncing,
       lastSyncedAt: effectiveLastSyncedAt,
       appVersion: APP_VERSION,
+      appVersionLabel: APP_BUILD_LABEL,
       cloudRequiredVersion,
+      cloudRequiredVersionLabel,
       isOutdatedVersion,
       outbox,
       drift,
@@ -352,6 +429,7 @@ export function useCMSSyncHealth({
       isManualSyncing,
       effectiveLastSyncedAt,
       cloudRequiredVersion,
+      cloudRequiredVersionLabel,
       isOutdatedVersion,
       outbox,
       drift,

@@ -60,7 +60,7 @@ export const SourceSmartFilterBar: React.FC<SourceSmartFilterBarProps> = ({
   onResetFilters,
 }) => {
   return (
-    <div className="border border-slate-200/90 rounded-2xl p-3.5 space-y-2.5 bg-white shadow-2xs">
+    <div className="ios-glass-panel border border-white/90 rounded-2xl p-3.5 space-y-2.5">
       {/* Top Row: Search, Platform, Sort */}
       <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
         <div className="relative flex-1">
@@ -70,7 +70,7 @@ export const SourceSmartFilterBar: React.FC<SourceSmartFilterBarProps> = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="ค้นหารหัส, ชื่อไลฟ์, ช่อง..."
-            className="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm bg-slate-50/80 border border-slate-200 rounded-xl focus:outline-none focus:border-indigo-400 focus:bg-white text-slate-800"
+            className="w-full pl-9 pr-8 py-1.5 text-xs sm:text-sm bg-white/75 border border-indigo-100/90 rounded-xl focus:outline-none focus:border-indigo-400 focus:bg-white text-slate-800"
           />
           {searchQuery && (
             <button
@@ -84,7 +84,7 @@ export const SourceSmartFilterBar: React.FC<SourceSmartFilterBarProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 p-1 bg-slate-100/90 rounded-xl">
+          <div className="flex items-center gap-1 p-1 bg-indigo-50/75 border border-indigo-100/70 rounded-xl">
             {(
               [
                 { id: 'ALL', label: 'ทั้งหมด' },
@@ -98,7 +98,7 @@ export const SourceSmartFilterBar: React.FC<SourceSmartFilterBarProps> = ({
                 type="button"
                 whileTap={{ scale: 0.95 }}
                 onClick={() => onPlatformFilterChange(plat.id)}
-                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-2.5 py-1 text-xs font-bold rounded-lg whitespace-nowrap cursor-pointer ${
                   platformFilter === plat.id
                     ? 'bg-white text-indigo-950 shadow-2xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -109,7 +109,7 @@ export const SourceSmartFilterBar: React.FC<SourceSmartFilterBarProps> = ({
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs">
+          <div className="flex items-center gap-1.5 bg-white/75 border border-indigo-100/90 rounded-xl px-2.5 py-1.5 text-xs">
             <ArrowUpDown className="w-3.5 h-3.5 text-slate-500 shrink-0" />
             <select
               value={sortBy}
@@ -126,7 +126,7 @@ export const SourceSmartFilterBar: React.FC<SourceSmartFilterBarProps> = ({
       </div>
 
       {/* Tier 0: Category Group Tabs */}
-      <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+      <div className="pt-2 border-t border-indigo-100/70 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <Layers className="w-3.5 h-3.5 text-indigo-600 shrink-0 mr-0.5" />
           <button
@@ -134,8 +134,8 @@ export const SourceSmartFilterBar: React.FC<SourceSmartFilterBarProps> = ({
             onClick={() => onSelectGroupId('ALL')}
             className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
               selectedGroupId === 'ALL'
-                ? 'bg-indigo-600 text-white shadow-2xs'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                ? 'ios-primary-btn text-white shadow-2xs'
+                : 'bg-white/75 text-slate-600 hover:bg-indigo-50/80 border border-indigo-100/70'
             }`}
           >
             ทุกกลุ่ม
@@ -147,8 +147,8 @@ export const SourceSmartFilterBar: React.FC<SourceSmartFilterBarProps> = ({
               onClick={() => onSelectGroupId(grp.id)}
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 selectedGroupId === grp.id
-                  ? 'bg-indigo-600 text-white shadow-2xs'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  ? 'ios-primary-btn text-white shadow-2xs'
+                  : 'bg-white/75 text-slate-700 hover:bg-indigo-50/80 border border-indigo-100/70'
               }`}
             >
               {grp.name}
@@ -175,7 +175,7 @@ export const SourceSmartFilterBar: React.FC<SourceSmartFilterBarProps> = ({
       </div>
 
       {/* Smart Active Tags Bar */}
-      <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+      <div className="pt-2 border-t border-indigo-100/70 flex flex-wrap items-center gap-1.5">
         <Tag className="w-3.5 h-3.5 text-slate-400 shrink-0 mr-0.5" />
 
         {visibleTagsForBar.length === 0 ? (

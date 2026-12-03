@@ -85,17 +85,17 @@ export const BuilderStudioHeader: React.FC<BuilderStudioHeaderProps> = ({
   return (
     <div className="space-y-3">
       {/* Main Studio Header */}
-      <div className="bg-[#fdfbf7] border border-[#e8dfd3] rounded-2xl p-3.5 sm:p-4 space-y-3 shadow-xs">
+      <div className="ios-glass-panel border border-white/90 rounded-2xl p-3.5 sm:p-4 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#edf4ed] border border-[#cbe0cb] flex items-center justify-center shrink-0">
-              <Trophy className="w-4 h-4 sm:w-5 sm:h-5 text-[#3a6845]" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl ios-primary-btn text-white flex items-center justify-center shrink-0">
+              <Trophy className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
             <div className="flex items-center gap-2 min-w-0">
-              <h1 className="text-base sm:text-xl font-bold text-[#2d2926] truncate">
+              <h1 className="text-base sm:text-xl font-bold text-slate-900 truncate">
                 จัดชุดคลิป 5 อันดับ
               </h1>
-              <span className="px-2 py-0.5 rounded-lg bg-[#f3ece0] text-[#785324] border border-[#e5d8c3] text-xs font-mono font-bold tabular-nums shrink-0">
+              <span className="px-2 py-0.5 rounded-lg bg-indigo-50/90 text-indigo-700 border border-indigo-200/80 text-xs font-mono font-bold tabular-nums shrink-0">
                 {nextEpisodeId}
               </span>
             </div>
@@ -103,7 +103,7 @@ export const BuilderStudioHeader: React.FC<BuilderStudioHeaderProps> = ({
         </div>
 
         {/* Horizontal 3-Step Stepper Bar */}
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 pt-2.5 border-t border-[#eee6da]">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 pt-2.5 border-t border-indigo-100/70">
           {steps.map((st) => {
             const isActive = activeBuilderStep === st.num;
             return (
@@ -113,19 +113,19 @@ export const BuilderStudioHeader: React.FC<BuilderStudioHeaderProps> = ({
                 onClick={() => onSelectStep(st.num)}
                 className={`relative text-left p-2 sm:p-2.5 rounded-xl border transition-colors cursor-pointer flex flex-col justify-between gap-1 ${
                   isActive
-                    ? 'bg-[#f4f7f2] border-[#93b390] ring-2 ring-[#a4c5a1]/40 shadow-xs'
-                    : 'bg-[#faf7f2] hover:bg-white hover:border-[#d6cbbe] border-[#e8dfd3] text-[#4d4740]'
+                    ? 'bg-gradient-to-br from-sky-50/90 via-indigo-50/80 to-pink-50/75 border-indigo-300/90 ring-2 ring-indigo-300/35 shadow-xs'
+                    : 'bg-white/70 hover:bg-white hover:border-indigo-200/80 border-white/90 text-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
                   <span
                     className={`text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 min-w-0 ${
-                      isActive ? 'text-[#244b2f] font-extrabold' : 'text-[#3f3a34]'
+                      isActive ? 'text-indigo-950 font-extrabold' : 'text-slate-700'
                     }`}
                   >
                     <st.icon
                       className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
-                        isActive ? 'text-[#2e5938]' : 'text-[#877e73]'
+                        isActive ? 'text-indigo-600' : 'text-slate-400'
                       }`}
                     />
                     <span className="hidden sm:inline truncate">{st.label}</span>
@@ -133,7 +133,7 @@ export const BuilderStudioHeader: React.FC<BuilderStudioHeaderProps> = ({
                   </span>
 
                   {st.isDone && (
-                    <span className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#3d7048] text-white flex items-center justify-center text-[9px] sm:text-[10px] shrink-0 font-bold">
+                    <span className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[9px] sm:text-[10px] shrink-0 font-bold">
                       ✓
                     </span>
                   )}
@@ -142,7 +142,7 @@ export const BuilderStudioHeader: React.FC<BuilderStudioHeaderProps> = ({
                 <div className="text-[10px] sm:text-[11px] font-mono tabular-nums truncate">
                   <span
                     className={`truncate ${
-                      isActive ? 'text-[#356140] font-semibold' : 'text-[#787066]'
+                      isActive ? 'text-indigo-700 font-semibold' : 'text-slate-500'
                     }`}
                   >
                     {st.sub}
@@ -165,15 +165,15 @@ export const BuilderStudioHeader: React.FC<BuilderStudioHeaderProps> = ({
             transition={{ duration: 0.22, ease: SLIDE_EASE }}
             className="overflow-hidden"
           >
-            <div className="bg-[#edf4ed] border border-[#cadcca] rounded-xl px-3.5 py-2 flex items-center justify-between gap-3 text-xs font-bold text-[#275031]">
+            <div className="bg-indigo-50/80 border border-indigo-200/80 backdrop-blur-sm rounded-xl px-3.5 py-2 flex items-center justify-between gap-3 text-xs font-bold text-indigo-900">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#356a42] shrink-0" />
+                <Sparkles className="w-4 h-4 text-indigo-600 shrink-0" />
                 <span>{preselectNotice}</span>
               </div>
               <button
                 type="button"
                 onClick={onDismissPreselectNotice}
-                className="text-[#356a42] hover:underline cursor-pointer shrink-0"
+                className="text-indigo-700 hover:underline cursor-pointer shrink-0"
               >
                 ปิด
               </button>
@@ -193,15 +193,15 @@ export const BuilderStudioHeader: React.FC<BuilderStudioHeaderProps> = ({
             transition={{ duration: 0.22, ease: SLIDE_EASE }}
             className="overflow-hidden"
           >
-            <div className="bg-[#edf4ed] border border-[#b8d8b6] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs font-bold text-[#244f2e] flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#32693e]" />
+            <div className="bg-emerald-50/85 border border-emerald-200/85 backdrop-blur-sm rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+              <div className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 <span>{savedBannerMessage}</span>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigateTab('MASTER_ARCHIVE')}
-                className="px-3 py-1.5 text-xs font-bold text-white bg-[#376543] hover:bg-[#2b5135] rounded-lg whitespace-nowrap cursor-pointer shadow-xs"
+                className="px-3 py-1.5 text-xs font-bold text-white ios-primary-btn rounded-lg whitespace-nowrap cursor-pointer shadow-xs transition-opacity hover:opacity-95"
               >
                 เปิดดูคลังคลิปหลัก →
               </button>

@@ -71,6 +71,8 @@ export const useFootageVault = () => {
     setTraceabilityFootageId,
     launchEpisodeBuilderForCategory,
     launchEpisodeBuilderWithCustomClips,
+    footageVaultFilterRequest,
+    clearFootageVaultFilterRequest,
     settings,
     serverCounts,
     archiveSummaryStats,
@@ -119,6 +121,26 @@ export const useFootageVault = () => {
     selectedTagFilter,
     selectedGroupId,
     tagMatchMode,
+  ]);
+
+  // Consume one-shot navigation filter requests (e.g., clicking Missing-Drive Noti badge in Sidebar)
+  useEffect(() => {
+    if (!footageVaultFilterRequest) return;
+    if (footageVaultFilterRequest.actionFilter === 'MISSING_DRIVE_ONLY') {
+      setSearchQuery('');
+      setStatusFilter('ALL');
+      setFlowFilter('ALL');
+      setPunchlineFilter('ALL');
+      setSelectedGroupId(null);
+      setSelectedTagFilter([]);
+      setActionFilter('MISSING_DRIVE_ONLY');
+      setCurrentPage(1);
+    }
+    clearFootageVaultFilterRequest();
+  }, [
+    footageVaultFilterRequest,
+    clearFootageVaultFilterRequest,
+    setSelectedTagFilter,
   ]);
 
   const doesMainTagBelongToGroup = (mainTagId: string, groupId: string): boolean => {

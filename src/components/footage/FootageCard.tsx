@@ -117,17 +117,17 @@ export const FootageCard: React.FC<FootageCardProps> = ({
         }
         onSelectForTraceability(footage.id);
       }}
-      className={`relative group rounded-2xl p-3.5 transition-all cursor-pointer flex flex-col justify-between gap-2.5 border ${
+      className={`relative group rounded-2xl p-3.5 cursor-pointer flex flex-col justify-between gap-2.5 border ${
         isBeingDragged
-          ? 'opacity-65 scale-[0.98] bg-indigo-50 border-indigo-500 ring-2 ring-indigo-400 border-dashed'
+          ? 'opacity-65 bg-indigo-50/90 border-indigo-400 ring-2 ring-indigo-300/70 border-dashed'
           : isSelected
-          ? 'bg-indigo-50/40 border-indigo-500 ring-2 ring-indigo-300/60 shadow-xs'
-          : 'bg-white border-slate-200/90 hover:border-slate-300 hover:shadow-2xs'
+          ? 'bg-gradient-to-br from-sky-50/90 via-indigo-50/85 to-pink-50/80 border-indigo-400 ring-2 ring-indigo-300/50 shadow-sm'
+          : 'ios-glass-card border-white/90 hover:border-indigo-200/90'
       }`}
     >
       {/* Multi-Drag Indicator Badge */}
       {isBeingDragged && activeDragFootageIds.length > 1 && (
-        <div className="absolute -top-2.5 right-3 z-20 px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold shadow-md">
+        <div className="absolute -top-2.5 right-3 z-20 px-2.5 py-0.5 rounded-full ios-primary-btn text-white text-[11px] font-extrabold">
           ย้าย {activeDragFootageIds.length} คลิป
         </div>
       )}
@@ -211,7 +211,7 @@ export const FootageCard: React.FC<FootageCardProps> = ({
       </div>
 
       {/* Bottom Row: Category Tags + Subtle Chevron */}
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+      <div className="pt-2 border-t border-indigo-100/70 flex items-center justify-between gap-2">
         <div
           className="flex flex-wrap items-center gap-1.5 min-w-0"
           onClick={(e) => e.stopPropagation()}

@@ -5,7 +5,7 @@ import { cmsRepository } from '../services/cmsRepository';
 import { evaluateEpisodeCompleteness } from '../utils/episodeValidator';
 import { extractEpisodeSeriesInfo } from '../utils/seriesExtractor';
 import { hasDuplicateTags, scanDuplicateTagGroups } from '../utils/tagDeduplicator';
-import { APP_VERSION } from '../constants/appVersion';
+import { APP_BUILD_LABEL, APP_VERSION } from '../constants/appVersion';
 import {
   ActiveNavTab,
   BuilderPreselectRequest,
@@ -143,6 +143,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         totalSources: sources.length,
         totalCategories: tags.length,
         minRequiredAppVersion: APP_VERSION,
+        latestDeployLabel: APP_BUILD_LABEL,
         updatedAt: new Date().toISOString(),
       };
 

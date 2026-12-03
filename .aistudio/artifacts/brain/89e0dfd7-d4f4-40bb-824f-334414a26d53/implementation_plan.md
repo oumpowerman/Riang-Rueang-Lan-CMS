@@ -1,86 +1,104 @@
-# Relocate Category & Series Filters into Sub-Filters Drawer
+# แผนการปรับโฉม UI สไตล์ iOS Pastel Glassmorphism (Zero-Logic Restyle)
 
-Move the two-row Category and 72-Series pill bar out of the top workspace canvas and consolidate both controls as clean dropdowns inside the collapsible Sub-Filters drawer (`ตัวกรองย่อย`), freeing vertical space so Episode Cards/Table and the Series Shelf start higher above the fold.
-
-## User Review & Critical Decisions
-
-> [!IMPORTANT] All three architectural and UX choices for relocating the Category and Series controls were confirmed during clarification:
-> - **Series Shelf Filtering Scope**: Remove the top Category & Series bar completely across all tabs; the Series Shelf tab filters strictly via its built-in search box (`ค้นหารายการหรือแท็ก...`).
-> - **Control Format Inside Sub-Filters**: Replace the multi-row pill strips and 72-item `กางดู` expansion with compact single-row native/styled `<select>` dropdowns for both Category (`หมวดคลัง`) and 5-Rank Series (`รายการ`), alongside Production Format and Subcategory.
-> - **Drawer Behavior on External Selection**: Keep the Sub-Filters drawer collapsed by default even when a Category or Series filter is triggered externally (from KPI cards or Series Shelf `"ดู (N)"`), communicating active selections via the badge counter on the Sub-Filters button and removable filter chips in the active strip below.
+ปรับโฉมระบบทั้งหมดให้มีความสดใสละมุนแบบ **iOS Soft Frosted Glass** ในโทนสีพาสเทล **ฟ้าสกายบลู – ม่วงลาเวนเดอร์ – ชมพูซอฟต์โรส** พร้อมกระจกฝ้าเบาๆ ที่อ่านตัวหนังสือคมชัดและลื่นไหลทุกอุปกรณ์ โดยปรับเฉพาะเลเยอร์การแสดงผล (CSS & Tailwind Classes) **ห้ามแตะต้อง Logic, State, Hooks หรือข้อมูลหลังบ้านแม้แต่บรรทัดเดียว**
 
 ---
 
-## 1. Overview & Core Concept
+## สรุปการตัดสินใจจากผู้ใช้ & เงื่อนไขสำคัญ
 
-- **What It Does**: Eliminates the persistent two-row horizontal pill bar (`หมวด` + `รายการ` with 72 items) that currently sits between the KPI strip and the main content tabs, tucking Category (`หมวดคลัง`) and Series (`รายการ`) selection cleanly inside the animated `ตัวกรองย่อย` panel inside the Episodes view.
-- **Target Audience / Persona**: Video editors and content producers browsing or filtering the Master Episode Archive who primarily search by keyword, status, or 3-tier tags—and only drill down by Category or Series on demand.
-- **Key Value**: Reclaims ~90px of prime vertical screen height, removes visual bloat of 70+ pills above every view, eliminates horizontal pill scrollbars, and makes the Series Shelf purely search-driven.
-
----
-
-## 2. User Experience & Visual Design
-
-- **Key User Flows**:
-  1. **Default Episodes View**: Displays only the compact KPI header, optional Standard-Fix warning strip, and unified Search/Filter toolbar—pushing Episode Cards/Table directly into the primary viewport.
-  2. **Drilling Down via Sub-Filters (`ตัวกรองย่อย`)**: Clicking `ตัวกรองย่อย` smoothly slides down a compact grid containing 4 single-row controls: `หมวดคลัง` (Dropdown with item/EP counts), `รายการ` (Dropdown showing scoped series filtered by selected Category + EP counts), `รูปแบบ` (Segmented toggle), and `หมวดย่อย` (Conditional dropdown).
-  3. **Selecting Category Filters Cascade**: Changing `หมวดคลัง` updates the options inside the `รายการ` dropdown automatically and resets an incompatible series selection to `ทั้งหมด`.
-  4. **External Selection & Active Chips**: Clicking a KPI card (`ผลิตสูงสุด` / `ผลิตน้อยสุด`) or clicking `ดู (N)` from a Series Shelf card applies the filter while leaving `ตัวกรองย่อย` collapsed. The `ตัวกรองย่อย (N)` button badge increments to reflect active sub-filters, and removable filter chips (`หมวด: ...`, `รายการ: ...`) slide into the active strip below for instant 1-click clearing.
-  5. **Series Shelf Tab**: Contains only its unified toolbar (`ค้นหารายการหรือแท็ก...`, total summary count, and `ดูหมวด 0 ตอน` toggle) above the responsive 3-column shelf cards—unaffected by any Category filter chosen on the Episodes tab.
-- **Visual Identity & Theme**:
-  - *Palette*: Warm parchment/linen neutrals (`#FDFBF7`, `#FAF6EE`, `#E8DFD3` 1px borders) with restrained forest green (`#224A2D`) and warm amber-brown (`#6B4616`) active accents.
-  - *Typography & Layout*: Single-row `whitespace-nowrap` control labels paired with crisp `tabular-nums` EP counts inside dropdown options (`คนไทยเป็นคนตลก (33)`) and uncluttered whitespace alignment.
-- **Interactive Feedback & Motion**:
-  - Smooth Framer Motion `height: 0 <-> auto` + `opacity` slide-down/up for the `ตัวกรองย่อย` container and active chip row (`ease: [0.16, 1, 0.3, 1]`, respecting `useReducedMotion()`).
-  - Rotating chevron indicator driven purely by Framer Motion without CSS transform conflicts.
+- **โทนสีหลัก:** พาสเทลสดใสละมุนสไตล์ iOS (ฟ้า `#E0F2FE` / ลาเวนเดอร์ `#EDE9FE` / ชมพูอ่อน `#FCE7F3`) บนพื้นหลังสว่างสะอาดตา เพื่อขับให้ตัวหนังสือสีเข้มอ่านง่ายที่สุด
+- **ระดับกระจกฝ้า (Glassmorphism):** กระจกฝ้าเบาๆ โปร่งแสงกำลังดี (ความทึบผิว 75%–85% คู่กับเบลอเบา `backdrop-blur-md` ถึง `backdrop-blur-lg`) เน้นความคมชัดของตัวอักษรระดับ WCAG AA และไม่กินสเปกเครื่องบนมือถือหรือเบราว์เซอร์ทั่วไป
+- **ขอบเขตการปรับโฉม:** ครอบคลุมโครงสร้างหลักทั้งหมด (พื้นหลัง, แถบบน, เมนูข้าง, แถบมือถือ, หน้าต่าง Modal ทุกตัว) รวมถึงการ์ดและตารางในทุกหน้าย่อย (~15–20 จุด ปรับเฉพาะ CSS)
+- **เงื่อนไขเหล็ก (Zero-Logic Guarantee):** ไม่เปลี่ยนชื่อ Props, ไม่แตะ Event Handler, ไม่ปรับ Hooks/Context, ไม่ยุ่งกับ Firestore/Sync/Tag Logic — เปลี่ยนเฉพาะรูปลักษณ์ภายนอกเท่านั้น
 
 ---
 
-## 3. Key Product Decisions & Trade-Offs
+## 1. แนวคิดและทิศทางการออกแบบ (Overview & Core Concept)
 
-- **Decision 1: Remove Category Filtering from Series Shelf**
-  - *Chosen Approach*: Ignore `selectedGroupId` when computing Shelf cards so the Shelf always searches across the full catalog via its own search input.
-  - *Why*: With no visible Category control on the Shelf tab, silently inheriting a hidden Category filter from the Episodes tab would confuse users into thinking series disappeared.
-  - *Alternatives Considered*: Keeping a slim Category pill bar or dropdown inside Shelf (passed over per user preference for search-only Shelf).
+ปัจจุบันหน้าตาของระบบยังมีโทนสีที่ผสมกันอยู่ระหว่างสีเทา-น้ำเงินเข้ม (ในเมนูและแถบบน) กับสีเบจ-น้ำตาลอุ่น (ในหน้าต่าง Modal) การปรับโฉมครั้งนี้จะรวมทุกส่วนเข้าเป็น **ภาษาออกแบบเดียว (Unified iOS Glass Design Language)** ที่ให้ความรู้สึกเบาสบาย ทันสมัย และดูเป็นระบบสตูดิโอมืออาชีพ:
 
-- **Decision 2: Native Dropdowns vs. Custom Popover Menu for Category & 72 Series**
-  - *Chosen Approach*: Clean styled `<select>` dropdowns matching the existing Subcategory selector inside `ตัวกรองย่อย`.
-  - *Why*: Zero z-index stacking bugs, keyboard/mobile native wheel friendliness for 72+ series options, zero extra DOM height when closed, and instant cross-filtering by Category.
-  - *Alternatives Considered*: Keeping 72 wrap-able pills inside `ตัวกรองย่อย` (too tall when expanded) or custom searchable comboboxes (unnecessary when main Search already supports smart series/tag search).
-
-- **Decision 3: User-Controlled Sub-Filters Open State**
-  - *Chosen Approach*: Remove automatic forced expansion when `activeSecondaryCount > 0`; display a numeric badge on `ตัวกรองย่อย` instead and show removable pills in the Active Filter Strip.
-  - *Why*: Prevents UI layout jump when clicking KPI cards or navigating from the Series Shelf.
+- **Ambient Pastel Canvas:** เปลี่ยนพื้นหลังสีเทาเรียบของแอปให้เป็นผืนผ้าใบพาสเทลไล่แสงนุ่มๆ แบบคงที่ (Static Radial Mesh สีฟ้า–ลาเวนเดอร์–ชมพูอ่อน) ทำให้ทุกแผ่นการ์ดและแถบนำทางที่เป็นกระจกฝ้าสะท้อนแสงพาสเทลด้านหลังออกมาได้อย่างเป็นธรรมชาติโดยไม่ต้องใช้แอนิเมชันพื้นหลังที่กินทรัพยากรเครื่อง
+- **Layered Frosted Surfaces:** แบ่งระดับความทึบของผิวกระจกอย่างมีระเบียบระหว่างแถบนำทาง การ์ดข้อมูล และหน้าต่าง Modal พร้อมขอบสว่างบางเฉียบ (`1px` specular white border) และเงาฟุ้งสีฟ้า-ม่วงอ่อนๆ สไตล์ iOS
+- **Color Clarity First:** รักษาสีสถานะสำคัญของงานสตูดิโอ (เช่น สีเขียวพร้อมใช้งาน, สีส้มแจ้งเตือนอัปเดต, สีแดง/ส้มติดคูลดาวน์, สีฟ้าคลิปยังไม่เคยใช้) ให้แยกแยะได้ชัดเจนทันทีด้วยตาเปล่า ไม่ถูกโทนพาสเทลกลืนหายไป
 
 ---
 
-## 4. Technical Architecture & Data Strategy
+## 2. ประสบการณ์ผู้ใช้และระบบภาพ (User Experience & Visual Design)
+
+### ระบบสีและพื้นผิว (iOS Pastel Glass Palette)
+
+| ระดับพื้นผิว | ลักษณะภาพ | การใช้งานหลัก |
+| :--- | :--- | :--- |
+| **Ambient Canvas** | พื้นสว่าง `#F6F8FC` ผสานแสงพาสเทลฟ้า-ลาเวนเดอร์-ชมพูอ่อนแบบนุ่มนวล | พื้นหลังหลักของหน้าจอทั้งหมด |
+| **Frosted Shell** | กระจกฝ้าโปร่งเบา (`white/75` + `backdrop-blur-lg`) ขอบขาวใส เงาฟุ้งบางๆ | แถบด้านบน (Navbar), แถบเมนูข้าง (Sidebar), แถบนำทางมือถือ |
+| **Glass Card** | กระจกฝ้าเนื้อแน่นอ่านง่าย (`white/80` + `backdrop-blur-md`) มุมโค้งสไตล์ iOS (`rounded-2xl`) | การ์ดสรุป KPI, การ์ดคลิปฟุตเทจ, การ์ดแยกแหล่งที่มา, การ์ดตอน (Episode) |
+| **Elevated Modal** | กระจกฝ้าโทนขาว-ลาเวนเดอร์อ่อน (`white/90` + `backdrop-blur-xl`) ฉากหลังมัวสีเข้มอมม่วงบางๆ | หน้าต่าง Modal และ Bottom Sheet บนมือถือทั้งหมด (แทนที่โทนสีเบจเดิม) |
+| **Primary Accent** | ปุ่มหลักไล่เฉดฟ้า-คราม-ม่วงลาเวนเดอร์สดใส และแถบเมนูที่เลือกเป็นพื้นพาสเทลนุ่มพร้อมขอบสว่าง | ปุ่มกระทำหลัก (Primary CTA), สถานะเมนูที่กำลังเปิดใช้งาน |
+
+### ความประณีตระดับ iOS และการใช้งานทุกอุปกรณ์
+
+- **มุมโค้งและเส้นขอบแบบ iOS:** ปรับความโค้งมนของการ์ด ปุ่ม และช่องค้นหาให้กลมกลืนกันทั้งระบบ ใช้ขอบบาง `1px` ที่สะท้อนแสงเบาๆ แทนขอบเทาแข็งๆ
+- **ความคมชัดของตัวเลขและตัวอักษร:** คงสีตัวอักษรหลักโทน Slate เข้ม (`#0F172A` / `#334155`) บนผิวกระจกสว่างเพื่อให้อ่านตารางและชื่อคลิปยาวๆ ได้สบายตาตลอดวัน พร้อมคงการจัดเรียงตัวเลขแบบ `tabular-nums`
+- **ประสบการณ์บนมือถือ:** แถบนำทางด้านล่างและหน้าต่าง Bottom Sheet จะเปลี่ยนเป็นกระจกฝ้าลอยตัวสไตล์ iOS พร้อมแถบจับ (Drag Indicator) โทนลาเวนเดอร์อ่อน และคงขนาดปุ่มสัมผัสไม่ต่ำกว่า `44×44px`
+- **แถบเลื่อน (Scrollbar) เข้าชุด:** ปรับแถบเลื่อน Ultra-Slim เดิมให้มีสีโทนม่วง-ฟ้าโปร่งแสงเข้ากับธีมกระจก
+
+---
+
+## 3. การตัดสินใจสำคัญและข้อแลกเปลี่ยน (Key Product Decisions & Trade-Offs)
+
+1. **เลือก "กระจกฝ้าเบา (Subtle Frosted Glass)" แทนกระจกใสจัด**
+   - *เหตุผล:* แอปนี้มีข้อมูลฟุตเทจ แท็ก และตารางที่ต้องอ่านและสแกนสายตาตลอดเวลา หากกระจกใสเกินไปตัวหนังสือจะชนกับสีพื้นหลัง การใช้ผิวขาวโปร่งแสง 75%–85% คู่กับ `backdrop-blur-md` ช่วยให้ได้ฟีลกระจก iOS ที่ชัดเจนและอ่านง่าย 100%
+   - *ผลต่อประสิทธิภาพ:* ใช้เลเยอร์เบลอเฉพาะจุดสำคัญและไม่ซ้อนเบลอหลายชั้นเกินจำเป็น ทำให้เลื่อนหน้าจอและเปิด Modal ลื่นระดับ 60fps แม้บนมือถือหรือคอมพิวเตอร์รุ่นเก่า
+
+2. **รวมโทน Modal เดิม (สีเบจ/น้ำตาล) เข้ากับธีม iOS Pastel Glass**
+   - *เหตุผล:* ปัจจุบันหน้าต่าง Modal ใช้สีโทนอุ่นที่ต่างจากหน้าหลัก การเปลี่ยนโครงสีของ `BaseModal` และหน้าต่างซิงก์ให้เป็นกระจกฝ้าสว่างโทนเดียวกันจะทำให้ทุกหน้าต่างที่เด้งขึ้นมาดูเป็นแอปเดียวกันทั้งหมดทันที
+
+3. **แยกขอบเขตการแก้ไขไว้เฉพาะชั้น CSS / Styling เท่านั้น**
+   - *เหตุผล:* ปฏิบัติตามข้อกำหนดไม่แตะ Logic แม้แต่บรรทัดเดียว ลดความเสี่ยงที่จะเกิดบั๊กในระบบซิงก์, ระบบแท็ก, หรือคูลดาวน์คลิปให้เป็นศูนย์ และยังคงกฎห้ามใส่ CSS `transition-*` หรือ `transform` ซ้อนทับองค์ประกอบของ Framer Motion เพื่อไม่ให้แอนิเมชันกระตุก
+
+---
+
+## 4. สถาปัตยกรรมการปรับโฉม (Technical Styling Architecture)
+
+โครงสร้างการปรับแต่งจะทำงานเฉพาะใน **Presentation & CSS Layer** โดยปล่อยให้ **Business Logic, State และ Cloud Sync Layer** ทำงานเหมือนเดิมทุกประการ:
 
 ```
-┌──────────────────────────────────────────────────────────────────────┐
-│ Master Episode Archive Coordinator                                   │
-│  ├─ Overview Header (Tab Switcher: Episodes | Shelf + 4 KPI Cards)   │
-│  ├─ Compact Standard-Fix Strip                                       │
-│  └─ Animated Tab Viewport                                            │
-│      ├─ [Episodes Tab]                                               │
-│      │   ├─ Filter Controls                                          │
-│      │   │   ├─ Search Input + [3-Tier Tags] + [Sub-Filters (N)]     │
-│      │   │   ├─ Slide-Down Sub-Filters Panel (User-Toggled)          │
-│      │   │   │   ├─ Category <select> (archiveCategoryStats)         │
-│      │   │   │   ├─ Series <select>   (categoriesInGroup)            │
-│      │   │   │   ├─ Format Segmented  (ALL | Variety | Subcategory)  │
-│      │   │   │   └─ Subcategory <select> (when available)            │
-│      │   │   ├─ Status Dropdown + Count + Sort + Cards/Table Switch  │
-│      │   │   └─ Active Filter Chips Strip (always shows active state)│
-│      │   ├─ 3-Tier Tag Filter Drawer                                 │
-│      │   └─ Episode Cards Grid / Table View                          │
-│      └─ [Series Shelf Tab]                                           │
-│          └─ Shelf Toolbar (Search Only + 0 EP Toggle) + Series Cards │
-└──────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    GLOBAL CSS & iOS GLASS DESIGN LAYER                  │
+│  • Ambient Sky-Lavender-Pink Pastel Mesh Background (Static, GPU-light) │
+│  • Reusable Glass Utilities (.ios-glass, .ios-glass-strong, .studio-card)│
+│  • Pastel-Tinted Ultra-Slim Scrollbars & Crisp Specular Hairline Borders│
+└────────────────────────────────────┬────────────────────────────────────┘
+                                     │ Styling Classes Only
+                                     ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                        APP SHELL & CHROME LAYER                         │
+│  • Top Navbar & Sync Status Pill (Frosted Translucent Header)           │
+│  • Desktop Sidebar & Mobile Bottom Bar (iOS Floating Glass Navigation)  │
+│  • Unified BaseModal & Sync Center (Frosted Sheet & Centered Dialog)    │
+│  • Global Search & Filter Bar (Soft Glass Inputs & Pastel Active Pills) │
+└────────────────────────────────────┬────────────────────────────────────┘
+                                     │ Styling Classes Only
+                                     ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                      WORKSPACE VIEWS & CARD LAYER                       │
+│  • Dashboard KPI Cards & Charts Surface                                 │
+│  • Footage Vault Explorer, KPI Strip & Media Cards (Status Preserved)   │
+│  • Source Splitter, Episode Builder & Master Archive Surfaces           │
+└────────────────────────────────────┬────────────────────────────────────┘
+                                     │
+         ════════════════════════════╪════════════════════════════
+                  STRICT ZERO-TOUCH BOUNDARY (NO CHANGES)
+         ════════════════════════════╪════════════════════════════
+                                     ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│             UNTOUCHED LOGIC, STATE & CLOUD SYNC LAYER                   │
+│  • React Hooks, Contexts, Cooldown Rules, Tag Management, Auto-Version  │
+│  • Firebase / Firestore Sync & Offline Storage (0 Lines Modified)       │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **State & Data Flow**:
-  - `selectedGroupId` and `categoryFilter` remain managed in the archive filter hook; `categoriesInGroup` dynamically scopes the `รายการ` `<select>` options whenever `selectedGroupId` changes, and `useMemo` for Shelf items computes strictly from `categoryRanking` + `unproducedSeriesRanking` + `queryTokens` without filtering by `selectedGroupId`.
-  - Changing `หมวดคลัง` calls `onGroupChange(nextGroupId)` and resets `onCategoryChange('ALL')` so invalid cross-group selections cannot persist.
-  - `activeSecondaryCount` aggregates `(selectedGroupId !== 'ALL') + (categoryFilter !== 'ALL') + (subcategoryFilter !== 'ALL') + (productionTargetFilter !== 'ALL')` to badge the `ตัวกรองย่อย` trigger without forcing the drawer open.
-  - The standalone navigation pill bar component (`SeriesNavigationFilterBar`) becomes obsolete and can be cleanly removed once wired.
+### แผนการตรวจสอบหลังปรับโฉม
+- ตรวจสอบด้วย TypeScript Compilation และ Lint (`compile_applet` + `lint_applet`) เพื่อยืนยันว่าไม่มีความผิดพลาดจากการแก้ไขคลาส
+- ตรวจสอบความเข้ากันได้ระหว่าง CSS กับแอนิเมชัน Framer Motion (ไม่มีคลาส `transition-*` หรือ `transform` ซ้อนบน `<motion.*>`)
+- ตรวจสอบความชัดเจนของสีสถานะ (คูลดาวน์, ซิงก์, แจ้งเตือนเวอร์ชันใหม่) และความเรียบร้อยทั้งบนหน้าจอ Desktop และ Mobile

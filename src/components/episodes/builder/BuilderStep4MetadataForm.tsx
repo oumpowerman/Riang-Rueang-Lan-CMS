@@ -127,10 +127,10 @@ export const BuilderStep4MetadataForm: React.FC<
       layout="position"
       transition={{ duration: 0.28, ease: SLIDE_EASE }}
       onSubmit={onSubmitEpisode}
-      className={`rounded-2xl border p-4 sm:p-5 ${
+      className={`ios-glass-panel rounded-2xl border p-4 sm:p-5 ${
         isOpen
-          ? 'border-[#bad8b9] bg-[#f9fbf8]'
-          : 'border-[#e8dfd3] bg-[#fdfbf7] shadow-xs hover:border-[#bad8b9]'
+          ? 'border-indigo-200/90'
+          : 'border-white/90 hover:border-indigo-200/80'
       }`}
     >
       {/* Persistent Accordion Header Bar */}
@@ -144,8 +144,8 @@ export const BuilderStep4MetadataForm: React.FC<
           <span
             className={`px-2.5 py-1 rounded-lg font-bold shrink-0 ${
               isOpen
-                ? 'bg-[#3b6845] text-white'
-                : 'bg-[#edf4ed] text-[#2b5435]'
+                ? 'ios-primary-btn text-white'
+                : 'bg-indigo-50/90 text-indigo-700 border border-indigo-200/70'
             }`}
           >
             ขั้นที่ 3
@@ -153,10 +153,10 @@ export const BuilderStep4MetadataForm: React.FC<
 
           {isOpen ? (
             <div className="min-w-0">
-              <h2 className="text-sm font-bold text-[#2d2926]">
+              <h2 className="text-sm font-bold text-slate-900">
                 ข้อมูลตอน &amp; บันทึก
               </h2>
-              <p className="text-[11px] font-mono text-[#787066] truncate">
+              <p className="text-[11px] font-mono text-slate-500 truncate">
                 {previewMasterFileName}
               </p>
             </div>
@@ -167,11 +167,11 @@ export const BuilderStep4MetadataForm: React.FC<
               transition={{ duration: 0.2 }}
               className="flex flex-wrap items-center gap-2 min-w-0"
             >
-              <span className="font-bold text-[#2d2926] truncate max-w-md">
+              <span className="font-bold text-slate-900 truncate max-w-md">
                 {title || 'ยังไม่ระบุชื่อคลิป'}
               </span>
-              <span className="text-[#c7bdb2]">·</span>
-              <span className="font-mono tabular-nums text-[#787066]">
+              <span className="text-slate-300">·</span>
+              <span className="font-mono tabular-nums text-slate-500">
                 {publishDate} ({publishSlot === 'MORNING_0600' ? '06:00' : '18:00'})
               </span>
             </motion.div>
@@ -184,7 +184,7 @@ export const BuilderStep4MetadataForm: React.FC<
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             onClick={onToggleOptionalMaster}
-            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-[#554d44] bg-[#f4eee4] hover:bg-[#eae1d4] rounded-xl cursor-pointer border border-[#e2d8cb]"
+            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-slate-700 bg-white/85 hover:bg-indigo-50/80 rounded-xl cursor-pointer border border-indigo-100/90"
           >
             {isOptionalMasterOpen ? (
               <>
@@ -207,8 +207,8 @@ export const BuilderStep4MetadataForm: React.FC<
             onClick={onToggle}
             className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border ${
               selectedCount === 5
-                ? 'bg-[#3b6845] hover:bg-[#2c5234] text-white border-[#3b6845]'
-                : 'bg-[#f4eee4] hover:bg-[#eae1d4] text-[#4d4740] border-[#e2d8cb]'
+                ? 'ios-primary-btn text-white border-transparent'
+                : 'bg-white/85 hover:bg-indigo-50/80 text-slate-700 border-indigo-100/90'
             }`}
           >
             <span>{selectedCount === 5 ? 'เปิดบันทึก' : 'ตั้งค่าตอน'}</span>
@@ -266,10 +266,10 @@ export const BuilderStep4MetadataForm: React.FC<
               />
 
               {/* Core Required Episode Fields */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-3 bg-[#fdfbf7] border border-[#e8dfd3] rounded-xl p-4">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-3 bg-white/75 border border-indigo-100/85 rounded-xl p-4">
                 <div className="md:col-span-7">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <label className="block text-xs font-bold text-[#38332d]">
+                    <label className="block text-xs font-bold text-slate-800">
                       ชื่อคลิป *
                     </label>
                     {isTitleManuallyEdited &&
@@ -279,7 +279,7 @@ export const BuilderStep4MetadataForm: React.FC<
                         <button
                           type="button"
                           onClick={onResetTitleToStandard}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#3b6845] hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 hover:underline cursor-pointer"
                           title={standardizedTitlePreview}
                         >
                           <RotateCcw className="w-3 h-3" />
@@ -293,24 +293,24 @@ export const BuilderStep4MetadataForm: React.FC<
                     value={title}
                     onChange={(e) => onChangeTitle(e.target.value)}
                     placeholder="เช่น 5 อันดับ คนไทยเป็นคนตลก EP.12"
-                    className="w-full px-3 py-2 text-xs sm:text-sm font-semibold bg-[#faf7f2] border border-[#e8dfd3] rounded-xl focus:outline-none focus:bg-white focus:border-[#3b6845] text-[#2d2926]"
+                    className="w-full px-3 py-2 text-xs sm:text-sm font-semibold bg-white/90 border border-indigo-100/90 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-400 text-slate-900 placeholder:text-slate-400"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#38332d] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     วันที่โพสต์
                   </label>
                   <input
                     type="date"
                     value={publishDate}
                     onChange={(e) => onChangePublishDate(e.target.value)}
-                    className="w-full px-3 py-2 text-xs font-mono tabular-nums bg-[#faf7f2] border border-[#e8dfd3] rounded-xl focus:outline-none focus:bg-white focus:border-[#3b6845] text-[#2d2926]"
+                    className="w-full px-3 py-2 text-xs font-mono tabular-nums bg-white/90 border border-indigo-100/90 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-400 text-slate-900"
                   />
                 </div>
 
                 <div className="md:col-span-3">
-                  <label className="block text-xs font-bold text-[#38332d] mb-1">
+                  <label className="block text-xs font-bold text-slate-800 mb-1">
                     รอบเวลา
                   </label>
                   <select
@@ -318,7 +318,7 @@ export const BuilderStep4MetadataForm: React.FC<
                     onChange={(e) =>
                       onChangePublishSlot(e.target.value as PublishSlot)
                     }
-                    className="w-full px-3 py-2 text-xs font-semibold bg-[#faf7f2] border border-[#e8dfd3] rounded-xl focus:outline-none focus:bg-white focus:border-[#3b6845] text-[#2d2926] cursor-pointer"
+                    className="w-full px-3 py-2 text-xs font-semibold bg-white/90 border border-indigo-100/90 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-400 text-slate-900 cursor-pointer"
                   >
                     <option value="MORNING_0600">รอบเช้า 06:00 น.</option>
                     <option value="EVENING_1800">รอบเย็น 18:00 น.</option>
@@ -336,11 +336,11 @@ export const BuilderStep4MetadataForm: React.FC<
                     transition={{ duration: 0.25, ease: SLIDE_EASE }}
                     className="overflow-hidden"
                   >
-                    <div className="bg-[#fdfbf7] border border-[#e8dfd3] rounded-xl p-4 space-y-3">
+                    <div className="bg-white/75 border border-indigo-100/85 rounded-xl p-4 space-y-3">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div>
-                          <label className="flex items-center gap-1.5 text-xs font-semibold text-[#47413a] mb-1">
-                            <Folder className="w-3.5 h-3.5 text-[#7b5d3a]" />
+                          <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1">
+                            <Folder className="w-3.5 h-3.5 text-sky-500" />
                             <span>Google Drive</span>
                           </label>
                           <input
@@ -350,12 +350,12 @@ export const BuilderStep4MetadataForm: React.FC<
                               onChangeMasterDriveUrl(e.target.value)
                             }
                             placeholder="https://drive.google.com/..."
-                            className="w-full px-3 py-1.5 text-xs bg-[#faf7f2] border border-[#e8dfd3] rounded-lg focus:outline-none focus:bg-white focus:border-[#3b6845] text-[#2d2926]"
+                            className="w-full px-3 py-1.5 text-xs bg-white/90 border border-indigo-100/90 rounded-lg focus:outline-none focus:bg-white focus:border-indigo-400 text-slate-900 placeholder:text-slate-400"
                           />
                         </div>
                         <div>
-                          <label className="flex items-center gap-1.5 text-xs font-semibold text-[#47413a] mb-1">
-                            <Video className="w-3.5 h-3.5 text-[#a34c3c]" />
+                          <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1">
+                            <Video className="w-3.5 h-3.5 text-rose-500" />
                             <span>YouTube</span>
                           </label>
                           <input
@@ -363,12 +363,12 @@ export const BuilderStep4MetadataForm: React.FC<
                             value={youtubeUrl}
                             onChange={(e) => onChangeYoutubeUrl(e.target.value)}
                             placeholder="https://www.youtube.com/watch?v=..."
-                            className="w-full px-3 py-1.5 text-xs bg-[#faf7f2] border border-[#e8dfd3] rounded-lg focus:outline-none focus:bg-white focus:border-[#3b6845] text-[#2d2926]"
+                            className="w-full px-3 py-1.5 text-xs bg-white/90 border border-indigo-100/90 rounded-lg focus:outline-none focus:bg-white focus:border-indigo-400 text-slate-900 placeholder:text-slate-400"
                           />
                         </div>
                         <div>
-                          <label className="flex items-center gap-1.5 text-xs font-semibold text-[#47413a] mb-1">
-                            <Video className="w-3.5 h-3.5 text-[#3b6845]" />
+                          <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1">
+                            <Video className="w-3.5 h-3.5 text-blue-600" />
                             <span>Facebook</span>
                           </label>
                           <input
@@ -378,12 +378,12 @@ export const BuilderStep4MetadataForm: React.FC<
                               onChangeFacebookUrl(e.target.value)
                             }
                             placeholder="https://www.facebook.com/..."
-                            className="w-full px-3 py-1.5 text-xs bg-[#faf7f2] border border-[#e8dfd3] rounded-lg focus:outline-none focus:bg-white focus:border-[#3b6845] text-[#2d2926]"
+                            className="w-full px-3 py-1.5 text-xs bg-white/90 border border-indigo-100/90 rounded-lg focus:outline-none focus:bg-white focus:border-indigo-400 text-slate-900 placeholder:text-slate-400"
                           />
                         </div>
                         <div>
-                          <label className="flex items-center gap-1.5 text-xs font-semibold text-[#47413a] mb-1">
-                            <Video className="w-3.5 h-3.5 text-[#2563EB]" />
+                          <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1">
+                            <Video className="w-3.5 h-3.5 text-indigo-600" />
                             <span>TikTok</span>
                           </label>
                           <input
@@ -393,12 +393,12 @@ export const BuilderStep4MetadataForm: React.FC<
                               onChangeTiktokUrl && onChangeTiktokUrl(e.target.value)
                             }
                             placeholder="https://www.tiktok.com/..."
-                            className="w-full px-3 py-1.5 text-xs bg-[#faf7f2] border border-[#e8dfd3] rounded-lg focus:outline-none focus:bg-white focus:border-[#3b6845] text-[#2d2926]"
+                            className="w-full px-3 py-1.5 text-xs bg-white/90 border border-indigo-100/90 rounded-lg focus:outline-none focus:bg-white focus:border-indigo-400 text-slate-900 placeholder:text-slate-400"
                           />
                         </div>
                         <div>
-                          <label className="flex items-center gap-1.5 text-xs font-semibold text-[#47413a] mb-1">
-                            <Video className="w-3.5 h-3.5 text-[#D946EF]" />
+                          <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1">
+                            <Video className="w-3.5 h-3.5 text-fuchsia-500" />
                             <span>Instagram</span>
                           </label>
                           <input
@@ -408,15 +408,15 @@ export const BuilderStep4MetadataForm: React.FC<
                               onChangeInstagramUrl && onChangeInstagramUrl(e.target.value)
                             }
                             placeholder="https://www.instagram.com/reel/..."
-                            className="w-full px-3 py-1.5 text-xs bg-[#faf7f2] border border-[#e8dfd3] rounded-lg focus:outline-none focus:bg-white focus:border-[#3b6845] text-[#2d2926]"
+                            className="w-full px-3 py-1.5 text-xs bg-white/90 border border-indigo-100/90 rounded-lg focus:outline-none focus:bg-white focus:border-indigo-400 text-slate-900 placeholder:text-slate-400"
                           />
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[#ede7dc]">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-indigo-100/75">
                         <div>
-                          <label className="flex items-center gap-1.5 text-xs font-semibold text-[#47413a] mb-1">
-                            <Mic className="w-3.5 h-3.5 text-[#b37731]" />
+                          <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1">
+                            <Mic className="w-3.5 h-3.5 text-violet-500" />
                             <span>บทเปิด (Intro)</span>
                           </label>
                           <input
@@ -425,12 +425,12 @@ export const BuilderStep4MetadataForm: React.FC<
                             onChange={(e) =>
                               onChangeIntroMascotScript(e.target.value)
                             }
-                            className="w-full px-3 py-1.5 text-xs bg-[#faf7f2] border border-[#e8dfd3] rounded-lg focus:outline-none focus:bg-white focus:border-[#3b6845] text-[#2d2926]"
+                            className="w-full px-3 py-1.5 text-xs bg-white/90 border border-indigo-100/90 rounded-lg focus:outline-none focus:bg-white focus:border-indigo-400 text-slate-900"
                           />
                         </div>
                         <div>
-                          <label className="flex items-center gap-1.5 text-xs font-semibold text-[#47413a] mb-1">
-                            <Mic className="w-3.5 h-3.5 text-[#b37731]" />
+                          <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1">
+                            <Mic className="w-3.5 h-3.5 text-violet-500" />
                             <span>บทปิด (Outro)</span>
                           </label>
                           <input
@@ -439,7 +439,7 @@ export const BuilderStep4MetadataForm: React.FC<
                             onChange={(e) =>
                               onChangeOutroMascotScript(e.target.value)
                             }
-                            className="w-full px-3 py-1.5 text-xs bg-[#faf7f2] border border-[#e8dfd3] rounded-lg focus:outline-none focus:bg-white focus:border-[#3b6845] text-[#2d2926]"
+                            className="w-full px-3 py-1.5 text-xs bg-white/90 border border-indigo-100/90 rounded-lg focus:outline-none focus:bg-white focus:border-indigo-400 text-slate-900"
                           />
                         </div>
                       </div>
@@ -452,12 +452,12 @@ export const BuilderStep4MetadataForm: React.FC<
               <div className="flex flex-col sm:flex-row sm:items-center justify-end gap-3 pt-1">
                 <div className="text-xs font-semibold">
                   {selectedCount < 5 ? (
-                    <span className="text-[#a34c3c] font-mono tabular-nums">
+                    <span className="text-rose-600 font-mono tabular-nums">
                       ขาดอีก {5 - selectedCount} อันดับ
                     </span>
                   ) : (
-                    <span className="text-[#2b5435] inline-flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#3b6845]" />
+                    <span className="text-emerald-700 inline-flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                       <span>ครบ 5 อันดับ</span>
                     </span>
                   )}
@@ -468,7 +468,7 @@ export const BuilderStep4MetadataForm: React.FC<
                   whileHover={{ scale: selectedCount === 5 ? 1.02 : 1 }}
                   whileTap={{ scale: selectedCount === 5 ? 0.97 : 1 }}
                   disabled={selectedCount < 5}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#3b6845] hover:bg-[#2c5234] disabled:opacity-40 rounded-xl shadow-xs whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-bold text-white ios-primary-btn disabled:opacity-40 rounded-xl whitespace-nowrap cursor-pointer"
                 >
                   <Check className="w-4 h-4" />
                   <span>บันทึกคลิป ({nextEpisodeId})</span>

@@ -77,8 +77,8 @@ export const BuilderTierSubCategoryAccordion: React.FC<
     <div
       className={`rounded-xl border overflow-hidden ${
         isUnclassified
-          ? 'bg-[#FFFDF8] border-[#E8D2AE]'
-          : 'bg-white border-[#E5DED4]'
+          ? 'bg-amber-50/55 border-amber-200/80'
+          : 'bg-white/80 border-indigo-100/80'
       }`}
     >
       <button
@@ -89,7 +89,7 @@ export const BuilderTierSubCategoryAccordion: React.FC<
           isCollapsed ? 'border-b-transparent' : ''
         } ${
           isUnclassified
-            ? 'bg-[#FEF6E6] border-[#E8D2AE] hover:bg-[#FCEFD6]'
+            ? 'bg-amber-50/90 border-amber-200/80 hover:bg-amber-100/70'
             : `${theme.subHeaderBg} ${theme.subHeaderBorder} hover:brightness-98`
         }`}
       >
@@ -102,30 +102,30 @@ export const BuilderTierSubCategoryAccordion: React.FC<
               ease: SMOOTH_EASE,
               delay: isCollapsed ? 0 : enterDelay,
             }}
-            className="inline-flex items-center justify-center text-[#524538] shrink-0"
+            className="inline-flex items-center justify-center text-slate-500 shrink-0"
           >
             <ChevronDown className="w-3.5 h-3.5" />
           </motion.span>
 
-          <span className="text-[11px] font-extrabold text-[#3D332A] truncate">
+          <span className="text-[11px] font-extrabold text-slate-800 truncate">
             {subCategory}
           </span>
 
           {hasPrimaryInSub && (
-            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-[#3B6845] text-white text-[9px] font-extrabold shrink-0">
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-indigo-600 text-white text-[9px] font-extrabold shrink-0">
               <Star className="w-2.5 h-2.5 fill-current" />
               <span>แกนหลัก</span>
             </span>
           )}
           {facetCountInSub > 0 && (
-            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-[#8A5A22] text-white text-[9px] font-extrabold shrink-0">
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-fuchsia-600 text-white text-[9px] font-extrabold shrink-0">
               <Check className="w-2.5 h-2.5" />
               <span>ผสม {facetCountInSub}</span>
             </span>
           )}
         </div>
 
-        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-white text-[#6E5F52] border border-black/10 tabular-nums shrink-0">
+        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-white/90 text-slate-600 border border-indigo-100/80 tabular-nums shrink-0">
           {subTags.length}
         </span>
       </button>
@@ -199,7 +199,7 @@ export const BuilderTierSubCategoryAccordion: React.FC<
               className="p-2"
             >
               {subTags.length === 0 ? (
-                <p className="text-[11px] text-[#8C7B6C] italic text-center py-1.5">
+                <p className="text-[11px] text-slate-400 italic text-center py-1.5">
                   ยังไม่มีแท็กในหมวดย่อยนี้
                 </p>
               ) : (
@@ -220,10 +220,10 @@ export const BuilderTierSubCategoryAccordion: React.FC<
                         key={tag.id}
                         className={`group inline-flex items-stretch rounded-xl border transition-colors overflow-hidden ${
                           isPrimary
-                            ? 'bg-[#EDF4ED] border-[#3B6845] ring-2 ring-[#A4C5A1]/60 shadow-2xs'
+                            ? 'bg-indigo-50/95 border-indigo-500 ring-2 ring-indigo-200/70 shadow-2xs'
                             : isFacet
-                            ? 'bg-[#FDF5E8] border-[#C99749] ring-1 ring-[#E8CFA6] shadow-2xs'
-                            : 'bg-[#FAF8F5] border-[#DFD7CA] hover:bg-white hover:border-[#BAD8B9]'
+                            ? 'bg-fuchsia-50/90 border-fuchsia-400 ring-1 ring-fuchsia-200/70 shadow-2xs'
+                            : 'bg-white/85 border-indigo-100/90 hover:bg-white hover:border-indigo-300/90'
                         }`}
                       >
                         {/* Main Tag Click Button */}
@@ -234,12 +234,12 @@ export const BuilderTierSubCategoryAccordion: React.FC<
                           title={`#${tag.name} — พร้อมใช้ ${stock.usable} (ใหม่ ${stock.newCount} · สด ${stock.freshCount}) / ทั้งหมด ${stock.total} ฟุต (${stock.producibleEpisodes} EP)`}
                         >
                           {isPrimary ? (
-                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#3B6845] text-white text-[9px] font-extrabold shrink-0">
+                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[9px] font-extrabold shrink-0">
                               <Star className="w-2.5 h-2.5 fill-current" />
                               <span>หลัก</span>
                             </span>
                           ) : isFacet ? (
-                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#8A5A22] text-white text-[9px] font-extrabold shrink-0">
+                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-fuchsia-600 text-white text-[9px] font-extrabold shrink-0">
                               <Check className="w-2.5 h-2.5" />
                               <span>ผสม</span>
                             </span>
@@ -256,10 +256,10 @@ export const BuilderTierSubCategoryAccordion: React.FC<
                                 : 'max-w-[130px]'
                             } ${
                               isPrimary
-                                ? 'font-extrabold text-[#1E4628]'
+                                ? 'font-extrabold text-indigo-950'
                                 : isFacet
-                                ? 'font-extrabold text-[#6B4415]'
-                                : 'font-semibold text-[#3D332A]'
+                                ? 'font-extrabold text-fuchsia-950'
+                                : 'font-semibold text-slate-700'
                             }`}
                           >
                             #{tag.name}
@@ -268,14 +268,14 @@ export const BuilderTierSubCategoryAccordion: React.FC<
                           <span
                             className={`text-[10px] font-mono px-1.5 py-0.5 rounded tabular-nums shrink-0 ${
                               isPrimary
-                                ? 'bg-[#3B6845]/15 text-[#1E4628] font-bold'
+                                ? 'bg-indigo-600/15 text-indigo-800 font-bold'
                                 : isFacet
-                                ? 'bg-[#8A5A22]/15 text-[#6B4415] font-bold'
+                                ? 'bg-fuchsia-600/15 text-fuchsia-800 font-bold'
                                 : stock.usable >= 5
-                                ? 'bg-[#EAF5ED] text-[#245233] font-bold'
+                                ? 'bg-emerald-50 text-emerald-700 font-bold'
                                 : stock.usable > 0
-                                ? 'bg-[#EFECE6] text-[#5C5145] font-semibold'
-                                : 'bg-[#F3EFE9] text-[#A29587]'
+                                ? 'bg-sky-50 text-sky-700 font-semibold'
+                                : 'bg-slate-100/80 text-slate-400'
                             }`}
                           >
                             {stock.usable}
@@ -298,8 +298,8 @@ export const BuilderTierSubCategoryAccordion: React.FC<
                             }}
                             className={`px-1.5 border-l flex items-center justify-center transition-colors cursor-pointer ${
                               isFacet
-                                ? 'border-[#E2C699] bg-[#F8E9CE] text-[#6B4415] hover:bg-[#F2DCB3]'
-                                : 'border-[#EAE2D6] bg-[#F4F0E8] text-[#6E5F52] hover:bg-[#E5EFE6] hover:text-[#244B2F]'
+                                ? 'border-fuchsia-200/90 bg-fuchsia-100/70 text-fuchsia-700 hover:bg-fuchsia-200/70'
+                                : 'border-indigo-100/90 bg-indigo-50/50 text-slate-500 hover:bg-indigo-100/80 hover:text-indigo-700'
                             }`}
                             title={
                               tagClickMode === 'SET_PRIMARY'

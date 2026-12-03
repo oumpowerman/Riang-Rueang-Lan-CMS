@@ -19,7 +19,7 @@ import { Footage } from '../../types/footage.types';
 import { RawSource } from '../../types/source.types';
 import { CategoryGroup, CategoryTag, SystemSettings } from '../../types/tag.types';
 import { ManualSyncReport } from './useCMSSyncHealth';
-import { APP_SCHEMA_EPOCH, APP_VERSION } from '../../constants/appVersion';
+import { APP_BUILD_LABEL, APP_SCHEMA_EPOCH, APP_VERSION } from '../../constants/appVersion';
 
 const MANUAL_DELTA_MIN_LOOKBACK_MS = 24 * 60 * 60 * 1000; // 24 hours safety lookback
 
@@ -453,6 +453,7 @@ export function useCMSManualSyncActions({
         totalSources: allSources.length,
         totalCategories: normalizedCats.length,
         minRequiredAppVersion: APP_VERSION,
+        latestDeployLabel: APP_BUILD_LABEL,
         updatedAt: new Date().toISOString(),
       };
 
@@ -556,7 +557,7 @@ export function useCMSManualSyncActions({
     if (report.ok) {
       const broadcastReport: ManualSyncReport = {
         ...report,
-        message: `ส่งสัญญาณบังคับซิงก์และอัปเดตเวอร์ชัน (${APP_VERSION}) ไปยังทุกเบราว์เซอร์/ทุกเครื่องสำเร็จ (${report.message})`,
+        message: `ส่งสัญญาณบังคับซิงก์และอัปเดตเวอร์ชัน (${APP_BUILD_LABEL}) ไปยังทุกเบราว์เซอร์/ทุกเครื่องสำเร็จ (${report.message})`,
       };
       setLastReport(broadcastReport);
       return broadcastReport;

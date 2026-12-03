@@ -1,6 +1,6 @@
 {
-  "summary":  "Plan to relocate the permanent 2-row Category & Series bar from above the Master Archive tabs into the collapsible Sub-filters drawer as compact dropdowns, keeping Series Shelf search-only and preserving chip-based active state feedback.",
-  "updatedAt":  "2026-11-26T18:50:18.064353564Z",
-  "requestFeedback":  true,
-  "userFacing":  true
+  "summary": "แผนการปรับโฉม UI สไตล์ iOS Pastel Glassmorphism โทนฟ้า-ม่วงลาเวนเดอร์-ชมพูอ่อน กระจกฝ้าเบาๆ อ่านง่าย ลื่นทุกเครื่อง โดยเน้นปรับเฉพาะเลเยอร์ CSS และคลาสตกแต่งทั่วทั้งโครงหลักและการ์ดทุกหน้า ปราศจากการแก้ไข Logic แม้แต่บรรทัดเดียว",
+  "updatedAt": "2026-12-02T17:01:41.840084244Z",
+  "requestFeedback": true,
+  "userFacing": true
 }

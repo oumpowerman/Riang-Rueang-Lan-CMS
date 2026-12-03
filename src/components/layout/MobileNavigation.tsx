@@ -1,11 +1,13 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
+  AlertTriangle,
   Archive,
   Film,
   LayoutDashboard,
   ListOrdered,
   Palette,
+  RotateCcw,
   Scissors,
   Settings2,
   ShieldCheck,
@@ -13,11 +15,19 @@ import {
   X,
   Zap,
   FolderTree,
-  Trash2,
 } from 'lucide-react';
 import { ActiveNavTab, useCMS } from '../../context/CMSContext';
 import { useAuth } from '../../context/AuthContext';
+import {
+  APP_BUILD_LABEL,
+  APP_VERSION,
+  hardReloadAndPurgeBrowserCaches,
+} from '../../constants/appVersion';
 import logoImg from '../../assets/logo.png';
+import {
+  MissingDriveActionBadge,
+  MissingDrivePulseDot,
+} from './MissingDriveNotiIndicator';
 
 interface MobileNavigationProps {
   isOpen: boolean;
@@ -32,17 +42,22 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
     activeTab,
     setActiveTab,
     computedFootage,
+    missingDriveFootages,
+    openFootageVaultMissingDrive,
     sources,
     episodes,
     tags,
     settings,
+    syncHealth,
     setIsDirectFootageModalOpen,
     openSourceSplitterFor,
     setIsTagManagerOpen,
     setIsThreeTierManagerOpen,
     setIsStatusRuleModalOpen,
-    setIsClearClipsModalOpen,
+    setIsSyncCenterModalOpen,
   } = useCMS();
+
+  const missingDriveCount = missingDriveFootages.length;
 
   const { role, setIsAuthModalOpen } = useAuth();
 
@@ -116,7 +131,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={onClose}
-              className="fixed inset-0 bg-slate-900/45 backdrop-blur-xs"
+              className="fixed inset-0 bg-indigo-950/30 backdrop-blur-xs"
             />
 
             {/* Slide-Out Drawer Panel */}
@@ -125,11 +140,11 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 34 }}
-              className="relative z-10 w-[86vw] max-w-[330px] h-full bg-white text-slate-800 shadow-2xl border-r border-slate-200 flex flex-col justify-between overflow-y-auto"
+              className="relative z-10 w-[86vw] max-w-[330px] h-full ios-glass-modal text-slate-800 border-r border-white/85 flex flex-col justify-between overflow-y-auto"
             >
               <div className="p-4 space-y-5">
                 {/* Drawer Header: Brand + Ready Status + Close Button */}
-                <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+                <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-indigo-100/70">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-11 h-11 flex items-center justify-center shrink-0">
                       <img
@@ -155,7 +170,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                     type="button"
                     onClick={onClose}
                     aria-label="ปิดเมนูมือถือ"
-                    className="min-w-[44px] min-h-[44px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    className="min-w-[44px] min-h-[44px] rounded-2xl bg-white/80 hover:bg-white text-slate-600 border border-indigo-100/80 shadow-2xs flex items-center justify-center transition-colors cursor-pointer shrink-0"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -163,7 +178,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
 
                 {/* Section 1: Quick Footage Import Actions */}
                 <div className="space-y-2">
-                  <div className="px-1 text-xs font-bold text-slate-500">
+                  <div className="px-1 text-xs font-bold text-indigo-400">
                     นำเข้าฟุตเทจเข้าคลัง
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -173,9 +188,9 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                         onClose();
                         openSourceSplitterFor(null);
                       }}
-                      className="flex flex-col items-start gap-1.5 p-3 rounded-2xl bg-indigo-50/90 hover:bg-indigo-100/80 border border-indigo-200/80 text-left transition-colors cursor-pointer"
+                      className="flex flex-col items-start gap-1.5 p-3 rounded-2xl bg-gradient-to-br from-sky-50/90 to-indigo-100/75 hover:from-sky-100/90 hover:to-indigo-100 border border-white/90 shadow-2xs text-left transition-colors cursor-pointer"
                     >
-                      <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-xl ios-primary-btn text-white flex items-center justify-center">
                         <Scissors className="w-4 h-4" />
                       </div>
                       <div>
@@ -194,16 +209,16 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                         onClose();
                         setIsDirectFootageModalOpen(true);
                       }}
-                      className="flex flex-col items-start gap-1.5 p-3 rounded-2xl bg-amber-50/90 hover:bg-amber-100/80 border border-amber-200/80 text-left transition-colors cursor-pointer"
+                      className="flex flex-col items-start gap-1.5 p-3 rounded-2xl bg-gradient-to-br from-purple-50/90 to-pink-100/75 hover:from-purple-100/90 hover:to-pink-100 border border-white/90 shadow-2xs text-left transition-colors cursor-pointer"
                     >
-                      <div className="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 text-white shadow-xs flex items-center justify-center">
                         <Zap className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-amber-950">
+                        <div className="text-xs font-bold text-purple-950">
                           เพิ่มฟุตเดี่ยว 1:1
                         </div>
-                        <div className="text-[10px] text-amber-800/80 leading-tight mt-0.5">
+                        <div className="text-[10px] text-purple-800/80 leading-tight mt-0.5">
                           บันทึกฟุตพร้อมใช้ทันที
                         </div>
                       </div>
@@ -213,30 +228,40 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
 
                 {/* Section 2: Main Navigation Pages */}
                 <div className="space-y-1.5">
-                  <div className="px-1 text-xs font-bold text-slate-500">
+                  <div className="px-1 text-xs font-bold text-indigo-400">
                     เมนูหน้าหลัก (5 ส่วนงาน)
                   </div>
                   <nav className="space-y-1">
                     {navItems.map((item) => {
                       const isActive = activeTab === item.id;
+                      const hasMissingDriveAlert =
+                        item.id === 'FOOTAGE_LIBRARY' && missingDriveCount > 0;
+
                       return (
-                        <button
+                        <div
                           key={item.id}
-                          type="button"
-                          onClick={() => handleSelectTab(item.id)}
-                          className={`w-full min-h-[48px] flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl text-left transition-colors cursor-pointer ${
+                          className={`w-full min-h-[48px] flex items-center justify-between gap-2 rounded-2xl transition-colors ${
                             isActive
-                              ? 'bg-indigo-50 border border-indigo-200/90 text-indigo-950 font-bold'
-                              : 'text-slate-700 hover:bg-slate-50 border border-transparent'
+                              ? 'bg-gradient-to-r from-sky-100/90 via-indigo-100/85 to-pink-100/80 border border-white/95 text-indigo-950 font-bold shadow-xs'
+                              : 'text-slate-700 hover:bg-white/75 border border-transparent'
                           }`}
                         >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                              isActive ? 'bg-indigo-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-600'
-                            }`} aria-hidden="true">
+                          <button
+                            type="button"
+                            onClick={() => handleSelectTab(item.id)}
+                            className="flex-1 min-w-0 min-h-[48px] flex items-center gap-3 pl-3.5 pr-2 py-2.5 text-left cursor-pointer focus-visible:outline-none"
+                          >
+                            <span
+                              className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                                isActive
+                                  ? 'ios-primary-btn text-white'
+                                  : 'bg-white/80 border border-indigo-100/60 text-slate-600'
+                              }`}
+                              aria-hidden="true"
+                            >
                               {item.icon}
                             </span>
-                            <div className="min-w-0">
+                            <div className="min-w-0 flex-1">
                               <div className="text-xs font-bold truncate">
                                 {item.label}
                               </div>
@@ -248,28 +273,45 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                                 {item.sublabel}
                               </div>
                             </div>
-                          </div>
+                          </button>
 
-                          {item.count !== undefined && (
-                            <span
-                              className={`text-xs font-mono tabular-nums px-2 py-0.5 rounded-lg shrink-0 ${
-                                isActive
-                                  ? 'bg-indigo-600 text-white font-bold'
-                                  : 'bg-slate-100 text-slate-600'
-                              }`}
-                            >
-                              {item.count}
-                            </span>
+                          {(hasMissingDriveAlert || item.count !== undefined) && (
+                            <div className="flex items-center gap-1.5 pr-3 shrink-0">
+                              <AnimatePresence initial={false}>
+                                {hasMissingDriveAlert && (
+                                  <MissingDriveActionBadge
+                                    key="mobile-drawer-missing-drive-badge"
+                                    count={missingDriveCount}
+                                    onClick={() => {
+                                      openFootageVaultMissingDrive();
+                                      onClose();
+                                    }}
+                                  />
+                                )}
+                              </AnimatePresence>
+
+                              {item.count !== undefined && (
+                                <span
+                                  className={`text-xs font-mono tabular-nums px-2 py-0.5 rounded-lg shrink-0 ${
+                                    isActive
+                                      ? 'bg-white/90 text-indigo-700 border border-indigo-200/70 font-bold'
+                                      : 'bg-white/70 text-slate-600'
+                                  }`}
+                                >
+                                  {item.count}
+                                </span>
+                              )}
+                            </div>
                           )}
-                        </button>
+                        </div>
                       );
                     })}
                   </nav>
                 </div>
 
                 {/* Section 3: System Settings & Cloud Tools (Hidden from Mobile Top Bar) */}
-                <div className="space-y-2 pt-2 border-t border-slate-100">
-                  <div className="px-1 text-xs font-bold text-slate-500">
+                <div className="space-y-2 pt-2 border-t border-indigo-100/70">
+                  <div className="px-1 text-xs font-bold text-indigo-400">
                     ตั้งค่าระบบและเครื่องมือจัดการ
                   </div>
 
@@ -280,7 +322,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                       onClose();
                       setIsStatusRuleModalOpen(true);
                     }}
-                    className="w-full min-h-[46px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-sky-50/80 hover:bg-sky-100/80 border border-sky-200/80 text-sky-950 text-xs font-bold transition-colors cursor-pointer"
+                    className="w-full min-h-[46px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-sky-50/75 hover:bg-sky-100/80 border border-sky-200/70 text-sky-950 text-xs font-bold transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-2.5 truncate">
                       <Palette className="w-4 h-4 text-sky-600 shrink-0" />
@@ -298,32 +340,14 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                       onClose();
                       setIsThreeTierManagerOpen(true);
                     }}
-                    className="w-full min-h-[46px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-indigo-50/80 hover:bg-indigo-100/80 border border-indigo-200/80 text-indigo-950 text-xs font-bold transition-colors cursor-pointer"
+                    className="w-full min-h-[46px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-indigo-50/75 hover:bg-indigo-100/80 border border-indigo-200/70 text-indigo-950 text-xs font-bold transition-colors cursor-pointer"
                   >
                     <span className="flex items-center gap-2.5 truncate">
                       <FolderTree className="w-4 h-4 text-indigo-600 shrink-0" />
-                      <span className="truncate">สตูดิโอแท็ก 3 ชั้น & ตั้งค่ากฎพักฟุต</span>
+                      <span className="truncate">สตูดิโอแท็ก 3 ชั้น &amp; ตั้งค่ากฎพักฟุต</span>
                     </span>
                     <span className="font-mono tabular-nums text-[11px] text-indigo-700 shrink-0">
                       {tags.length} หมวด
-                    </span>
-                  </button>
-
-                  {/* Clear All Clips Action */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      setIsClearClipsModalOpen(true);
-                    }}
-                    className="w-full min-h-[46px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-rose-50/80 hover:bg-rose-100/80 border border-rose-200/80 text-rose-950 text-xs font-bold transition-colors cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2.5 truncate">
-                      <Trash2 className="w-4 h-4 text-rose-600 shrink-0" />
-                      <span className="truncate">ล้างคลังคลิปทั้งหมด (เก็บหมวดหมู่ไว้)</span>
-                    </span>
-                    <span className="font-mono tabular-nums text-[11px] text-rose-700 shrink-0">
-                      {sources.length + computedFootage.length + episodes.length} รายการ
                     </span>
                   </button>
 
@@ -337,8 +361,8 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                       }}
                       className={`w-full min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
                         role === 'ADMIN'
-                          ? 'bg-amber-50 text-amber-950 border-amber-200 hover:bg-amber-100'
-                          : 'bg-sky-50 text-sky-950 border-sky-200 hover:bg-sky-100'
+                          ? 'bg-purple-50/85 text-purple-950 border-purple-200/80 hover:bg-purple-100/80'
+                          : 'bg-sky-50/85 text-sky-950 border-sky-200/80 hover:bg-sky-100/80'
                       }`}
                     >
                       <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
@@ -346,6 +370,53 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                         สิทธิ์ผู้ใช้งาน: {role === 'ADMIN' ? 'Admin' : 'Editor'}
                       </span>
                     </button>
+                  </div>
+
+                  {/* Automatic Deploy Version & Cloud Sync Status Row */}
+                  <div className="pt-1">
+                    {syncHealth.isOutdatedVersion ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          void hardReloadAndPurgeBrowserCaches(
+                            syncHealth.cloudRequiredVersion || APP_VERSION
+                          );
+                        }}
+                        className="w-full min-h-[48px] flex flex-col items-start justify-center gap-0.5 px-3.5 py-2.5 rounded-2xl bg-amber-50/90 hover:bg-amber-100 border border-amber-300 text-amber-950 transition-colors cursor-pointer text-left"
+                      >
+                        <div className="w-full flex items-center justify-between gap-2 text-xs font-bold text-amber-900">
+                          <span className="inline-flex items-center gap-1.5 truncate">
+                            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                            <span>มีเวอร์ชันใหม่ · แตะเพื่ออัปเดต</span>
+                          </span>
+                          <span className="px-2 py-0.5 rounded-md bg-amber-600 text-white text-[10px] font-bold shrink-0">
+                            อัปเดตทันที
+                          </span>
+                        </div>
+                        <div className="text-[11px] font-mono tabular-nums text-amber-800 truncate w-full">
+                          เครื่องนี้: {syncHealth.appVersionLabel || APP_BUILD_LABEL} → ล่าสุด:{' '}
+                          {syncHealth.cloudRequiredVersionLabel || 'ใหม่กว่า'}
+                        </div>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          setIsSyncCenterModalOpen(true);
+                        }}
+                        className="w-full min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-white/75 hover:bg-white border border-indigo-100/80 text-slate-700 text-xs transition-colors cursor-pointer"
+                      >
+                        <span className="inline-flex items-center gap-2 truncate font-medium">
+                          <RotateCcw className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                          <span>เวอร์ชันระบบ</span>
+                        </span>
+                        <span className="font-mono tabular-nums font-bold text-slate-800 shrink-0">
+                          {syncHealth.appVersionLabel || APP_BUILD_LABEL}
+                        </span>
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -357,19 +428,27 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
       {/* 2. Fixed Bottom Navigation Bar for 5 Core Tabs (Mobile Only: md:hidden) */}
       <nav
         aria-label="แถบเมนูหลักด้านล่างสำหรับมือถือ"
-        className="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-1.5 py-1 shadow-lg"
+        className="fixed bottom-0 inset-x-0 z-30 md:hidden ios-glass-shell border-t border-white/85 px-1.5 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]"
       >
         <div className="grid grid-cols-5 gap-1 max-w-md mx-auto">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
+            const hasMissingDriveAlert =
+              item.id === 'FOOTAGE_LIBRARY' && missingDriveCount > 0;
+
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`relative min-h-[50px] flex flex-col items-center justify-center rounded-xl py-1 px-1 transition-colors cursor-pointer ${
+                aria-label={
+                  hasMissingDriveAlert
+                    ? `${item.label} (มี ${missingDriveCount} คลิปรอใส่ลิงก์ Drive)`
+                    : item.label
+                }
+                className={`relative min-h-[50px] flex flex-col items-center justify-center rounded-2xl py-1 px-1 transition-colors cursor-pointer ${
                   isActive
-                    ? 'text-indigo-700 font-bold'
+                    ? 'text-indigo-800 font-bold'
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
@@ -377,20 +456,32 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                   <motion.div
                     layoutId="mobile-bottom-nav-pill"
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                    className="absolute inset-0 bg-indigo-50/90 border border-indigo-200/80 rounded-xl"
+                    className="absolute inset-0 bg-gradient-to-br from-sky-100/90 via-indigo-100/85 to-pink-100/80 border border-white/95 shadow-xs rounded-2xl"
                   />
                 )}
 
                 <div className="relative z-10 flex items-center justify-center">
-                  <span className={`flex items-center justify-center ${isActive ? 'text-indigo-600' : 'text-slate-500'}`} aria-hidden="true">
+                  <span
+                    className={`relative flex items-center justify-center ${
+                      isActive ? 'text-indigo-600' : 'text-slate-500'
+                    }`}
+                    aria-hidden="true"
+                  >
                     {item.icon}
+                    {item.id === 'FOOTAGE_LIBRARY' && (
+                      <MissingDrivePulseDot
+                        visible={hasMissingDriveAlert}
+                        size="sm"
+                        className="absolute -top-1 -right-1"
+                      />
+                    )}
                   </span>
                   {item.count !== undefined && (
                     <span
                       className={`ml-0.5 text-[9px] font-mono tabular-nums px-1 rounded-md ${
                         isActive
-                          ? 'bg-indigo-600 text-white font-bold'
-                          : 'bg-slate-100 text-slate-600'
+                          ? 'ios-primary-btn text-white font-bold'
+                          : 'bg-white/80 text-slate-600 border border-indigo-100/60'
                       }`}
                     >
                       {item.count}

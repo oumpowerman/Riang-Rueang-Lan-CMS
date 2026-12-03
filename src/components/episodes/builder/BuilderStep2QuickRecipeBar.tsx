@@ -80,13 +80,13 @@ export const BuilderStep2QuickRecipeBar: React.FC<
 }) => {
   return (
     <div
-      className={`bg-[#fdfbf7] border border-[#e8dfd3] rounded-2xl shadow-2xs ${
+      className={`ios-glass-card border border-white/90 rounded-2xl ${
         compact ? 'p-3 space-y-2.5' : 'p-4 space-y-3'
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-bold text-[#2d2926]">
-          <div className="w-6 h-6 rounded-lg bg-[#edf4ed] text-[#3b6845] flex items-center justify-center shrink-0">
+        <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+          <div className="w-6 h-6 rounded-lg bg-indigo-50/90 text-indigo-600 border border-indigo-100/80 flex items-center justify-center shrink-0">
             <Shuffle className="w-3.5 h-3.5" />
           </div>
           <span className={compact ? 'text-xs' : 'text-sm'}>
@@ -95,12 +95,12 @@ export const BuilderStep2QuickRecipeBar: React.FC<
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#faf7f2] border border-[#e8dfd3] text-[11px] font-mono tabular-nums whitespace-nowrap">
-            <span className="text-[#855621] font-bold">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/80 border border-indigo-100/90 text-[11px] font-mono tabular-nums whitespace-nowrap">
+            <span className="text-sky-700 font-bold">
               ใหม่ {selectedNewCount}/5
             </span>
-            <span className="text-[#d5cbc0]">·</span>
-            <span className="text-[#2b5435] font-bold">
+            <span className="text-slate-300">·</span>
+            <span className="text-emerald-700 font-bold">
               สด {selectedFreshCount}/5
             </span>
           </div>
@@ -111,7 +111,7 @@ export const BuilderStep2QuickRecipeBar: React.FC<
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={onOpenManualPool}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#edf4ed] hover:bg-[#3b6845] text-[#244b2f] hover:text-white border border-[#bad8b9] text-xs font-bold cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50/90 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/90 text-xs font-bold cursor-pointer whitespace-nowrap"
             >
               <PanelRightOpen className="w-3.5 h-3.5" />
               <span>เปิดคลังเลือกเอง «</span>
@@ -137,12 +137,16 @@ export const BuilderStep2QuickRecipeBar: React.FC<
               onClick={() => onApplyRecipe && onApplyRecipe(rec.id)}
               className={`px-3 py-2 rounded-xl text-left border cursor-pointer flex items-center gap-2 ${
                 isRecActive
-                  ? 'bg-[#edf4ed] text-[#244b2f] border-[#bad8b9] ring-2 ring-[#a4c5a1]/40 shadow-xs'
-                  : 'bg-[#faf7f2] hover:bg-white text-[#4d4740] border-[#e8dfd3]'
+                  ? 'ios-primary-btn text-white border-transparent'
+                  : 'bg-white/80 hover:bg-white text-slate-700 border-indigo-100/90 hover:border-indigo-200/90'
               }`}
               title={rec.hint}
             >
-              <Icon className="w-3.5 h-3.5 shrink-0 text-[#3b6845]" />
+              <Icon
+                className={`w-3.5 h-3.5 shrink-0 ${
+                  isRecActive ? 'text-white' : 'text-indigo-500'
+                }`}
+              />
               <span className="text-xs font-bold truncate">{rec.title}</span>
             </motion.button>
           );
@@ -150,16 +154,16 @@ export const BuilderStep2QuickRecipeBar: React.FC<
       </div>
 
       {allowCrossCategory && (
-        <div className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[#edf4ed] border border-[#bad8b9] text-xs font-bold text-[#244b2f]">
+        <div className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-indigo-50/85 border border-indigo-200/85 text-xs font-bold text-indigo-900">
           <span className="inline-flex items-center gap-1.5 min-w-0">
-            <Globe className="w-3.5 h-3.5 text-[#3b6845] shrink-0" />
+            <Globe className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
             <span className="truncate">กำลังสุ่มข้ามหมวด (ทั้งคลัง)</span>
           </span>
           {onDisableCrossCategory && (
             <button
               type="button"
               onClick={onDisableCrossCategory}
-              className="px-2.5 py-0.5 rounded-lg bg-white hover:bg-[#faf7f2] text-[#244b2f] border border-[#bad8b9] text-[11px] font-bold cursor-pointer whitespace-nowrap shrink-0"
+              className="px-2.5 py-0.5 rounded-lg bg-white/90 hover:bg-indigo-100/70 text-indigo-700 border border-indigo-200/90 text-[11px] font-bold cursor-pointer whitespace-nowrap shrink-0"
             >
               กลับกรอบเดิม
             </button>

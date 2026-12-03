@@ -7,6 +7,7 @@ import {
   ActiveNavTab,
   BuilderPreselectRequest,
   BuilderSeriesLaunchOptions,
+  FootageVaultFilterRequest,
 } from './cms.types';
 
 export function useCMSNavigationState() {
@@ -52,6 +53,8 @@ export function useCMSNavigationState() {
   const [selectedEpisodeDetailId, setSelectedEpisodeDetailId] = useState<string | null>(null);
   const [builderPreselectRequest, setBuilderPreselectRequest] =
     useState<BuilderPreselectRequest | null>(null);
+  const [footageVaultFilterRequest, setFootageVaultFilterRequest] =
+    useState<FootageVaultFilterRequest | null>(null);
 
   const openSourceSplitterFor = (source: RawSource | null) => {
     setActiveSourceForSplitting(source);
@@ -95,6 +98,18 @@ export function useCMSNavigationState() {
 
   const clearBuilderPreselectRequest = () => {
     setBuilderPreselectRequest(null);
+  };
+
+  const openFootageVaultMissingDrive = () => {
+    setFootageVaultFilterRequest({
+      actionFilter: 'MISSING_DRIVE_ONLY',
+      timestamp: Date.now(),
+    });
+    setActiveTab('FOOTAGE_LIBRARY');
+  };
+
+  const clearFootageVaultFilterRequest = () => {
+    setFootageVaultFilterRequest(null);
   };
 
   const clearSupabaseSyncPresetFilter = () => {
@@ -162,5 +177,8 @@ export function useCMSNavigationState() {
     clearBuilderPreselectRequest,
     launchEpisodeBuilderForCategory,
     launchEpisodeBuilderWithCustomClips,
+    footageVaultFilterRequest,
+    openFootageVaultMissingDrive,
+    clearFootageVaultFilterRequest,
   };
 }

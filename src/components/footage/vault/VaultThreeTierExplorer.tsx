@@ -271,28 +271,28 @@ export const VaultThreeTierExplorer: React.FC<VaultThreeTierExplorerProps> = ({
   const producibleEpisodesFromCombo = Math.floor(scopedUsableCount / 5);
 
   return (
-    <div className="bg-[#FAF8F5] border border-[#E5DED4] rounded-2xl shadow-2xs overflow-hidden">
+    <div className="ios-glass-panel border border-white/90 rounded-2xl overflow-hidden">
       {/* Compact Explorer Header */}
       <div
         onClick={onToggleExpand}
-        className="px-4 py-3 bg-[#FAF7F2] hover:bg-[#F3ECE0] transition-colors cursor-pointer flex items-center justify-between gap-2"
+        className="px-4 py-3 bg-gradient-to-r from-sky-50/70 via-indigo-50/55 to-pink-50/65 hover:from-sky-50/95 hover:via-indigo-50/80 hover:to-pink-50/90 transition-colors cursor-pointer flex items-center justify-between gap-2"
       >
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-[#EEDBC0] text-[#523715] border border-[#DFC6A3] flex items-center justify-center shrink-0">
-            <FolderOpen className="w-3.5 h-3.5 text-[#6E491C]" />
+          <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-sky-100 via-indigo-100 to-pink-100 text-indigo-600 border border-white/90 shadow-2xs flex items-center justify-center shrink-0">
+            <FolderOpen className="w-3.5 h-3.5 text-indigo-600" />
           </div>
-          <span className="text-xs sm:text-sm font-extrabold text-[#3D3326] truncate">
+          <span className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">
             <span className="md:hidden">ผสมแท็ก 3 ชั้น</span>
             <span className="hidden md:inline">
               สำรวจและผสมแท็ก 3 ชั้นอิสระ (3-Tier Tag Combiner)
             </span>
           </span>
           {realSelectedTagIds.length > 0 && (
-            <span className="px-2 py-0.5 rounded-full bg-[#3B6845] text-white text-[11px] font-mono font-bold tabular-nums shrink-0">
+            <span className="px-2 py-0.5 rounded-full ios-primary-btn text-white text-[11px] font-mono font-bold tabular-nums shrink-0">
               {realSelectedTagIds.length}
             </span>
           )}
-          <span className="hidden lg:inline text-xs font-mono text-[#786B5C] tabular-nums truncate">
+          <span className="hidden lg:inline text-xs font-mono text-slate-500 tabular-nums truncate">
             คลิกผสมแท็กข้ามคอลัมน์เพื่อค้นหาคลิปจัด 5 อันดับ
           </span>
         </div>
@@ -304,10 +304,10 @@ export const VaultThreeTierExplorer: React.FC<VaultThreeTierExplorerProps> = ({
               e.stopPropagation();
               onOpenThreeTierManager();
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-[#5C4426] bg-[#F2EBD9] hover:bg-[#EAE0CB] border border-[#DFD4BE] cursor-pointer transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold text-indigo-800 bg-white/80 hover:bg-indigo-50 border border-indigo-100/90 shadow-2xs cursor-pointer transition-colors whitespace-nowrap"
             title="จัดการแท็ก 3 ชั้น"
           >
-            <Settings className="w-3.5 h-3.5 text-[#7D5630] shrink-0" />
+            <Settings className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
             <span className="hidden sm:inline">จัดการแท็ก 3 ชั้น</span>
             <span className="sm:hidden">จัดการแท็ก</span>
           </button>
@@ -318,7 +318,7 @@ export const VaultThreeTierExplorer: React.FC<VaultThreeTierExplorerProps> = ({
               e.stopPropagation();
               onToggleExpand();
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold text-slate-700 bg-white/85 border border-white/90 hover:bg-white shadow-2xs transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>{isExpanded ? 'ซ่อน' : 'เลือกแท็ก'}</span>
             <motion.span
@@ -334,10 +334,10 @@ export const VaultThreeTierExplorer: React.FC<VaultThreeTierExplorerProps> = ({
 
       {/* Active Multi-Tag Combination Strip (Visible even when collapsed if tags are selected) */}
       {realSelectedTagIds.length > 0 && (
-        <div className="px-4 py-2.5 bg-[#EEF6F0] border-t border-[#CBE3CF] flex flex-wrap items-center justify-between gap-2">
+        <div className="px-4 py-2.5 bg-gradient-to-r from-sky-50/85 via-indigo-50/75 to-pink-50/75 border-t border-indigo-100/80 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-extrabold text-[#1F4828] flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#2D623C]" />
+            <span className="text-xs font-extrabold text-indigo-950 flex items-center gap-1">
+              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
               <span className="hidden sm:inline">ป้ายที่กำลังผสม ({realSelectedTagIds.length}):</span>
               <span className="sm:hidden font-mono font-bold">({realSelectedTagIds.length})</span>
             </span>
@@ -348,7 +348,7 @@ export const VaultThreeTierExplorer: React.FC<VaultThreeTierExplorerProps> = ({
               return (
                 <React.Fragment key={tid}>
                   {idx > 0 && (
-                    <span className="text-[11px] font-mono font-extrabold text-[#2D623C] px-0.5">
+                    <span className="text-[11px] font-mono font-extrabold text-indigo-600 px-0.5">
                       {tagMatchMode === 'AND' ? '+' : 'หรือ'}
                     </span>
                   )}
@@ -363,7 +363,7 @@ export const VaultThreeTierExplorer: React.FC<VaultThreeTierExplorerProps> = ({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <span className="text-xs font-mono font-bold text-[#1F4828] tabular-nums">
+            <span className="text-xs font-mono font-bold text-indigo-950 tabular-nums">
               <span className="hidden sm:inline">พบ {scopedFootageCount} คลิป · พร้อมใช้ {scopedUsableCount} คลิป</span>
               <span className="sm:hidden">{scopedFootageCount} คลิป · พร้อมใช้ {scopedUsableCount}</span>
               {producibleEpisodesFromCombo > 0
@@ -383,7 +383,7 @@ export const VaultThreeTierExplorer: React.FC<VaultThreeTierExplorerProps> = ({
                   );
                 }
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[#3B6845] hover:bg-[#2C5235] rounded-xl shadow-2xs whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white ios-primary-btn rounded-xl whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Rocket className="w-3.5 h-3.5 text-white" />
               <span className="hidden sm:inline">จัด 5 อันดับจากชุดนี้ →</span>
@@ -413,10 +413,10 @@ export const VaultThreeTierExplorer: React.FC<VaultThreeTierExplorerProps> = ({
             }}
             className="overflow-hidden"
           >
-            <div className="border-t border-[#E5DED4] p-3.5 space-y-3 bg-[#FAF8F5]">
+            <div className="border-t border-indigo-100/70 p-3.5 space-y-3 bg-white/45">
               {/* Quick Search inside 3-Tier Explorer */}
               <div className="relative max-w-md">
-                <Search className="w-3.5 h-3.5 text-[#8C7B6C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-indigo-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={explorerSearch}
@@ -425,7 +425,7 @@ export const VaultThreeTierExplorer: React.FC<VaultThreeTierExplorerProps> = ({
                     setExplorerSearch(e.target.value);
                   }}
                   placeholder="ค้นหาแท็ก (เช่น พูดผิด, พี่แจ๊ส)..."
-                  className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-white border border-[#DED3C5] text-xs text-[#3D332A] placeholder:text-[#A39485] focus:outline-none focus:border-[#78593A]"
+                  className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-white/85 border border-indigo-100/90 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-indigo-400 focus:bg-white"
                 />
                 {explorerSearch && (
                   <button
@@ -434,7 +434,7 @@ export const VaultThreeTierExplorer: React.FC<VaultThreeTierExplorerProps> = ({
                       setCascadeTier(null);
                       setExplorerSearch('');
                     }}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[#8C7B6C] hover:text-[#3D332A] cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
                     aria-label="ล้างคำค้นหาแท็ก"
                   >
                     <X className="w-3.5 h-3.5" />

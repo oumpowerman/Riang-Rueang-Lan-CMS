@@ -69,11 +69,11 @@ export const BuilderStep2CompactRankRail: React.FC<
       />
 
       {/* Compact 5-Rank Summary Board with Single Mode Switch */}
-      <div className="bg-[#fdfbf7] border border-[#e8dfd3] rounded-2xl p-3 space-y-2.5 shadow-xs">
-        <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#eee6da]">
+      <div className="ios-glass-card border border-white/90 rounded-2xl p-3 space-y-2.5">
+        <div className="flex items-center justify-between gap-2 pb-2 border-b border-indigo-100/80">
           <div className="flex items-center gap-1.5 min-w-0">
-            <ListOrdered className="w-4 h-4 text-[#3b6845] shrink-0" />
-            <h3 className="text-xs font-bold text-[#2d2926] tabular-nums truncate">
+            <ListOrdered className="w-4 h-4 text-indigo-500 shrink-0" />
+            <h3 className="text-xs font-bold text-slate-900 tabular-nums truncate">
               5 อันดับ ({selectedFootageIds.length}/5)
             </h3>
           </div>
@@ -81,7 +81,7 @@ export const BuilderStep2CompactRankRail: React.FC<
           <button
             type="button"
             onClick={onExpandToFormulaFocused}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-[#244b2f] bg-[#edf4ed] hover:bg-[#3b6845] hover:text-white border border-[#bad8b9] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-indigo-700 bg-indigo-50/90 hover:bg-indigo-600 hover:text-white border border-indigo-200/90 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>กางบอร์ดเต็ม</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -116,19 +116,25 @@ export const BuilderStep2CompactRankRail: React.FC<
                 }}
                 className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                   isSlotActive
-                    ? 'border-[#3b6845] bg-[#edf4ed] ring-1 ring-[#3b6845]/40'
+                    ? slot.rank === 1
+                      ? 'border-amber-300 bg-gradient-to-r from-amber-50/90 via-white/90 to-yellow-50/70 ring-1 ring-amber-300/60'
+                      : 'border-indigo-400 bg-indigo-50/85 ring-1 ring-indigo-300/60'
                     : footage
-                    ? 'border-[#bad8b9] bg-white'
-                    : 'border-dashed border-[#e2d8cb] bg-[#faf7f2] hover:bg-white'
+                    ? slot.rank === 1
+                      ? 'border-amber-300/85 bg-gradient-to-r from-amber-50/75 via-white/85 to-yellow-50/55'
+                      : 'border-indigo-100/90 bg-white/85 hover:border-indigo-200/90'
+                    : 'border-dashed border-indigo-200/80 bg-white/55 hover:bg-white/80'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1.5">
                   <div className="flex items-center gap-2 min-w-0">
                     <span
                       className={`w-5 h-5 rounded-md flex items-center justify-center font-mono font-extrabold text-[11px] shrink-0 ${
-                        footage
-                          ? 'bg-[#3b6845] text-white'
-                          : 'bg-[#e8dfd3] text-[#554d44]'
+                        slot.rank === 1
+                          ? 'bg-gradient-to-br from-amber-200 via-amber-300 to-yellow-300 text-amber-950 shadow-2xs'
+                          : footage
+                          ? 'bg-gradient-to-br from-sky-500 to-indigo-500 text-white'
+                          : 'bg-indigo-50/90 text-slate-500'
                       }`}
                     >
                       {slot.rank}
@@ -146,7 +152,7 @@ export const BuilderStep2CompactRankRail: React.FC<
                         />
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono font-bold text-xs text-[#2d2926]">
+                            <span className="font-mono font-bold text-xs text-slate-900">
                               {footage.id}
                             </span>
                             <StatusBadge
@@ -160,13 +166,13 @@ export const BuilderStep2CompactRankRail: React.FC<
                               compact
                             />
                           </div>
-                          <p className="text-[11px] text-[#554d44] truncate max-w-[130px]">
+                          <p className="text-[11px] text-slate-500 truncate max-w-[130px]">
                             {footage.title}
                           </p>
                         </div>
                       </div>
                     ) : (
-                      <span className="text-[11px] font-medium text-[#8c8275]">
+                      <span className="text-[11px] font-medium text-slate-400">
                         ว่าง · กด [{slot.rank}]
                       </span>
                     )}
@@ -181,7 +187,7 @@ export const BuilderStep2CompactRankRail: React.FC<
                           e.stopPropagation();
                           onMoveSlotByIndex(index, 'UP');
                         }}
-                        className="w-5 h-5 rounded flex items-center justify-center text-[#787066] hover:text-[#2d2926] disabled:opacity-20 cursor-pointer"
+                        className="w-5 h-5 rounded flex items-center justify-center text-slate-400 hover:text-slate-800 disabled:opacity-20 cursor-pointer"
                         title="เลื่อนขึ้น"
                         aria-label="เลื่อนขึ้น"
                       >
@@ -194,7 +200,7 @@ export const BuilderStep2CompactRankRail: React.FC<
                           e.stopPropagation();
                           onMoveSlotByIndex(index, 'DOWN');
                         }}
-                        className="w-5 h-5 rounded flex items-center justify-center text-[#787066] hover:text-[#2d2926] disabled:opacity-20 cursor-pointer"
+                        className="w-5 h-5 rounded flex items-center justify-center text-slate-400 hover:text-slate-800 disabled:opacity-20 cursor-pointer"
                         title="เลื่อนลง"
                         aria-label="เลื่อนลง"
                       >
@@ -206,7 +212,7 @@ export const BuilderStep2CompactRankRail: React.FC<
                           e.stopPropagation();
                           onClearSlotByRank(slot.rank);
                         }}
-                        className="w-5 h-5 rounded flex items-center justify-center text-[#8e4537] hover:bg-[#fdf3ec] cursor-pointer"
+                        className="w-5 h-5 rounded flex items-center justify-center text-rose-500 hover:bg-rose-50 cursor-pointer"
                         title="นำคลิปออก"
                         aria-label="นำคลิปออก"
                       >

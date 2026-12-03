@@ -27,6 +27,7 @@ import { SourceLibraryView } from './components/sources/SourceLibraryView';
 import { SourceSplitterModal } from './components/sources/SourceSplitterModal';
 import { ThreeTierCategoryManagerModal } from './components/tags/ThreeTierCategoryManagerModal';
 import { ClearAllClipsModal } from './components/settings/ClearAllClipsModal';
+import { SyncCenterModal } from './components/settings/SyncCenterModal';
 import { E2EPipelineBoard } from './components/workflow/E2EPipelineBoard';
 import { AuthModal } from './components/auth/AuthModal';
 import { SupabaseContentSyncModal } from './components/supabase/SupabaseContentSyncModal';
@@ -106,7 +107,7 @@ const MainWorkspace: React.FC = () => {
   }, [setActiveTab, setIsDirectFootageModalOpen]);
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex bg-slate-100/80 text-slate-900">
+    <div className="h-dvh w-screen overflow-hidden flex ios-pastel-canvas text-slate-900">
       {/* Auto-Expanding Hover Sidebar (Desktop/Laptop Only: hidden md:flex) */}
       <Sidebar />
 
@@ -117,7 +118,7 @@ const MainWorkspace: React.FC = () => {
       />
 
       {/* Main Viewport Container */}
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 h-dvh overflow-hidden">
         {/* Automatic New Version Update Banner */}
         <PWAUpdateBanner />
 
@@ -164,6 +165,7 @@ const MainWorkspace: React.FC = () => {
       <EpisodeDetailModal />
       <ThreeTierCategoryManagerModal />
       <ClearAllClipsModal />
+      <SyncCenterModal />
       <AuthModal />
       <GoogleDriveBatchImportModal />
       <SheetTagImportModal />

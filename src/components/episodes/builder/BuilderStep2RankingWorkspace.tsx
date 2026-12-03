@@ -198,10 +198,10 @@ export const BuilderStep2RankingWorkspace: React.FC<
 
   return (
     <section
-      className={`rounded-2xl border p-3.5 sm:p-4 transition-colors duration-200 ${
+      className={`ios-glass-panel rounded-2xl border p-3.5 sm:p-4 transition-colors duration-200 ${
         isOpen
-          ? 'border-[#bad8b9] bg-[#f9fbf8]'
-          : 'border-[#e8dfd3] bg-[#fdfbf7] shadow-xs hover:border-[#bad8b9]'
+          ? 'border-indigo-200/90'
+          : 'border-white/90 hover:border-indigo-200/80'
       }`}
     >
       {/* Persistent Accordion Header Bar */}
@@ -215,15 +215,15 @@ export const BuilderStep2RankingWorkspace: React.FC<
           <span
             className={`px-2.5 py-1 rounded-lg font-bold ${
               isOpen
-                ? 'bg-[#3b6845] text-white'
-                : 'bg-[#edf4ed] text-[#2b5435]'
+                ? 'ios-primary-btn text-white'
+                : 'bg-indigo-50/90 text-indigo-700 border border-indigo-200/70'
             }`}
           >
             ขั้นที่ 2
           </span>
 
           {isOpen ? (
-            <h2 className="text-sm font-bold text-[#2d2926]">
+            <h2 className="text-sm font-bold text-slate-900">
               จัดเรียง 5 อันดับ &amp; คัดคลิป
             </h2>
           ) : (
@@ -236,19 +236,23 @@ export const BuilderStep2RankingWorkspace: React.FC<
               <span
                 className={`px-2 py-0.5 rounded-md font-mono font-bold tabular-nums border text-xs ${
                   selectedFootageIds.length === 5
-                    ? 'bg-[#edf4ed] text-[#285333] border-[#bad8b9]'
-                    : 'bg-[#fef8ed] text-[#7d5622] border-[#f0e2ca]'
+                    ? 'bg-emerald-50/90 text-emerald-700 border-emerald-200/90'
+                    : 'bg-amber-50/90 text-amber-800 border-amber-200/90'
                 }`}
               >
                 {selectedFootageIds.length}/5 อันดับ
               </span>
               {selectedFootageIds.length > 0 && (
-                <div className="hidden sm:flex flex-wrap items-center gap-1 font-mono text-[11px] text-[#716960]">
+                <div className="hidden sm:flex flex-wrap items-center gap-1 font-mono text-[11px] text-slate-500">
                   {rankings.map((slot) =>
                     slot.footageId ? (
                       <span
                         key={slot.rank}
-                        className="px-1.5 py-0.5 rounded bg-[#f3ede3] text-[#4d4740]"
+                        className={`px-1.5 py-0.5 rounded ${
+                          slot.rank === 1
+                            ? 'bg-amber-50/90 text-amber-800 border border-amber-200/80'
+                            : 'bg-indigo-50/75 text-indigo-800'
+                        }`}
                       >
                         #{slot.rank} {slot.footageId}
                       </span>
@@ -269,7 +273,7 @@ export const BuilderStep2RankingWorkspace: React.FC<
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={onClearAllSlots}
-                  className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-[#8e4537] bg-[#fdf3ec] border border-[#f5d7cf] hover:bg-[#fae6de] rounded-xl cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-rose-600 bg-rose-50/85 border border-rose-200/85 hover:bg-rose-100/85 rounded-xl cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>ล้าง 5 อันดับ</span>
@@ -283,8 +287,8 @@ export const BuilderStep2RankingWorkspace: React.FC<
                 onClick={onNextStep}
                 className={`inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 text-xs font-bold rounded-xl cursor-pointer border ${
                   selectedFootageIds.length === 5
-                    ? 'bg-[#3b6845] hover:bg-[#2c5234] text-white border-[#3b6845] shadow-xs'
-                    : 'bg-[#faf7f2] hover:bg-white text-[#4d4740] border-[#e8dfd3]'
+                    ? 'ios-primary-btn text-white border-transparent'
+                    : 'bg-white/80 hover:bg-white text-slate-600 border-indigo-100/90'
                 }`}
               >
                 <span>ไปขั้นที่ 3</span>
@@ -297,7 +301,7 @@ export const BuilderStep2RankingWorkspace: React.FC<
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
               onClick={onToggle}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#f4eee4] hover:bg-[#eae1d4] text-[#4d4740] text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/85 hover:bg-indigo-50/80 text-slate-700 border border-indigo-100/90 text-xs font-bold cursor-pointer"
             >
               <span>เปิดจัดอันดับ</span>
               <motion.span
@@ -327,14 +331,14 @@ export const BuilderStep2RankingWorkspace: React.FC<
               <div className="pt-3.5 space-y-3">
                 {/* MOBILE & TABLET (< lg): 2-Tab Segmented Switcher */}
                 <div className="lg:hidden space-y-3">
-                  <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#f3ede3] border border-[#e2d8cb]">
+                  <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-indigo-50/65 border border-indigo-100/90">
                     <button
                       type="button"
                       onClick={() => setWorkspaceMode('FORMULA_FOCUSED')}
                       className={`py-2 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                         isFormulaFocused
-                          ? 'bg-[#3b6845] text-white shadow-xs'
-                          : 'text-[#554d44] hover:text-[#2d2926]'
+                          ? 'ios-primary-btn text-white'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       <ListOrdered className="w-3.5 h-3.5 shrink-0" />
@@ -348,8 +352,8 @@ export const BuilderStep2RankingWorkspace: React.FC<
                       onClick={() => setWorkspaceMode('MANUAL_BROWSE')}
                       className={`py-2 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                         !isFormulaFocused
-                          ? 'bg-[#3b6845] text-white shadow-xs'
-                          : 'text-[#554d44] hover:text-[#2d2926]'
+                          ? 'ios-primary-btn text-white'
+                          : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       <Film className="w-3.5 h-3.5 shrink-0" />
@@ -414,7 +418,7 @@ export const BuilderStep2RankingWorkspace: React.FC<
                   ) : (
                     <div className="space-y-2.5 w-full">
                       {/* Compact Mini Rank Strip on Mobile */}
-                      <div className="flex items-center gap-1 p-2 rounded-xl bg-[#fdfbf7] border border-[#e8dfd3] overflow-x-auto scrollbar-thin">
+                      <div className="flex items-center gap-1 p-2 rounded-xl bg-white/75 border border-indigo-100/90 overflow-x-auto scrollbar-thin">
                         {rankings.map((slot) => {
                           const hasClip = Boolean(slot.footageId);
                           const isActive = activeSlotRank === slot.rank;
@@ -425,10 +429,14 @@ export const BuilderStep2RankingWorkspace: React.FC<
                               onClick={() => onActivatePickerSlot(slot.rank)}
                               className={`px-2 py-1 rounded-lg text-[11px] font-mono font-bold transition-colors cursor-pointer shrink-0 border ${
                                 isActive
-                                  ? 'bg-[#3b6845] text-white border-[#3b6845]'
+                                  ? slot.rank === 1
+                                    ? 'bg-amber-400 text-amber-950 border-amber-400'
+                                    : 'ios-primary-btn text-white border-transparent'
                                   : hasClip
-                                  ? 'bg-[#edf4ed] text-[#244b2f] border-[#bad8b9]'
-                                  : 'bg-[#faf7f2] text-[#787066] border-dashed border-[#d5cbc0]'
+                                  ? slot.rank === 1
+                                    ? 'bg-amber-50/90 text-amber-900 border-amber-300/90'
+                                    : 'bg-indigo-50/90 text-indigo-800 border-indigo-200/80'
+                                  : 'bg-white/70 text-slate-400 border-dashed border-indigo-200/80'
                               }`}
                             >
                               #{slot.rank} {slot.footageId || 'ว่าง'}
@@ -620,20 +628,20 @@ export const BuilderStep2RankingWorkspace: React.FC<
                           exit={{ opacity: 0, x: 60 }}
                           transition={CONTENT_SLIDE_SPRING}
                           onClick={() => setWorkspaceMode('MANUAL_BROWSE')}
-                          className="w-full h-full min-h-[420px] bg-[#f4eee4] hover:bg-[#ebe2d3] border-2 border-[#dfd4c4] hover:border-[#3b6845] rounded-2xl p-2.5 flex flex-col items-center justify-between gap-4 cursor-pointer shadow-xs group"
+                          className="w-full h-full min-h-[420px] ios-glass-card border-2 border-indigo-100/90 hover:border-indigo-300 rounded-2xl p-2.5 flex flex-col items-center justify-between gap-4 cursor-pointer group"
                           title="เปิดคลังฟุตเทจ"
                         >
                           <div className="flex flex-col items-center gap-2">
-                            <div className="w-10 h-10 rounded-2xl bg-[#edf4ed] text-[#3b6845] flex items-center justify-center group-hover:bg-[#3b6845] group-hover:text-white transition-colors shadow-2xs">
+                            <div className="w-10 h-10 rounded-2xl bg-indigo-50/90 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors shadow-2xs">
                               <Film className="w-5 h-5" />
                             </div>
-                            <span className="px-2 py-0.5 rounded-lg bg-[#3b6845] text-white font-mono text-xs font-extrabold tabular-nums shadow-2xs">
+                            <span className="px-2 py-0.5 rounded-lg ios-primary-btn text-white font-mono text-xs font-extrabold tabular-nums">
                               {pickerCandidatesCount}
                             </span>
                           </div>
 
                           <div className="flex items-center gap-1.5 my-auto">
-                            <span className="[writing-mode:vertical-rl] text-xs font-extrabold text-[#4d4740] tracking-wider group-hover:text-[#244b2f] py-2 whitespace-nowrap">
+                            <span className="[writing-mode:vertical-rl] text-xs font-extrabold text-slate-700 tracking-wider group-hover:text-indigo-700 py-2 whitespace-nowrap">
                               คลังฟุตเทจ ({pickerCandidatesCount})
                             </span>
                           </div>
@@ -646,11 +654,11 @@ export const BuilderStep2RankingWorkspace: React.FC<
                                 duration: 1.4,
                                 ease: 'easeInOut',
                               }}
-                              className="w-8 h-8 rounded-xl bg-white group-hover:bg-[#3b6845] text-[#3b6845] group-hover:text-white border border-[#bad8b9] flex items-center justify-center shadow-2xs"
+                              className="w-8 h-8 rounded-xl bg-white/90 group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white border border-indigo-200/90 flex items-center justify-center shadow-2xs"
                             >
                               <ChevronLeft className="w-4 h-4" />
                             </motion.div>
-                            <span className="text-[11px] font-extrabold text-[#3b6845] group-hover:text-[#244b2f] whitespace-nowrap">
+                            <span className="text-[11px] font-extrabold text-indigo-600 group-hover:text-indigo-800 whitespace-nowrap">
                               เปิดคลัง
                             </span>
                           </div>

@@ -72,16 +72,16 @@ export const DashboardStep1Ingestion: React.FC<DashboardStep1IngestionProps> = (
       initial="enter"
       animate="center"
       exit="exit"
-      className={`bg-white border rounded-2xl p-4 sm:p-5 space-y-4 transition-colors ${
+      className={`ios-glass-panel border rounded-2xl p-4 sm:p-5 space-y-4 ${
         activeWorkflowStep === 1 && viewMode === 'FOCUS'
-          ? 'border-indigo-300/90 shadow-[0_8px_30px_rgba(99,102,241,0.08)] ring-1 ring-indigo-500/20'
-          : 'border-slate-200/90 shadow-2xs'
+          ? 'border-indigo-300/90 shadow-[0_10px_32px_rgba(99,102,241,0.12)] ring-1 ring-indigo-400/25'
+          : 'border-white/90'
       }`}
     >
       {/* Step 1 Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-indigo-100/70">
         <div className="flex items-center gap-2.5">
-          <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
+          <span className="w-7 h-7 rounded-lg ios-primary-btn text-white text-xs font-bold flex items-center justify-center shrink-0">
             1
           </span>
           <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-1.5">
@@ -94,7 +94,7 @@ export const DashboardStep1Ingestion: React.FC<DashboardStep1IngestionProps> = (
           <button
             type="button"
             onClick={() => handleSelectStep(2)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-2xs transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white ios-primary-btn rounded-xl transition-opacity hover:opacity-95 cursor-pointer shrink-0"
           >
             <span>ถัดไป: เช็กสถานะ</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -105,7 +105,7 @@ export const DashboardStep1Ingestion: React.FC<DashboardStep1IngestionProps> = (
       {/* 3 Compact Ingestion Action Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {/* Option 1: Split 1:N */}
-        <div className="p-3.5 rounded-2xl bg-indigo-50/50 border border-indigo-200/80 flex items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200/75 flex items-center justify-between gap-3">
           <div className="min-w-0 space-y-0.5">
             <div className="text-xs font-bold text-indigo-950 flex items-center gap-1.5">
               <Scissors className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
@@ -119,7 +119,7 @@ export const DashboardStep1Ingestion: React.FC<DashboardStep1IngestionProps> = (
           <button
             type="button"
             onClick={() => openSourceSplitterFor(null)}
-            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white ios-primary-btn rounded-xl transition-opacity hover:opacity-95 cursor-pointer shrink-0"
           >
             <Scissors className="w-3.5 h-3.5" />
             <span>หั่นคลิป</span>
@@ -127,7 +127,7 @@ export const DashboardStep1Ingestion: React.FC<DashboardStep1IngestionProps> = (
         </div>
 
         {/* Option 2: Direct 1:1 */}
-        <div className="p-3.5 rounded-2xl bg-amber-50/50 border border-amber-200/80 flex items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200/75 flex items-center justify-between gap-3">
           <div className="min-w-0 space-y-0.5">
             <div className="text-xs font-bold text-amber-950 flex items-center gap-1.5">
               <Zap className="w-3.5 h-3.5 text-amber-600 shrink-0" />
@@ -149,7 +149,7 @@ export const DashboardStep1Ingestion: React.FC<DashboardStep1IngestionProps> = (
         </div>
 
         {/* Option 3: Google Drive Bulk Import */}
-        <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 flex items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-white/70 border border-white/90 shadow-2xs flex items-center justify-between gap-3">
           <div className="min-w-0 space-y-0.5">
             <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
               <GoogleDriveIcon className="w-3.5 h-3.5 shrink-0" />
@@ -163,7 +163,7 @@ export const DashboardStep1Ingestion: React.FC<DashboardStep1IngestionProps> = (
           <button
             type="button"
             onClick={() => setIsGoogleDriveBatchModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl transition-colors cursor-pointer shrink-0 shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-800 bg-white/90 hover:bg-white border border-indigo-100/90 rounded-xl transition-colors cursor-pointer shrink-0 shadow-2xs"
           >
             <GoogleDriveIcon className="w-3.5 h-3.5" />
             <span>ดึงจาก Drive</span>
@@ -216,7 +216,7 @@ export const DashboardStep1Ingestion: React.FC<DashboardStep1IngestionProps> = (
                 value={sourceSearch}
                 onChange={(e) => setSourceSearch(e.target.value)}
                 placeholder="ค้นหาต้นฉบับ..."
-                className="pl-8 pr-6 py-1 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-800 outline-none focus:bg-white focus:border-indigo-400 w-36 sm:w-44"
+                className="pl-8 pr-6 py-1 text-xs bg-white/75 border border-indigo-100/90 rounded-xl text-slate-800 outline-none focus:bg-white focus:border-indigo-400 w-36 sm:w-44"
               />
               {sourceSearch && (
                 <button
@@ -257,7 +257,7 @@ export const DashboardStep1Ingestion: React.FC<DashboardStep1IngestionProps> = (
             return (
               <div
                 key={src.id}
-                className="p-2.5 bg-slate-50/70 hover:bg-white border border-slate-200/80 rounded-xl flex items-center justify-between gap-2.5 transition-all"
+                className="p-2.5 ios-glass-card rounded-xl flex items-center justify-between gap-2.5 transition-all"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <VideoThumbnailPreview

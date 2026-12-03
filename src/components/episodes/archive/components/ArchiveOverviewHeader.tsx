@@ -49,24 +49,24 @@ export const ArchiveOverviewHeader: React.FC<ArchiveOverviewHeaderProps> = ({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <div className="bg-[#FDFBF7] border border-[#E8DFD3] rounded-2xl p-3 sm:p-3.5 space-y-2.5 shadow-2xs">
+    <div className="ios-glass-panel border border-white/90 rounded-2xl p-3 sm:p-3.5 space-y-2.5">
       {/* Slim Top Control Row: View Mode Switcher + Live Count + Manage Dropdown */}
       <div className="flex items-center justify-between gap-2 relative">
-        <div className="inline-flex items-center gap-0.5 p-1 bg-[#F5EFE6] border border-[#E2D6C5] rounded-xl shadow-2xs min-w-0">
+        <div className="inline-flex items-center gap-0.5 p-1 bg-indigo-50/75 border border-indigo-100/80 rounded-xl shadow-2xs min-w-0">
           <button
             type="button"
             onClick={() => onTabChange('EPISODES')}
             className={`relative inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap min-w-0 ${
               archiveTab === 'EPISODES'
-                ? 'text-[#224A2D]'
-                : 'text-[#5C544C] hover:text-[#2D2926]'
+                ? 'text-indigo-950'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             {archiveTab === 'EPISODES' && (
               <motion.span
                 layoutId="archiveHeaderTabPill"
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                className="absolute inset-0 rounded-lg bg-[#E6F2E6] border border-[#9EC49C] shadow-2xs"
+                className="absolute inset-0 rounded-lg bg-white border border-indigo-200/80 shadow-2xs"
               />
             )}
             <Film className="relative z-10 w-3.5 h-3.5 shrink-0" />
@@ -80,15 +80,15 @@ export const ArchiveOverviewHeader: React.FC<ArchiveOverviewHeaderProps> = ({
             onClick={() => onTabChange('SERIES_SHELF')}
             className={`relative inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap min-w-0 ${
               archiveTab === 'SERIES_SHELF'
-                ? 'text-[#224A2D]'
-                : 'text-[#5C544C] hover:text-[#2D2926]'
+                ? 'text-indigo-950'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             {archiveTab === 'SERIES_SHELF' && (
               <motion.span
                 layoutId="archiveHeaderTabPill"
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                className="absolute inset-0 rounded-lg bg-[#E6F2E6] border border-[#9EC49C] shadow-2xs"
+                className="absolute inset-0 rounded-lg bg-white border border-indigo-200/80 shadow-2xs"
               />
             )}
             <Layers className="relative z-10 w-3.5 h-3.5 shrink-0" />
@@ -105,14 +105,14 @@ export const ArchiveOverviewHeader: React.FC<ArchiveOverviewHeaderProps> = ({
             onClick={() => setIsMenuOpen((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap shadow-2xs ${
               isMenuOpen
-                ? 'bg-[#F3E6CE] text-[#5C3A0E] border-[#D4B483]'
-                : 'bg-[#FAF3E6] hover:bg-[#F3E6CE] text-[#6B4616] border-[#DFC69E]'
+                ? 'bg-indigo-100/90 text-indigo-950 border-indigo-300/90'
+                : 'bg-white/80 hover:bg-indigo-50/80 text-indigo-900 border-indigo-100/90'
             }`}
             title="เมนูจัดการคลังคลิป"
           >
             <span>จัดการคลัง</span>
             {templateNeedsUpdateCount > 0 && (
-              <span className="font-mono text-[11px] font-extrabold text-[#8A4A18] tabular-nums">
+              <span className="font-mono text-[11px] font-extrabold text-amber-700 tabular-nums">
                 ({templateNeedsUpdateCount})
               </span>
             )}
@@ -160,7 +160,7 @@ export const ArchiveOverviewHeader: React.FC<ArchiveOverviewHeaderProps> = ({
                   duration: prefersReducedMotion ? 0.08 : 0.16,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="absolute right-0 top-full mt-1.5 w-60 z-40 bg-[#FFFDF9] border border-[#DFC69E] rounded-2xl shadow-xl p-1.5 space-y-1 origin-top-right"
+                className="absolute right-0 top-full mt-1.5 w-60 z-40 ios-glass-popover border border-white/90 rounded-2xl p-1.5 space-y-1 origin-top-right"
               >
                 {onOpenManageCategories && (
                   <button
@@ -169,9 +169,9 @@ export const ArchiveOverviewHeader: React.FC<ArchiveOverviewHeaderProps> = ({
                       setIsMenuOpen(false);
                       onOpenManageCategories();
                     }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#6B4616] hover:bg-[#FAF3E6] text-left cursor-pointer transition-colors"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-indigo-900 hover:bg-indigo-50/80 text-left cursor-pointer transition-colors"
                   >
-                    <FolderKanban className="w-4 h-4 text-[#8A5A22] shrink-0" />
+                    <FolderKanban className="w-4 h-4 text-indigo-600 shrink-0" />
                     <span>จัดหมวดคลังคลิป</span>
                   </button>
                 )}
@@ -183,14 +183,14 @@ export const ArchiveOverviewHeader: React.FC<ArchiveOverviewHeaderProps> = ({
                       setIsMenuOpen(false);
                       onOpenTemplateStandardizer();
                     }}
-                    className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold text-[#7A3F17] hover:bg-[#FBF0E4] text-left cursor-pointer transition-colors"
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold text-amber-900 hover:bg-amber-50/80 text-left cursor-pointer transition-colors"
                   >
                     <span className="flex items-center gap-2.5">
-                      <Wand2 className="w-4 h-4 text-[#B56722] shrink-0" />
+                      <Wand2 className="w-4 h-4 text-amber-600 shrink-0" />
                       <span>ปรับ Template สุดฮา!</span>
                     </span>
                     {templateNeedsUpdateCount > 0 && (
-                      <span className="font-mono text-[11px] font-extrabold text-[#66310D] tabular-nums">
+                      <span className="font-mono text-[11px] font-extrabold text-amber-800 tabular-nums">
                         {templateNeedsUpdateCount}
                       </span>
                     )}
@@ -204,9 +204,9 @@ export const ArchiveOverviewHeader: React.FC<ArchiveOverviewHeaderProps> = ({
                       setIsMenuOpen(false);
                       onOpenSupabaseSync();
                     }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-[#1C4824] hover:bg-[#EEF5EE] text-left cursor-pointer transition-colors"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-900 hover:bg-emerald-50/80 text-left cursor-pointer transition-colors"
                   >
-                    <Share2 className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                    <Share2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>ซิงก์สู่ Kontent OS</span>
                   </button>
                 )}
@@ -224,22 +224,22 @@ export const ArchiveOverviewHeader: React.FC<ArchiveOverviewHeaderProps> = ({
           title="แสดงทุกรายการ"
           className={`text-left px-3 py-2 rounded-xl border transition-colors cursor-pointer ${
             categoryFilter === 'ALL'
-              ? 'bg-[#FAF3E6] text-[#3D3327] border-[#DEC49A] ring-1 ring-[#E8D4B4] shadow-2xs'
-              : 'bg-[#FAF7F2] hover:bg-[#FAF3E6]/70 border-[#E6DDD0] text-[#2D2926]'
+              ? 'bg-indigo-50/90 text-indigo-950 border-indigo-300/90 ring-1 ring-indigo-300/40 shadow-2xs'
+              : 'bg-white/75 hover:bg-indigo-50/60 border-white/90 text-slate-900'
           }`}
         >
-          <div className="text-[11px] font-bold text-[#785324] flex items-center gap-1 truncate">
-            <Package className="w-3.5 h-3.5 text-[#8A5A22] shrink-0" />
+          <div className="text-[11px] font-bold text-indigo-700 flex items-center gap-1 truncate">
+            <Package className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
             <span className="truncate">ทั้งหมด</span>
           </div>
           <div className="mt-0.5 flex items-baseline justify-between gap-1 flex-wrap">
-            <span className="text-base sm:text-lg font-mono font-extrabold tabular-nums text-[#2D2926]">
+            <span className="text-base sm:text-lg font-mono font-extrabold tabular-nums text-slate-900">
               {overviewMetrics.totalEpisodes.toLocaleString()}
-              <span className="text-[11px] font-sans font-bold text-[#787066] ml-1">
+              <span className="text-[11px] font-sans font-bold text-slate-500 ml-1">
                 คลิป
               </span>
             </span>
-            <span className="text-[11px] font-mono font-bold text-[#6B4616] tabular-nums">
+            <span className="text-[11px] font-mono font-bold text-indigo-700 tabular-nums">
               {overviewMetrics.totalDistinctSeries} รายการ
             </span>
           </div>
@@ -247,17 +247,17 @@ export const ArchiveOverviewHeader: React.FC<ArchiveOverviewHeaderProps> = ({
 
         <div
           title="สัดส่วนฟุตเทจในคลังที่ถูกใช้ผลิตแล้ว"
-          className="px-3 py-2 rounded-xl border border-[#C6DEC5] bg-[#EFF6EE] text-[#2D2926] cursor-default"
+          className="px-3 py-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 text-slate-900 cursor-default"
         >
-          <div className="text-[11px] font-bold text-[#285333] flex items-center gap-1 truncate">
-            <Repeat className="w-3.5 h-3.5 text-[#386B46] shrink-0" />
+          <div className="text-[11px] font-bold text-emerald-800 flex items-center gap-1 truncate">
+            <Repeat className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
             <span className="truncate">ใช้ฟุตเทจแล้ว</span>
           </div>
           <div className="mt-0.5 flex items-baseline justify-between gap-1 flex-wrap">
-            <span className="text-base sm:text-lg font-mono font-extrabold tabular-nums text-[#244B2F]">
+            <span className="text-base sm:text-lg font-mono font-extrabold tabular-nums text-emerald-900">
               {overviewMetrics.utilizationRate}%
             </span>
-            <span className="text-[11px] font-mono tabular-nums text-[#2F5E3B]">
+            <span className="text-[11px] font-mono tabular-nums text-emerald-700">
               {overviewMetrics.usedFootage}/{overviewMetrics.totalFootage} ฟุต
             </span>
           </div>
@@ -276,20 +276,20 @@ export const ArchiveOverviewHeader: React.FC<ArchiveOverviewHeaderProps> = ({
             title={`กรอง: ${overviewMetrics.topCategory.fullSeriesTitle}`}
             className={`text-left px-3 py-2 rounded-xl border transition-colors cursor-pointer ${
               categoryFilter === overviewMetrics.topCategory.seriesKey
-                ? 'bg-[#E5F1F6] text-[#1E465C] border-[#9EC6D8] ring-1 ring-[#B8D7E6] shadow-2xs'
-                : 'bg-[#EFF6F9] hover:bg-[#E5F1F6] border-[#C9E0EB] text-[#2D2926]'
+                ? 'bg-sky-100/85 text-sky-950 border-sky-300/90 ring-1 ring-sky-300/40 shadow-2xs'
+                : 'bg-sky-50/70 hover:bg-sky-100/70 border-sky-200/80 text-slate-900'
             }`}
           >
-            <div className="text-[11px] font-bold text-[#23546E] flex items-center justify-between gap-1">
+            <div className="text-[11px] font-bold text-sky-800 flex items-center justify-between gap-1">
               <span className="flex items-center gap-1 truncate">
-                <TrendingUp className="w-3.5 h-3.5 text-[#2E6B8A] shrink-0" />
+                <TrendingUp className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                 <span className="truncate">ผลิตสูงสุด</span>
               </span>
-              <span className="text-[11px] font-mono font-extrabold tabular-nums text-[#23546E] shrink-0">
+              <span className="text-[11px] font-mono font-extrabold tabular-nums text-sky-800 shrink-0">
                 {overviewMetrics.topCategory.episodeCount}
               </span>
             </div>
-            <div className="mt-0.5 text-xs sm:text-sm font-extrabold text-[#2D2926] truncate">
+            <div className="mt-0.5 text-xs sm:text-sm font-extrabold text-slate-900 truncate">
               {overviewMetrics.topCategory.seriesName}
             </div>
           </button>
@@ -308,20 +308,20 @@ export const ArchiveOverviewHeader: React.FC<ArchiveOverviewHeaderProps> = ({
             title={`กรอง: ${overviewMetrics.leastCategory.fullSeriesTitle}`}
             className={`text-left px-3 py-2 rounded-xl border transition-colors cursor-pointer ${
               categoryFilter === overviewMetrics.leastCategory.seriesKey
-                ? 'bg-[#FBF0DC] text-[#664214] border-[#DEC190] ring-1 ring-[#EAD3AC] shadow-2xs'
-                : 'bg-[#FDF6EA] hover:bg-[#FBF0DC] border-[#EAD9BC] text-[#2D2926]'
+                ? 'bg-pink-100/80 text-pink-950 border-pink-300/90 ring-1 ring-pink-300/40 shadow-2xs'
+                : 'bg-pink-50/65 hover:bg-pink-100/65 border-pink-200/80 text-slate-900'
             }`}
           >
-            <div className="text-[11px] font-bold text-[#785324] flex items-center justify-between gap-1">
+            <div className="text-[11px] font-bold text-pink-800 flex items-center justify-between gap-1">
               <span className="flex items-center gap-1 truncate">
-                <TrendingDown className="w-3.5 h-3.5 text-[#8A5A22] shrink-0" />
+                <TrendingDown className="w-3.5 h-3.5 text-pink-600 shrink-0" />
                 <span className="truncate">ผลิตน้อยสุด</span>
               </span>
-              <span className="text-[11px] font-mono font-extrabold tabular-nums text-[#785324] shrink-0">
+              <span className="text-[11px] font-mono font-extrabold tabular-nums text-pink-800 shrink-0">
                 {overviewMetrics.leastCategory.episodeCount}
               </span>
             </div>
-            <div className="mt-0.5 text-xs sm:text-sm font-extrabold text-[#2D2926] truncate">
+            <div className="mt-0.5 text-xs sm:text-sm font-extrabold text-slate-900 truncate">
               {overviewMetrics.leastCategory.seriesName}
             </div>
           </button>

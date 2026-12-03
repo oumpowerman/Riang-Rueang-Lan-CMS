@@ -68,23 +68,23 @@ export const PaginationBar: React.FC<PaginationBarProps> = ({
     <div
       className={`flex flex-wrap items-center justify-between gap-3 ${
         compact
-          ? 'pt-2.5 border-t border-[#E8DFD3] text-[11px]'
-          : 'bg-[#FDFBF7] border border-[#E8DFD3] rounded-2xl px-4 py-3 text-xs shadow-2xs'
+          ? 'pt-2.5 border-t border-indigo-100/70 text-[11px]'
+          : 'ios-glass-panel border border-white/90 rounded-2xl px-4 py-3 text-xs'
       }`}
     >
       {/* Left: Item Range + Optional Page Size Picker */}
-      <div className="flex flex-wrap items-center gap-2.5 text-[#6E665E]">
+      <div className="flex flex-wrap items-center gap-2.5 text-slate-600">
         <span className="font-mono tabular-nums">
           แสดง{' '}
-          <span className="font-bold text-[#2D2926]">
+          <span className="font-bold text-slate-900">
             {startIndex.toLocaleString()}
           </span>
           –
-          <span className="font-bold text-[#2D2926]">
+          <span className="font-bold text-slate-900">
             {endIndex.toLocaleString()}
           </span>{' '}
           จากทั้งหมด{' '}
-          <span className="font-bold text-[#356140]">
+          <span className="font-bold text-indigo-700">
             {totalItems.toLocaleString()}
           </span>{' '}
           {itemLabel}
@@ -92,15 +92,15 @@ export const PaginationBar: React.FC<PaginationBarProps> = ({
 
         {onPageSizeChange && (
           <div className="flex items-center gap-1.5">
-            <span className="text-[#C8BCAE]">·</span>
-            <label className="text-[#787066] whitespace-nowrap">แสดงหน้าละ:</label>
+            <span className="text-indigo-200">·</span>
+            <label className="text-slate-500 whitespace-nowrap">แสดงหน้าละ:</label>
             <select
               value={pageSize}
               onChange={(e) => {
                 onPageSizeChange(Number(e.target.value));
                 onPageChange(1);
               }}
-              className="px-2 py-1 text-xs font-mono font-bold bg-[#F5EFE6] hover:bg-[#EDE3D5] border border-[#DFD3C3] rounded-lg text-[#3D3731] focus:outline-none cursor-pointer transition-colors"
+              className="px-2 py-1 text-xs font-mono font-bold bg-white/80 hover:bg-white border border-indigo-100/90 rounded-lg text-slate-800 focus:outline-none focus:border-indigo-400 cursor-pointer transition-colors"
             >
               {pageSizeOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -121,7 +121,7 @@ export const PaginationBar: React.FC<PaginationBarProps> = ({
               type="button"
               disabled={safePage <= 1}
               onClick={() => onPageChange(1)}
-              className="inline-flex items-center justify-center w-7 h-7 font-semibold text-[#5C544C] bg-white border border-[#E2D8C9] hover:bg-[#F5EFE6] hover:border-[#C8B9A6] disabled:opacity-40 disabled:pointer-events-none rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-7 h-7 font-semibold text-slate-600 bg-white/80 border border-indigo-100/90 hover:bg-indigo-50/80 hover:border-indigo-200 disabled:opacity-40 disabled:pointer-events-none rounded-xl transition-colors cursor-pointer"
               title="หน้าแรกสุด (หน้า 1)"
             >
               <ChevronsLeft className="w-3.5 h-3.5" />
@@ -133,7 +133,7 @@ export const PaginationBar: React.FC<PaginationBarProps> = ({
             whileTap={{ scale: 0.94 }}
             disabled={safePage <= 1}
             onClick={() => onPageChange(safePage - 1)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 font-semibold text-[#4D4740] bg-white border border-[#E2D8C9] hover:bg-[#F5EFE6] hover:border-[#C8B9A6] disabled:opacity-40 disabled:pointer-events-none rounded-xl transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 font-semibold text-slate-700 bg-white/80 border border-indigo-100/90 hover:bg-indigo-50/80 hover:border-indigo-200 disabled:opacity-40 disabled:pointer-events-none rounded-xl cursor-pointer"
             title="หน้าก่อนหน้า"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
@@ -146,7 +146,7 @@ export const PaginationBar: React.FC<PaginationBarProps> = ({
                 return (
                   <span
                     key={pageItem}
-                    className="px-1.5 text-[#9C9286] font-mono select-none"
+                    className="px-1.5 text-slate-400 font-mono select-none"
                   >
                     …
                   </span>
@@ -161,10 +161,10 @@ export const PaginationBar: React.FC<PaginationBarProps> = ({
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.92 }}
                   onClick={() => onPageChange(pageItem)}
-                  className={`min-w-[30px] h-7 px-2 font-mono font-bold rounded-xl transition-colors cursor-pointer border ${
+                  className={`min-w-[30px] h-7 px-2 font-mono font-bold rounded-xl cursor-pointer border ${
                     isCurrent
-                      ? 'bg-[#E6F0E6] text-[#244B2F] border-[#9BBF99] shadow-2xs'
-                      : 'bg-white text-[#5C544C] border-[#E2D8C9] hover:bg-[#FAF6F0] hover:border-[#C8B9A6]'
+                      ? 'ios-primary-btn text-white border-transparent'
+                      : 'bg-white/80 text-slate-600 border-indigo-100/90 hover:bg-indigo-50/80 hover:border-indigo-200'
                   }`}
                 >
                   {pageItem}
@@ -178,7 +178,7 @@ export const PaginationBar: React.FC<PaginationBarProps> = ({
             whileTap={{ scale: 0.94 }}
             disabled={safePage >= totalPages}
             onClick={() => onPageChange(safePage + 1)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 font-semibold text-[#4D4740] bg-white border border-[#E2D8C9] hover:bg-[#F5EFE6] hover:border-[#C8B9A6] disabled:opacity-40 disabled:pointer-events-none rounded-xl transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 font-semibold text-slate-700 bg-white/80 border border-indigo-100/90 hover:bg-indigo-50/80 hover:border-indigo-200 disabled:opacity-40 disabled:pointer-events-none rounded-xl cursor-pointer"
             title="หน้าถัดไป"
           >
             {!compact && <span>ถัดไป</span>}
@@ -191,7 +191,7 @@ export const PaginationBar: React.FC<PaginationBarProps> = ({
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => onPageChange(totalPages)}
-              className="inline-flex items-center justify-center w-7 h-7 font-semibold text-[#5C544C] bg-white border border-[#E2D8C9] hover:bg-[#F5EFE6] hover:border-[#C8B9A6] disabled:opacity-40 disabled:pointer-events-none rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-7 h-7 font-semibold text-slate-600 bg-white/80 border border-indigo-100/90 hover:bg-indigo-50/80 hover:border-indigo-200 disabled:opacity-40 disabled:pointer-events-none rounded-xl transition-colors cursor-pointer"
               title={`หน้าสุดท้าย (หน้า ${totalPages})`}
             >
               <ChevronsRight className="w-3.5 h-3.5" />
@@ -202,9 +202,9 @@ export const PaginationBar: React.FC<PaginationBarProps> = ({
           {!compact && totalPages > 3 && (
             <form
               onSubmit={handleJumpSubmit}
-              className="flex items-center gap-1 pl-1.5 ml-0.5 border-l border-[#E8DFD3]"
+              className="flex items-center gap-1 pl-1.5 ml-0.5 border-l border-indigo-100/80"
             >
-              <span className="text-[11px] text-[#787066] whitespace-nowrap">
+              <span className="text-[11px] text-slate-500 whitespace-nowrap">
                 ไปหน้า:
               </span>
               <input
@@ -214,10 +214,10 @@ export const PaginationBar: React.FC<PaginationBarProps> = ({
                 value={jumpInput}
                 onChange={(e) => setJumpInput(e.target.value)}
                 onBlur={handleJumpSubmit}
-                className="w-14 h-7 px-1.5 text-center font-mono font-bold text-xs bg-[#F5EFE6] border border-[#DFD3C3] rounded-lg text-[#2D2926] focus:outline-none focus:border-[#9BBF99] focus:bg-white transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                className="w-14 h-7 px-1.5 text-center font-mono font-bold text-xs bg-white/80 border border-indigo-100/90 rounded-lg text-slate-900 focus:outline-none focus:border-indigo-400 focus:bg-white transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 title={`พิมพ์เลขหน้าระหว่าง 1 ถึง ${totalPages} แล้วกด Enter`}
               />
-              <span className="text-[11px] font-mono text-[#8C8277]">
+              <span className="text-[11px] font-mono text-slate-400">
                 /{totalPages}
               </span>
             </form>

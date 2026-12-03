@@ -179,25 +179,25 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
 
   return (
     <div
-      className={`bg-[#fdfbf7] border border-[#e8dfd3] rounded-2xl p-4 space-y-3.5 shadow-xs transition-colors ${
+      className={`ios-glass-card border border-white/90 rounded-2xl p-4 space-y-3.5 transition-colors ${
         className || ''
       }`}
     >
       {/* Header: Title + Cross-Category Toggle + Optional Collapse Button */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#eee6da]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-indigo-100/80">
         <div className="flex items-center gap-2 min-w-0">
-          <h3 className="text-sm font-bold text-[#2d2926] flex flex-wrap items-center gap-1.5 min-w-0">
-            <Film className="w-4 h-4 text-[#3b6845] shrink-0" />
+          <h3 className="text-sm font-bold text-slate-900 flex flex-wrap items-center gap-1.5 min-w-0">
+            <Film className="w-4 h-4 text-indigo-500 shrink-0" />
             <span className="whitespace-nowrap font-mono tabular-nums">
               คลังฟุตเทจ ({pickerCandidatesCount} คลิป)
             </span>{' '}
             {allowCrossCategory ? (
-              <span className="text-[#3b6845] text-xs font-semibold whitespace-nowrap">
+              <span className="text-indigo-600 text-xs font-semibold whitespace-nowrap">
                 (ข้ามหมวด)
               </span>
             ) : (
               <span
-                className="text-[#787066] text-xs font-semibold truncate max-w-[300px]"
+                className="text-slate-500 text-xs font-semibold truncate max-w-[300px]"
                 title={effectiveScopeLabel}
               >
                 ({effectiveScopeLabel})
@@ -212,8 +212,8 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
             onClick={onToggleCrossCategory}
             className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-xl border transition-colors cursor-pointer ${
               allowCrossCategory
-                ? 'bg-[#3b6845] text-white border-[#3b6845] shadow-xs'
-                : 'bg-[#faf7f2] text-[#4d4740] border-[#e8dfd3] hover:border-[#bad8b9]'
+                ? 'ios-primary-btn text-white border-transparent'
+                : 'bg-white/85 text-slate-600 border-indigo-100/90 hover:border-indigo-300/90 hover:text-indigo-700'
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
@@ -224,7 +224,7 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
             <button
               type="button"
               onClick={onCollapseToStrip}
-              className="hidden lg:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-[#554d44] bg-[#faf7f2] hover:bg-[#eae1d4] border border-[#e8dfd3] rounded-xl transition-colors cursor-pointer"
+              className="hidden lg:inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-slate-600 bg-white/85 hover:bg-indigo-50/80 border border-indigo-100/90 rounded-xl transition-colors cursor-pointer"
               title="ย่อคลังคลิปกลับไปแสดงสูตรด่วนเต็มจอ"
             >
               <span>พับเก็บ</span>
@@ -236,9 +236,9 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
 
       {/* Tier 0 CategoryGroup Filter Bar when Cross-Category Mode is Active */}
       {allowCrossCategory && (
-        <div className="bg-[#f7f3eb] border border-[#e2d8cb] rounded-xl p-2.5 space-y-1.5">
-          <div className="text-[11px] font-bold text-[#47413a] flex items-center gap-1">
-            <ListFilter className="w-3 h-3 text-[#7b5d3a]" />
+        <div className="bg-indigo-50/50 border border-indigo-100/90 rounded-xl p-2.5 space-y-1.5">
+          <div className="text-[11px] font-bold text-slate-700 flex items-center gap-1">
+            <ListFilter className="w-3 h-3 text-indigo-500" />
             <span>กรองตามกลุ่มหมวดหมู่:</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -247,8 +247,8 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
               onClick={() => onChangePoolFilterGroupId('ALL')}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer ${
                 poolFilterGroupId === 'ALL'
-                  ? 'bg-[#3b6845] text-white shadow-xs'
-                  : 'bg-white text-[#4d4740] border border-[#e2d8cb] hover:bg-[#faf7f2]'
+                  ? 'ios-primary-btn text-white'
+                  : 'bg-white/90 text-slate-700 border border-indigo-100/90 hover:bg-indigo-50/70'
               }`}
             >
               <Globe className="w-3 h-3" />
@@ -261,8 +261,8 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
                 onClick={() => onChangePoolFilterGroupId(grp.id)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer ${
                   poolFilterGroupId === grp.id
-                    ? 'bg-[#3b6845] text-white shadow-xs'
-                    : 'bg-white text-[#4d4740] border border-[#e2d8cb] hover:bg-[#faf7f2]'
+                    ? 'ios-primary-btn text-white'
+                    : 'bg-white/90 text-slate-700 border border-indigo-100/90 hover:bg-indigo-50/70'
                 }`}
               >
                 <CategoryGroupIcon icon={grp.icon} className="w-3.5 h-3.5 shrink-0" />
@@ -309,8 +309,8 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
                 onClick={() => onChangePoolQuickFilter(tab.id)}
                 className={`px-2.5 py-1 text-[11px] font-bold rounded-lg inline-flex items-center gap-1 transition-colors cursor-pointer border whitespace-nowrap tabular-nums ${
                   isTabActive
-                    ? 'bg-[#edf4ed] text-[#244b2f] border-[#bad8b9] shadow-xs'
-                    : 'bg-[#faf7f2] text-[#4d4740] border-[#e8dfd3] hover:bg-white'
+                    ? 'bg-indigo-50/95 text-indigo-800 border-indigo-200/90 shadow-2xs'
+                    : 'bg-white/75 text-slate-600 border-indigo-100/90 hover:bg-white'
                 }`}
               >
                 <TabIcon className="w-3 h-3 shrink-0" />
@@ -337,22 +337,22 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
         {/* Search & Sort Row */}
         <div className="flex items-center gap-2">
           <div className="relative flex-1">
-            <Search className="w-3.5 h-3.5 text-[#9a9186] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={pickerSearch}
               onChange={(e) => onChangePickerSearch(e.target.value)}
               placeholder="ค้นหารหัส FT-XXXX หรือชื่อคลิป..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#faf7f2] border border-[#e8dfd3] rounded-xl focus:outline-none focus:bg-white focus:border-[#3b6845] text-[#2d2926]"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-white/85 border border-indigo-100/90 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-400 text-slate-900 placeholder:text-slate-400"
             />
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
-            <ArrowUpDown className="w-3.5 h-3.5 text-[#9a9186]" />
+            <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
             <select
               value={pickerSortBy}
               onChange={(e) => onChangePickerSortBy(e.target.value as PickerSortBy)}
-              className="px-2.5 py-1.5 text-xs font-semibold bg-[#faf7f2] border border-[#e8dfd3] rounded-xl text-[#2d2926] focus:outline-none cursor-pointer"
+              className="px-2.5 py-1.5 text-xs font-semibold bg-white/85 border border-indigo-100/90 rounded-xl text-slate-800 focus:outline-none focus:border-indigo-400 cursor-pointer"
             >
               <option value="REST_DAYS_DESC">พักนานสุดขึ้นก่อน</option>
               <option value="USAGE_90D_ASC">ใช้ใน 90 วันน้อยสุด</option>
@@ -370,8 +370,8 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
         }
       >
         {paginatedPickerCandidates.length === 0 ? (
-          <div className="p-6 text-center bg-[#faf7f2] border border-[#e8dfd3] rounded-xl space-y-2">
-            <p className="text-xs font-bold text-[#554d44]">
+          <div className="p-6 text-center bg-white/70 border border-indigo-100/90 rounded-xl space-y-2">
+            <p className="text-xs font-bold text-slate-600">
               {allowCrossCategory
                 ? 'ไม่มีฟุตเทจที่ว่างตามตัวกรองนี้ในโหมดข้ามหมวด'
                 : `ไม่มีฟุตเทจที่ว่างตามตัวกรองนี้ในกรอบ ${effectiveScopeLabel}`}
@@ -381,7 +381,7 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
                 <button
                   type="button"
                   onClick={onClearPoolCoTags}
-                  className="px-3 py-1.5 text-xs font-bold text-[#8e4537] bg-[#fdf3ec] border border-[#f5d7cf] rounded-lg hover:bg-[#fae6de] cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-bold text-rose-600 bg-rose-50/85 border border-rose-200/85 rounded-lg hover:bg-rose-100/85 cursor-pointer"
                 >
                   ล้างตัวกรองแท็กร่วม ({poolCoTagFilterIds.length})
                 </button>
@@ -390,7 +390,7 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
                 <button
                   type="button"
                   onClick={() => onChangePoolQuickFilter('ALL')}
-                  className="px-3 py-1.5 text-xs font-bold text-[#4d4740] bg-white border border-[#e2d8cb] rounded-lg hover:bg-[#faf7f2] cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-bold text-slate-700 bg-white/90 border border-indigo-100/90 rounded-lg hover:bg-indigo-50/70 cursor-pointer"
                 >
                   ดูฟุตทั้งหมดในกรอบนี้ ({resolvedTabCounts.all})
                 </button>
@@ -399,7 +399,7 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
                 <button
                   type="button"
                   onClick={onEnableCrossCategory}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white bg-[#3b6845] rounded-lg hover:bg-[#2c5234] cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white ios-primary-btn rounded-lg cursor-pointer"
                 >
                   <Globe className="w-3.5 h-3.5" />
                   <span>ดึงฟุตข้ามหมวดอื่นมาช่วยผสม</span>
@@ -436,8 +436,8 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
                   }}
                   className={`p-3 border rounded-xl transition-colors space-y-2 cursor-grab active:cursor-grabbing ${
                     assignedRank
-                      ? 'bg-[#edf4ed]/70 border-[#bad8b9]'
-                      : 'bg-white border-[#e8dfd3] hover:border-[#bad8b9] shadow-2xs'
+                      ? 'bg-indigo-50/75 border-indigo-200/90'
+                      : 'bg-white/85 border-indigo-100/85 hover:border-indigo-300/90 shadow-2xs'
                   }`}
                 >
                 <div className="flex items-start gap-2.5">
@@ -453,19 +453,19 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
                   <div className="flex-1 min-w-0 space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 text-xs font-mono">
-                        <GripVertical className="w-3.5 h-3.5 text-[#9a9186]" />
-                        <span className="font-extrabold text-[#2d2926]">
+                        <GripVertical className="w-3.5 h-3.5 text-slate-400" />
+                        <span className="font-extrabold text-slate-900">
                           {ft.id}
                         </span>
-                        <span className="text-[#787066] text-[11px] inline-flex items-center gap-1">
+                        <span className="text-slate-500 text-[11px] inline-flex items-center gap-1">
                           {ft.ingestionFlow === 'DIRECT_1_TO_1' ? (
                             <>
-                              <Video className="w-3 h-3 text-[#4c684b]" />
+                              <Video className="w-3 h-3 text-sky-500" />
                               <span>1:1</span>
                             </>
                           ) : (
                             <>
-                              <Scissors className="w-3 h-3 text-[#8a632b]" />
+                              <Scissors className="w-3 h-3 text-violet-500" />
                               <span>{ft.sourceId}</span>
                             </>
                           )}
@@ -484,21 +484,21 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
                       />
                     </div>
 
-                    <div className="text-xs font-bold text-[#2d2926] line-clamp-1">
+                    <div className="text-xs font-bold text-slate-900 line-clamp-1">
                       {ft.title}
                     </div>
                   </div>
                 </div>
 
                 {collidingPartnerIds.length > 0 && !assignedRank && (
-                  <div className="text-[11px] text-[#8e4537] bg-[#fdf3ec] border border-[#f5d7cf] rounded-lg px-2 py-1 flex items-center gap-1.5">
-                    <AlertTriangle className="w-3 h-3 text-[#a34c3c] shrink-0" />
+                  <div className="text-[11px] text-rose-700 bg-rose-50/85 border border-rose-200/85 rounded-lg px-2 py-1 flex items-center gap-1.5">
+                    <AlertTriangle className="w-3 h-3 text-rose-500 shrink-0" />
                     <span>เคยผสมคู่กับ {collidingPartnerIds.join(', ')} ใน EP ก่อนหน้า</span>
                   </div>
                 )}
 
                 {/* Bottom Row: Tags + 1-Click [+ ว่าง] or Direct [1][2][3][4][5] Buttons */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#eee6da]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-indigo-100/75">
                   <div className="flex flex-wrap items-center gap-1">
                     {Array.from(new Set(ft.tags || [])).map((tid) => (
                       <TagPill key={tid} tag={tagMap[tid]} />
@@ -512,7 +512,7 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => onAssignFootageToRank(nextEmptyRank, ft.id)}
-                        className="px-2 py-1 rounded-lg text-[11px] font-bold bg-[#edf4ed] text-[#244b2f] border border-[#bad8b9] hover:bg-[#3b6845] hover:text-white cursor-pointer flex items-center gap-0.5 mr-1"
+                        className="px-2 py-1 rounded-lg text-[11px] font-bold bg-indigo-50/90 text-indigo-700 border border-indigo-200/90 hover:bg-indigo-600 hover:text-white cursor-pointer flex items-center gap-0.5 mr-1"
                         title={`ใส่ในอันดับที่ ${nextEmptyRank}`}
                       >
                         <Plus className="w-3 h-3" />
@@ -538,10 +538,14 @@ export const CandidateFootagePool: React.FC<CandidateFootagePoolProps> = ({
                             onClick={() => onAssignFootageToRank(rankNum, ft.id)}
                             className={`w-6 h-6 rounded-lg text-xs font-mono font-extrabold cursor-pointer ${
                               isAssignedHere
-                                ? 'bg-[#3b6845] text-white shadow-xs'
+                                ? rankNum === 1
+                                  ? 'bg-amber-400 text-amber-950 shadow-xs'
+                                  : 'ios-primary-btn text-white'
                                 : slotHasOtherClip
-                                ? 'bg-[#f4eee4] text-[#6b645b] border border-[#e2d8cb] hover:bg-[#3b6845] hover:text-white'
-                                : 'bg-[#edf4ed] text-[#244b2f] border border-[#bad8b9] hover:bg-[#3b6845] hover:text-white'
+                                ? 'bg-slate-100/85 text-slate-500 border border-slate-200/90 hover:bg-indigo-600 hover:text-white'
+                                : rankNum === 1
+                                ? 'bg-amber-50/90 text-amber-800 border border-amber-200/90 hover:bg-amber-400 hover:text-amber-950'
+                                : 'bg-indigo-50/90 text-indigo-700 border border-indigo-200/90 hover:bg-indigo-600 hover:text-white'
                             }`}
                             title={
                               isAssignedHere

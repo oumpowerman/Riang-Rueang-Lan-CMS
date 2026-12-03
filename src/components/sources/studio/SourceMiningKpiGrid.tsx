@@ -25,8 +25,8 @@ export const SourceMiningKpiGrid: React.FC<SourceMiningKpiGridProps> = ({
         onClick={() => onMiningFilterChange('ALL')}
         className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
           miningFilter === 'ALL'
-            ? 'bg-indigo-50/90 border-indigo-400 ring-2 ring-indigo-500/20 shadow-xs'
-            : 'bg-white hover:bg-indigo-50/40 border-slate-200/90 hover:border-indigo-200 shadow-2xs'
+            ? 'bg-indigo-50/90 border-indigo-400 ring-2 ring-indigo-400/25 shadow-xs'
+            : 'ios-glass-card hover:bg-indigo-50/50 border-white/90 hover:border-indigo-200'
         }`}
       >
         <div className="flex items-center justify-between gap-2">
@@ -50,7 +50,7 @@ export const SourceMiningKpiGrid: React.FC<SourceMiningKpiGridProps> = ({
       </button>
 
       {/* KPI 2: Average Yield Rate (Light Pastel Sky) */}
-      <div className="p-3.5 rounded-2xl bg-sky-50/50 border border-sky-200/80 flex flex-col justify-between gap-2 shadow-2xs">
+      <div className="p-3.5 rounded-2xl ios-glass-card bg-sky-50/65 border-sky-200/80 flex flex-col justify-between gap-2">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-bold text-sky-950 inline-flex items-center gap-1.5">
             <TrendingUp className="w-3.5 h-3.5 text-sky-600 shrink-0" />
@@ -78,8 +78,8 @@ export const SourceMiningKpiGrid: React.FC<SourceMiningKpiGridProps> = ({
         }
         className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
           miningFilter === 'UNDER_MINED'
-            ? 'bg-amber-50/90 border-amber-400 ring-2 ring-amber-500/20 shadow-xs'
-            : 'bg-white hover:bg-amber-50/40 border-slate-200/90 hover:border-amber-200 shadow-2xs'
+            ? 'bg-amber-50/90 border-amber-400 ring-2 ring-amber-400/25 shadow-xs'
+            : 'ios-glass-card hover:bg-amber-50/50 border-white/90 hover:border-amber-200'
         }`}
       >
         <div className="flex items-center justify-between gap-2">
@@ -120,8 +120,8 @@ export const SourceMiningKpiGrid: React.FC<SourceMiningKpiGridProps> = ({
         }
         className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
           miningFilter === 'HAS_READY_CLIPS'
-            ? 'bg-emerald-50/90 border-emerald-400 ring-2 ring-emerald-500/20 shadow-xs'
-            : 'bg-white hover:bg-emerald-50/40 border-slate-200/90 hover:border-emerald-200 shadow-2xs'
+            ? 'bg-emerald-50/90 border-emerald-400 ring-2 ring-emerald-400/25 shadow-xs'
+            : 'ios-glass-card hover:bg-emerald-50/50 border-white/90 hover:border-emerald-200'
         }`}
       >
         <div className="flex items-center justify-between gap-2">

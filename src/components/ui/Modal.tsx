@@ -26,7 +26,7 @@ export const Modal: React.FC<ModalProps> = ({
   headerRight,
   maxWidthClass = 'max-w-3xl',
   heightClass,
-  bodyClassName = 'p-3 sm:p-4 bg-white',
+  bodyClassName = 'p-3 sm:p-4 bg-white/55',
   headerContent,
   closeOnEsc = true,
   children,
